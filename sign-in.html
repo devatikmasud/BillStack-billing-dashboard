@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Sign In · BillStack</title>
+		<meta
+			name="description"
+			content="Log into the workspace with email and credentials, or through Google, Microsoft or company SSO."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/sign-in.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc signin-body signin-body-daylight">
+		<div class="signin-page">
+			<div data-signin-sky class="signin-sky">
+				<div aria-hidden="true" class="signin-sky-art">
+					<i class="signin-sky-stars"></i>
+					<i class="signin-sky-stars signin-sky-stars-b"></i>
+					<i class="signin-sky-sun"></i>
+					<i class="signin-sky-clouds"></i>
+					<svg aria-hidden="true" class="signin-sky-hills" viewBox="0 0 1440 230" preserveAspectRatio="none">
+						<path
+							d="M0 120 C160 60 300 90 440 70 S720 20 880 60 S1180 110 1300 70 S1420 60 1440 70 V230 H0Z"
+							class="signin-hill-back"
+						/>
+						<path
+							d="M0 160 C180 120 320 150 520 125 S820 100 980 135 S1260 170 1440 130 V230 H0Z"
+							class="signin-hill-mid"
+						/>
+						<path
+							d="M0 200 C240 170 480 190 720 182 S1200 170 1440 196 V230 H0Z"
+							class="signin-hill-front"
+						/>
+					</svg>
+				</div>
+				<header class="signin-top">
+					<a aria-label="Go to the BillStack dashboard" href="index.html" class="signin-brand"
+						><svg aria-hidden="true" viewBox="0 0 32 32">
+							<path
+								d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+							/></svg
+						><span>BillStack</span
+						></a
+					>
+					<button
+						data-basalt-chrome="mode"
+						aria-label="Toggle theme"
+						type="button"
+						class="signin-theme-toggle"
+					>
+						<i class="bi bi-moon"></i>
+						<i class="bi bi-brightness-high"></i>
+					</button>
+				</header>
+				<section aria-label="About this step" class="signin-intro">
+					<p data-signin-clock class="signin-eyebrow">Sign in</p>
+					<h1 data-signin-greeting="" class="signin-title">Welcome back.</h1>
+				</section>
+			</div>
+
+			<main class="signin-main">
+				<!-- Email, password and the sign-in button sit on a single row. -->
+				<form
+					data-signin-form
+					data-signin-success="Signed in. Welcome back."
+					data-signin-redirect="index.html"
+					data-signin-success-state="login-done"
+					novalidate
+				>
+					<div class="signin-row">
+						<div class="signin-field">
+							<div class="signin-label"><label for="login-email">Email</label></div>
+							<div class="signin-box">
+								<input
+									data-signin-validate="email"
+									id="login-email"
+									type="email"
+									name="email"
+									placeholder="you@yourteam.com"
+									autocomplete="email"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="invalid-feedback">That address is missing something. Check it over.</div>
+						</div>
+						<div class="signin-field">
+							<div class="signin-label">
+								<label for="login-password">Password</label
+								><a href="forgot-password.html">Forgot it?</a>
+							</div>
+							<div class="signin-box">
+								<input
+									data-signin-validate="password"
+									data-signin-password
+									id="login-password"
+									type="password"
+									name="password"
+									placeholder="12 characters or more"
+									autocomplete="current-password"
+									class="form-control"
+									required
+								/>
+								<button
+									data-signin-password-toggle="login-password"
+									aria-label="Show password"
+									type="button"
+									class="signin-toggle-pw"
+								>
+									<i class="bi bi-eye"></i>
+								</button>
+							</div>
+							<div class="invalid-feedback">Use 12 characters or more.</div>
+						</div>
+						<div class="signin-row-go">
+							<button
+								data-signin-submit
+								data-busy-label="Signing you in…"
+								type="submit"
+								class="signin-btn"
+							>
+								<span>Sign in</span><i class="bi bi-arrow-right"></i>
+							</button>
+						</div>
+					</div>
+					<div class="signin-sub">
+						<label class="signin-check"
+							><input id="keep-signed-in" type="checkbox" checked /> Stay signed in on this device</label
+						>
+						<button
+							data-signin-others
+							aria-expanded="false"
+							aria-controls="login-others"
+							type="button"
+							class="signin-linkbtn"
+						>
+							Other ways to sign in <i class="bi bi-chevron-down"></i>
+						</button>
+					</div>
+					<!-- Google, Microsoft, company SSO and email links, folded until asked for. -->
+					<div id="login-others" class="signin-others" hidden>
+						<button data-signin-social="Google Workspace" type="button" class="signin-other">
+							<i class="bi bi-google"></i>Google
+						</button>
+						<button data-signin-social="Microsoft Entra ID" type="button" class="signin-other">
+							<i class="bi bi-microsoft"></i>Microsoft
+						</button>
+						<a href="sso-sign-in.html" class="signin-other"
+							><i class="bi bi-building-lock"></i>Company SSO</a
+						>
+						<a href="magic-link.html" class="signin-other"
+							><i class="bi bi-envelope-paper"></i>Email me a link</a
+						>
+					</div>
+				</form>
+				<!-- Shown on the same line once the details check out. -->
+				<div id="login-done" role="status" aria-live="polite" class="signin-done signin-hidden">
+					<span class="signin-done-mark"><i class="bi bi-check-lg"></i></span>
+					<div>
+						<div class="signin-done-title">You&rsquo;re in, John.</div>
+						<div class="signin-done-text">Opening BillStack&hellip;</div>
+					</div>
+				</div>
+			</main>
+
+			<footer class="signin-foot">
+				New to BillStack? <a href="sign-up.html">Open an account</a
+				><span class="signin-foot-sep">&middot;</span>Demo: admin@billstack.app and any 12 characters
+			</footer>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/sign-in.js" defer></script>
+	</body>
+
+</html>

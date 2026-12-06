@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>404 Not Found · BillStack</title>
+		<meta
+			name="description"
+			content="Missing address: look up the screen you wanted, or head straight into one of the app's sections."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/status-screens.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc stp-body">
+		<div aria-hidden="true" class="stp-ambient">
+			<span class="stp-ambient-blob stp-ambient-blob-a"></span>
+			<span class="stp-ambient-blob stp-ambient-blob-b"></span>
+		</div>
+
+		<div class="stp-shell">
+			<header class="stp-topbar">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="stp-brand">
+					<span aria-hidden="true" class="stp-brand-logo">
+						<svg role="img" aria-label="BillStack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+							<defs>
+								<linearGradient id="status-brand404" x1="0" y1="0" x2="1" y2="1">
+									<stop class="basalt-logo-fade-a" offset="0%" />
+									<stop class="basalt-logo-fade-b" offset="100%" />
+								</linearGradient>
+							</defs>
+							<path
+								d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+								fill="url(#status-brand404)"
+								class="basalt-logo-glyph"
+							/>
+						</svg>
+					</span>
+					<span class="stp-brand-text">BillStack</span>
+					</a
+				>
+				<div class="stp-topbar-actions">
+					<button data-basalt-chrome="mode" aria-label="Toggle theme" type="button" class="stp-theme-toggle">
+						<i class="bi bi-moon"></i>
+						<i class="bi bi-brightness-high"></i>
+					</button>
+				</div>
+			</header>
+
+			<main data-stp-404 class="stp-404">
+				<div data-stp-404-art aria-hidden="true" class="stp-404-art">
+					<svg xmlns="http://www.w3.org/2000/svg" class="stp-404-svg" viewBox="0 0 640 280">
+						<defs>
+							<linearGradient id="route404" x1="0" y1="0" x2="1" y2="1">
+								<stop class="stp-404-stop-from" offset="0%" />
+								<stop class="stp-404-stop-mid" offset="55%" />
+								<stop class="stp-404-stop-to" offset="100%" />
+							</linearGradient>
+						</defs>
+						<!-- A faint track sits under every digit and the route draws over it.
+               The zero breaks off at its lower right, and that gap is the dead end. -->
+						<g class="stp-404-layer">
+							<path d="M196 168 H44 L150 36 V228" class="stp-404-track" />
+							<path d="M196 168 H44 L150 36 V228" class="stp-404-route" pathLength="1" />
+						</g>
+						<g class="stp-404-layer is-front">
+							<path d="M364.7 210.6 A78 96 0 1 1 393.3 164.8" class="stp-404-track" />
+							<path
+								data-stp-404-zero
+								d="M364.7 210.6 A78 96 0 1 1 393.3 164.8"
+								class="stp-404-route stp-404-route-zero"
+								pathLength="1"
+							/>
+							<g class="stp-404-sparks">
+								<line x1="404" y1="186" x2="416" y2="192" />
+								<line x1="398" y1="198" x2="408" y2="208" />
+								<line x1="386" y1="204" x2="390" y2="216" />
+							</g>
+							<circle data-stp-404-dot class="stp-404-dot" r="11" cx="364.7" cy="210.6" />
+						</g>
+						<g class="stp-404-layer">
+							<path d="M596 168 H444 L550 36 V228" class="stp-404-track" />
+							<path
+								d="M596 168 H444 L550 36 V228"
+								class="stp-404-route stp-404-route-late"
+								pathLength="1"
+							/>
+						</g>
+					</svg>
+				</div>
+
+				<!-- What went wrong, the failed address, and ways forward. -->
+				<div class="stp-404-intro">
+					<span class="stp-eyebrow"><i class="bi bi-signpost-split"></i> Error 404 · Dead end</span>
+					<h1 class="stp-title">This road stops short</h1>
+					<p class="stp-lead">
+						Nothing in BillStack lives at the address below. Search for the page you were after, jump into one
+						of the sections, or head back the way you came.
+					</p>
+
+					<div class="stp-404-trace">
+						<div class="stp-404-path">
+							<span class="stp-404-verb">GET</span>
+							<code data-stp-404-path data-stp-404-sample="invoces.html">/invoces.html</code>
+						</div>
+						<a data-stp-404-match href="invoices.html" class="stp-404-match">
+							<span class="stp-404-match-label">Closest match</span>
+							<span data-stp-404-match-name class="stp-404-match-name">Invoices</span>
+							<i class="bi bi-arrow-right"></i>
+						</a>
+					</div>
+
+					<!-- Finder over every demo page; status-screens.js fills the listbox as you type. -->
+					<div data-stp-404-search class="stp-404-search">
+						<i aria-hidden="true" class="bi bi-search stp-404-search-icon"></i>
+						<label for="status404-search" class="stp-visually-hidden">Search every page</label>
+						<input
+							data-stp-404-input
+							id="status404-search"
+							role="combobox"
+							aria-expanded="false"
+							aria-controls="status404-results"
+							aria-autocomplete="list"
+							type="text"
+							placeholder="Search every page…"
+							autocomplete="off"
+							class="stp-404-search-input"
+							enterkeyhint="search"
+							spellcheck="false"
+						/>
+						<kbd aria-hidden="true" class="stp-404-kbd">/</kbd>
+						<ul
+							data-stp-404-results
+							id="status404-results"
+							role="listbox"
+							aria-label="Matching pages"
+							class="stp-404-results"
+							hidden
+						></ul>
+					</div>
+
+					<div class="stp-cta-row">
+						<button data-stp-404-back type="button" class="btn stp-btn-primary">
+							<i class="bi bi-arrow-left me-1"></i> Go back
+						</button>
+						<a href="index.html" class="btn stp-btn-ghost">
+							<i class="bi bi-grid-1x2 me-1"></i> Dashboard
+						</a>
+						<button
+							data-bs-toggle="modal"
+							data-bs-target="#broken-link-dialog"
+							type="button"
+							class="btn stp-btn-ghost"
+						>
+							<i class="bi bi-flag me-1"></i> Report broken link
+						</button>
+					</div>
+				</div>
+
+				<!-- One card per area of the app, four links in each. -->
+				<nav aria-label="Sections" class="stp-404-directory">
+					<section class="stp-404-group">
+						<h2 class="stp-404-group-title"><i class="bi bi-ui-radios-grid"></i> Dashboards</h2>
+						<ul>
+							<li><a href="index.html">Overview</a></li>
+							<li><a href="#">Analytics</a></li>
+							<li><a href="#">CRM</a></li>
+							<li><a href="#">E-Commerce</a></li>
+						</ul>
+					</section>
+					<section class="stp-404-group">
+						<h2 class="stp-404-group-title"><i class="bi bi-bag"></i> Shop</h2>
+						<ul>
+							<li><a href="#">Orders</a></li>
+							<li><a href="#">Storefront</a></li>
+							<li><a href="#">Shoppers</a></li>
+							<li><a href="#">Promo Codes</a></li>
+						</ul>
+					</section>
+					<section class="stp-404-group">
+						<h2 class="stp-404-group-title"><i class="bi bi-funnel"></i> Sales &amp; CRM</h2>
+						<ul>
+							<li><a href="#">Leads</a></li>
+							<li><a href="#">Deals</a></li>
+							<li><a href="#">Deal Pipeline</a></li>
+							<li><a href="#">Quotes</a></li>
+						</ul>
+					</section>
+					<section class="stp-404-group">
+						<h2 class="stp-404-group-title"><i class="bi bi-receipt"></i> Finance</h2>
+						<ul>
+							<li><a href="invoices.html">Invoices</a></li>
+							<li><a href="receipts.html">Receipts</a></li>
+							<li><a href="#">Expenses</a></li>
+							<li><a href="#">Finance Reports</a></li>
+						</ul>
+					</section>
+					<section class="stp-404-group">
+						<h2 class="stp-404-group-title"><i class="bi bi-people"></i> People</h2>
+						<ul>
+							<li><a href="#">Employees</a></li>
+							<li><a href="#">Shifts</a></li>
+							<li><a href="#">Payroll</a></li>
+							<li><a href="#">Hiring</a></li>
+						</ul>
+					</section>
+					<section class="stp-404-group">
+						<h2 class="stp-404-group-title"><i class="bi bi-life-preserver"></i> Help</h2>
+						<ul>
+							<li><a href="#">Help Desk</a></li>
+							<li><a href="handbook.html">Handbook</a></li>
+							<li><a href="faq.html">FAQ</a></li>
+							<li><a href="#">Tickets</a></li>
+						</ul>
+					</section>
+				</nav>
+			</main>
+
+			<footer class="stp-footer">
+				&copy; 2026 Atik Masud. Broken links are triaged daily.
+			</footer>
+		</div>
+
+		<!-- Broken-link report: a two-question form that turns into a receipt once sent. -->
+		<div
+			id="broken-link-dialog"
+			role="dialog"
+			aria-labelledby="broken-link-heading"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade stp-report"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<form data-stp-report-form novalidate>
+						<div class="stp-report-head">
+							<span aria-hidden="true" class="stp-report-icon"><i class="bi bi-signpost-split"></i></span>
+							<div>
+								<h2 id="broken-link-heading" class="stp-report-title">Flag a dead link</h2>
+								<p class="stp-report-sub">Two taps is enough. We already know the address.</p>
+							</div>
+							<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+						</div>
+
+						<div class="stp-report-body">
+							<div class="stp-report-address">
+								<span class="stp-report-label">Broken address</span>
+								<code data-stp-report-path>/invoices.html</code>
+							</div>
+
+							<fieldset class="stp-report-sources">
+								<legend class="stp-report-label">Where did the link come from?</legend>
+								<div class="basalt-choices stp-report-grid">
+									<label class="basalt-choice"
+										><input type="radio" name="reportSource" value="Email" required /><i
+											class="bi bi-envelope"
+										></i
+										><span>An email</span></label
+									>
+									<label class="basalt-choice"
+										><input type="radio" name="reportSource" value="Invoice or statement" /><i
+											class="bi bi-receipt"
+										></i
+										><span>Invoice or statement</span></label
+									>
+									<label class="basalt-choice"
+										><input type="radio" name="reportSource" value="Bookmark" /><i
+											class="bi bi-bookmark"
+										></i
+										><span>A bookmark</span></label
+									>
+									<label class="basalt-choice"
+										><input type="radio" name="reportSource" value="Search engine" /><i
+											class="bi bi-search"
+										></i
+										><span>Search engine</span></label
+									>
+									<label class="basalt-choice"
+										><input type="radio" name="reportSource" value="Another page" /><i
+											class="bi bi-link-45deg"
+										></i
+										><span>Another page here</span></label
+									>
+									<label class="basalt-choice"
+										><input type="radio" name="reportSource" value="Something else" /><i
+											class="bi bi-three-dots"
+										></i
+										><span>Something else</span></label
+									>
+								</div>
+								<div class="stp-report-error">Pick where the link came from.</div>
+							</fieldset>
+
+							<div class="mb-3">
+								<label for="broken-link-note" class="stp-report-label"
+									>What were you looking for? <span class="stp-report-optional">Optional</span></label
+								>
+								<textarea
+									id="broken-link-note"
+									placeholder="The tracking page for order 4471, linked from the shipping email."
+									class="form-control stp-report-field"
+									rows="3"
+								></textarea>
+							</div>
+							<div>
+								<label for="report-email" class="stp-report-label"
+									>Email me when it's fixed <span class="stp-report-optional">Optional</span></label
+								>
+								<input
+									id="report-email"
+									type="email"
+									placeholder="you@yourteam.com"
+									autocomplete="email"
+									class="form-control stp-report-field"
+								/>
+								<div class="invalid-feedback">That does not look like an email address.</div>
+							</div>
+						</div>
+
+						<div class="stp-report-foot">
+							<span class="stp-report-note"
+								><i class="bi bi-clock-history"></i> Triaged the same working day</span
+							>
+							<button type="submit" class="btn stp-btn-primary">
+								<i class="bi bi-send me-1"></i> Send report
+							</button>
+						</div>
+					</form>
+
+					<!-- Receipt shown in place of the form after sending. -->
+					<div data-stp-report-done role="status" class="stp-report-done" hidden>
+						<svg aria-hidden="true" class="stp-report-check" viewBox="0 0 64 64">
+							<circle cx="32" cy="32" r="28" />
+							<path d="M20 33 L28 41 L45 24" pathLength="1" />
+						</svg>
+						<h2 class="stp-report-title">Report logged</h2>
+						<p class="stp-report-sub mb-2">Reference <code data-stp-report-ref>BL-0000</code></p>
+						<p data-stp-report-follow class="stp-report-done-text">The web team will pick it up today.</p>
+						<button data-bs-dismiss="modal" type="button" class="btn stp-btn-ghost">
+							Back to the page
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/status-screens.js" defer></script>
+	</body>
+
+</html>

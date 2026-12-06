@@ -1,0 +1,4151 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Settings · BillStack</title>
+		<meta
+			name="description"
+			content="Configure the shop: profile, region, branding, email records, team roles, alerts, billing, API keys, webhooks, security, backups and risky actions."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/alerts.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/empty-states.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/loaders.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/progress.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/settings.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-cfg-root class="container-fluid px-3 px-lg-4 py-4 cfg-page">
+					<!-- Page heading with the finder, the download of saved values and two headline figures. -->
+					<header class="basalt-hero basalt-hero-tint mb-4">
+						<div class="basalt-hero-body">
+							<span aria-hidden="true" class="basalt-hero-icon"><i class="bi bi-sliders"></i></span>
+							<h1 class="basalt-hero-title">Settings</h1>
+							<p class="basalt-hero-desc">
+								How the shop runs: its name and look, who can sign in, what you pay, and how other apps
+								connect to it.
+							</p>
+						</div>
+						<div class="basalt-hero-actions">
+							<button
+								data-basalt-shortcut="../../../../../../../.."
+								data-bs-toggle="modal"
+								data-bs-target="#cfg-find"
+								type="button"
+								class="btn btn-primary btn-sm"
+							>
+								<i aria-hidden="true" class="bi bi-search me-1"></i>Find a setting
+								<kbd aria-hidden="true" class="cfg-kbd">/</kbd>
+							</button>
+							<button
+								data-cfg-export-all
+								type="button"
+								class="btn btn-outline-secondary btn-sm btn-export"
+							>
+								<i aria-hidden="true" class="bi bi-download me-1"></i>Download settings
+							</button>
+						</div>
+						<dl class="basalt-hero-figures">
+							<div class="basalt-hero-figure">
+								<dt class="basalt-hero-label">people</dt>
+								<dd data-cfg-fig-team class="basalt-hero-value">18</dd>
+							</div>
+							<div class="basalt-hero-figure">
+								<dt class="basalt-hero-label">plan</dt>
+								<dd class="basalt-hero-value">Pro</dd>
+							</div>
+						</dl>
+					</header>
+
+					<!-- Section navigation (filter, phone menu, tab list) beside the panels it switches. -->
+					<div class="cfg-layout">
+						<nav aria-label="Section menu" class="cfg-side">
+							<div class="cfg-side-search">
+								<i aria-hidden="true" class="bi bi-funnel"></i>
+								<input
+									data-cfg-filter
+									aria-label="Filter sections by any setting in them"
+									aria-describedby="cfg-side-count"
+									type="search"
+									placeholder="Filter sections"
+									class="form-control"
+								/>
+							</div>
+							<p data-cfg-filter-count id="cfg-side-count" aria-live="polite" class="cfg-side-count">
+								12 sections
+							</p>
+							<div class="cfg-side-jump">
+								<label for="cfg-jump" class="visually-hidden">Go to section</label>
+								<select data-cfg-jump data-basalt-select="search" id="cfg-jump" class="form-select">
+									<option data-icon="bi-shop" value="general">General</option>
+									<option data-icon="bi-globe2" value="regional">Region and language</option>
+									<option data-icon="bi-palette" value="branding">Branding</option>
+									<option data-icon="bi-envelope-at" value="email">Email sending</option>
+									<option data-icon="bi-people" value="team">Team and roles</option>
+									<option data-icon="bi-bell" value="notify">Notifications</option>
+									<option data-icon="bi-credit-card" value="billing">Plan and billing</option>
+									<option data-icon="bi-key" value="api">API keys</option>
+									<option data-icon="bi-broadcast" value="hooks">Webhooks</option>
+									<option data-icon="bi-shield-lock" value="security">Security</option>
+									<option data-icon="bi-hdd-stack" value="data">Data and backups</option>
+									<option data-icon="bi-exclamation-octagon" value="advanced">Advanced</option>
+								</select>
+							</div>
+							<div data-basalt-tabs class="basalt-tabs basalt-tabs-vertical cfg-tabs">
+								<div
+									data-cfg-tablist
+									role="tablist"
+									aria-orientation="vertical"
+									aria-label="Sections"
+									class="nav basalt-tabs-list"
+								>
+									<button
+										data-cfg-tab="general"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-general"
+										id="cfg-tab-general"
+										role="tab"
+										aria-controls="cfg-general"
+										aria-selected="true"
+										type="button"
+										class="active nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-shop"></i
+										><span class="basalt-tabs-text"
+											><span>General</span
+											><span class="basalt-tabs-hint">Name, contact and address</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="regional"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-regional"
+										id="cfg-tab-regional"
+										role="tab"
+										aria-controls="cfg-regional"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-globe2"></i
+										><span class="basalt-tabs-text"
+											><span>Region and language</span
+											><span class="basalt-tabs-hint">Time zone, currency, languages</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="branding"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-branding"
+										id="cfg-tab-branding"
+										role="tab"
+										aria-controls="cfg-branding"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-palette"></i
+										><span class="basalt-tabs-text"
+											><span>Branding</span
+											><span class="basalt-tabs-hint">Logo, color and receipts</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="email"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-email"
+										id="cfg-tab-email"
+										role="tab"
+										aria-controls="cfg-email"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-envelope-at"></i
+										><span class="basalt-tabs-text"
+											><span>Email sending</span
+											><span class="basalt-tabs-hint">Sender and DNS records</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="team"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-team"
+										id="cfg-tab-team"
+										role="tab"
+										aria-controls="cfg-team"
+										aria-selected="false"
+										type="button"
+										class="nav-link cfg-tabs-group"
+									>
+										<i aria-hidden="true" class="bi bi-people"></i
+										><span class="basalt-tabs-text"
+											><span>Team and roles</span
+											><span class="basalt-tabs-hint">People, roles and invites</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="notify"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-notify"
+										id="cfg-tab-notify"
+										role="tab"
+										aria-controls="cfg-notify"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-bell"></i
+										><span class="basalt-tabs-text"
+											><span>Notifications</span
+											><span class="basalt-tabs-hint">What you hear about, and how</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="billing"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-billing"
+										id="cfg-tab-billing"
+										role="tab"
+										aria-controls="cfg-billing"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-credit-card"></i
+										><span class="basalt-tabs-text"
+											><span>Plan and billing</span
+											><span class="basalt-tabs-hint">Usage, card and invoices</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="api"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-api"
+										id="cfg-tab-api"
+										role="tab"
+										aria-controls="cfg-api"
+										aria-selected="false"
+										type="button"
+										class="nav-link cfg-tabs-group"
+									>
+										<i aria-hidden="true" class="bi bi-key"></i
+										><span class="basalt-tabs-text"
+											><span>API keys</span
+											><span class="basalt-tabs-hint"
+												>Keys for apps that use your data</span
+											></span
+										>
+									</button>
+									<button
+										data-cfg-tab="hooks"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-hooks"
+										id="cfg-tab-hooks"
+										role="tab"
+										aria-controls="cfg-hooks"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-broadcast"></i
+										><span class="basalt-tabs-text"
+											><span>Webhooks</span
+											><span class="basalt-tabs-hint">Send events to other apps</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="security"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-security"
+										id="cfg-tab-security"
+										role="tab"
+										aria-controls="cfg-security"
+										aria-selected="false"
+										type="button"
+										class="nav-link cfg-tabs-group"
+									>
+										<i aria-hidden="true" class="bi bi-shield-lock"></i
+										><span class="basalt-tabs-text"
+											><span>Security</span
+											><span class="basalt-tabs-hint">Sign-in rules and devices</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="data"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-data"
+										id="cfg-tab-data"
+										role="tab"
+										aria-controls="cfg-data"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-hdd-stack"></i
+										><span class="basalt-tabs-text"
+											><span>Data and backups</span
+											><span class="basalt-tabs-hint">Storage, backups and exports</span></span
+										>
+									</button>
+									<button
+										data-cfg-tab="advanced"
+										data-bs-toggle="tab"
+										data-bs-target="#cfg-advanced"
+										id="cfg-tab-advanced"
+										role="tab"
+										aria-controls="cfg-advanced"
+										aria-selected="false"
+										type="button"
+										class="nav-link"
+									>
+										<i aria-hidden="true" class="bi bi-exclamation-octagon"></i
+										><span class="basalt-tabs-text"
+											><span>Advanced</span
+											><span class="basalt-tabs-hint">Early features, danger zone</span></span
+										>
+									</button>
+								</div>
+							</div>
+							<div data-cfg-filter-none class="cfg-side-none" hidden>
+								<p class="mb-2">No section has a setting like that.</p>
+								<button data-cfg-filter-clear type="button" class="btn btn-outline-secondary btn-sm">
+									Clear the filter
+								</button>
+							</div>
+						</nav>
+
+						<!-- One panel per section; only the active one is on screen. -->
+						<div data-cfg-panels class="tab-content cfg-panels">
+							<!-- General: shop profile, business details, checkout rules and packing days. -->
+							<section
+								data-cfg-pane="general"
+								id="cfg-general"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-general"
+								tabindex="0"
+								class="tab-pane fade show active cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">General</h2>
+									<p class="cfg-pane-desc">
+										How the shop introduces itself on order emails, receipts and the sign-in page.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-profile-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-profile-title" class="cfg-card-title">Shop profile</h3>
+													<p class="cfg-card-desc">
+														Customers see these on every order confirmation.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-name" class="form-label">Shop name</label
+													><input
+														id="cfg-name"
+														type="text"
+														value="Marlo Clothing"
+														class="form-control"
+														required
+														maxlength="60"
+													/>
+													<div class="invalid-feedback">The shop needs a name.</div>
+												</div>
+												<div>
+													<label for="cfg-support" class="form-label">Support email</label
+													><input
+														id="cfg-support"
+														type="email"
+														value="hello@marlo.com"
+														class="form-control"
+														required
+													/>
+													<div class="invalid-feedback">
+														Enter an email address, like hello@yourshop.com.
+													</div>
+												</div>
+												<div>
+													<label for="cfg-phone" class="form-label">Phone</label
+													><input
+														id="cfg-phone"
+														type="tel"
+														value="+1 541 555 0188"
+														class="form-control"
+													/>
+												</div>
+												<div>
+													<label for="cfg-tagline" class="form-label"
+														>One-line description</label
+													><input
+														id="cfg-tagline"
+														aria-describedby="cfg-tagline-help"
+														type="text"
+														value="Tailoring and eveningwear made in small ateliers, shipped in two days."
+														class="form-control"
+														maxlength="90"
+													/>
+													<p id="cfg-tagline-help" class="cfg-help">
+														<span data-cfg-count-for="cfg-tagline">62</span> of 90
+														characters
+													</p>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-business-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-business-title" class="cfg-card-title">
+														Business details
+													</h3>
+													<p class="cfg-card-desc">
+														Printed at the foot of every invoice and used for tax.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-legal" class="form-label">Legal name</label
+													><input
+														id="cfg-legal"
+														type="text"
+														value="Marlo Clothing Company"
+														class="form-control"
+													/>
+												</div>
+												<div class="cfg-fields-pair">
+													<div>
+														<label for="cfg-reg" class="form-label">Company number</label
+														><input
+															id="cfg-reg"
+															type="text"
+															value="OR-7614-2209"
+															class="form-control cfg-mono"
+														/>
+													</div>
+													<div>
+														<label for="cfg-tax" class="form-label">Tax ID</label
+														><input
+															id="cfg-tax"
+															type="text"
+															value="84-7719302"
+															class="form-control cfg-mono"
+														/>
+													</div>
+												</div>
+												<div>
+													<label for="cfg-street" class="form-label">Street address</label
+													><input
+														id="cfg-street"
+														type="text"
+														value="1140 Hawthorne St, Unit 4"
+														class="form-control"
+													/>
+												</div>
+												<div class="cfg-fields-pair">
+													<div>
+														<label for="cfg-city" class="form-label">City</label
+														><input
+															id="cfg-city"
+															type="text"
+															value="Eugene"
+															class="form-control"
+														/>
+													</div>
+													<div>
+														<label for="cfg-zip" class="form-label">ZIP code</label
+														><input
+															id="cfg-zip"
+															type="text"
+															value="97401"
+															class="form-control"
+														/>
+													</div>
+												</div>
+												<div>
+													<label for="cfg-country" class="form-label">Country</label>
+													<select
+														data-basalt-select="search"
+														id="cfg-country"
+														class="form-select"
+													>
+														<option selected>United States</option>
+														<option>Canada</option>
+														<option>United Kingdom</option>
+														<option>Ireland</option>
+														<option>Germany</option>
+														<option>Netherlands</option>
+														<option>Australia</option>
+														<option>New Zealand</option>
+														<option>Japan</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-store-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-store-title" class="cfg-card-title">
+														Orders and checkout
+													</h3>
+													<p class="cfg-card-desc">
+														Small rules that change what shoppers see at checkout.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-switches">
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-guest" class="cfg-switch-title"
+															>Guest checkout</label
+														>
+														<p id="cfg-guest-d" class="cfg-switch-desc">
+															People can order without making an account.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-guest"
+															role="switch"
+															aria-describedby="cfg-guest-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-notes" class="cfg-switch-title"
+															>Order notes</label
+														>
+														<p id="cfg-notes-d" class="cfg-switch-desc">
+															A box for delivery notes and PO numbers.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-notes"
+															role="switch"
+															aria-describedby="cfg-notes-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-tips" class="cfg-switch-title"
+															>Offer live training</label
+														>
+														<p id="cfg-tips-d" class="cfg-switch-desc">
+															Add a $350 Live Training Session at checkout, booked with
+															the order.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-tips"
+															role="switch"
+															aria-describedby="cfg-tips-d"
+															type="checkbox"
+															class="form-check-input"
+														/>
+													</div>
+												</div>
+											</div>
+											<div class="cfg-inline-field">
+												<label for="cfg-min-order" class="form-label mb-0"
+													>Smallest order, in dollars</label
+												>
+												<div data-basalt-stepper class="basalt-stepper">
+													<button
+														data-basalt-step="-1"
+														aria-label="One dollar less"
+														type="button"
+														class="basalt-stepper-btn"
+													>
+														<i aria-hidden="true" class="bi bi-dash-lg"></i>
+													</button>
+													<input
+														id="cfg-min-order"
+														type="number"
+														value="12"
+														min="0"
+														max="100"
+														class="basalt-stepper-input"
+														inputmode="numeric"
+													/>
+													<button
+														data-basalt-step="1"
+														aria-label="One dollar more"
+														type="button"
+														class="basalt-stepper-btn"
+													>
+														<i aria-hidden="true" class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-hours-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-hours-title" class="cfg-card-title">Packing days</h3>
+													<p class="cfg-card-desc">
+														Orders placed on other days are packed on the next one. The shop
+														page shows the next shipping date.
+													</p>
+												</div>
+											</header>
+											<fieldset>
+												<legend class="form-label">Days we pack</legend>
+												<div data-cfg-days class="basalt-choices basalt-choices-compact">
+													<label class="basalt-choice"
+														><input type="checkbox" value="Monday" checked />Mon</label
+													>
+													<label class="basalt-choice"
+														><input type="checkbox" value="Tuesday" checked />Tue</label
+													>
+													<label class="basalt-choice"
+														><input type="checkbox" value="Wednesday" checked />Wed</label
+													>
+													<label class="basalt-choice"
+														><input type="checkbox" value="Thursday" checked />Thu</label
+													>
+													<label class="basalt-choice"
+														><input type="checkbox" value="Friday" />Fri</label
+													>
+													<label class="basalt-choice"
+														><input type="checkbox" value="Saturday" />Sat</label
+													>
+													<label class="basalt-choice"
+														><input type="checkbox" value="Sunday" />Sun</label
+													>
+												</div>
+											</fieldset>
+											<p data-cfg-days-note aria-live="polite" class="cfg-note">
+												Packing Monday to Thursday.
+											</p>
+											<div class="cfg-inline-field">
+												<label for="cfg-cutoff" class="form-label mb-0">Same-day cut-off</label>
+												<select id="cfg-cutoff" class="form-select cfg-inline-field-select">
+													<option value="11:00">11:00 am</option>
+													<option value="13:00" selected>1:00 pm</option>
+													<option value="15:00">3:00 pm</option>
+													<option value="17:00">5:00 pm</option>
+												</select>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Region: time zone, date, currency and weight formats, plus the shop languages. -->
+							<section
+								data-cfg-pane="regional"
+								id="cfg-regional"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-regional"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Region and language</h2>
+									<p class="cfg-pane-desc">
+										Used wherever a date, a price or a weight is shown, reports and exports
+										included.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-formats-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-formats-title" class="cfg-card-title">Formats</h3>
+													<p class="cfg-card-desc">
+														The example underneath updates as you choose.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-tz" class="form-label">Time zone</label>
+													<select data-basalt-select="search" id="cfg-tz" class="form-select">
+														<option value="America/Los_Angeles" selected>
+															Pacific time (Portland)
+														</option>
+														<option value="America/Denver">Mountain time (Denver)</option>
+														<option value="America/Chicago">Central time (Chicago)</option>
+														<option value="America/New_York">
+															Eastern time (New York)
+														</option>
+														<option value="Europe/London">London</option>
+														<option value="Europe/Berlin">Berlin</option>
+														<option value="Asia/Tokyo">Tokyo</option>
+													</select>
+												</div>
+												<div class="cfg-fields-pair">
+													<div>
+														<label for="cfg-datefmt" class="form-label">Dates</label>
+														<select id="cfg-datefmt" class="form-select">
+															<option value="us" selected>Sep 29, 2026</option>
+															<option value="gb">29 Sep 2026</option>
+															<option value="iso">2026-09-29</option>
+														</select>
+													</div>
+													<div>
+														<label for="cfg-currency" class="form-label">Currency</label>
+														<select id="cfg-currency" class="form-select">
+															<option value="USD" selected>US dollar</option>
+															<option value="CAD">Canadian dollar</option>
+															<option value="EUR">Euro</option>
+															<option value="GBP">Pound sterling</option>
+															<option value="JPY">Japanese yen</option>
+														</select>
+													</div>
+												</div>
+												<fieldset>
+													<legend class="form-label">Weights</legend>
+													<div
+														data-basalt-segmented
+														data-cfg-units
+														role="radiogroup"
+														aria-label="Weights"
+														class="basalt-segmented"
+													>
+														<input
+															id="cfg-units-g"
+															type="radio"
+															name="cfg-units"
+															value="g"
+															class="btn-check"
+															checked
+														/>
+														<label for="cfg-units-g" class="basalt-segmented-option"
+															>Grams</label
+														>
+														<input
+															id="cfg-units-oz"
+															type="radio"
+															name="cfg-units"
+															value="oz"
+															class="btn-check"
+														/>
+														<label for="cfg-units-oz" class="basalt-segmented-option"
+															>Ounces</label
+														>
+													</div>
+												</fieldset>
+											</div>
+											<div aria-live="polite" class="cfg-preview">
+												<p class="cfg-preview-label">An order placed now shows as</p>
+												<p data-cfg-format-preview class="cfg-preview-line">
+													Sep 29, 2026, 2:05 PM · $1,284.50 · 250 g
+												</p>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-langs-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-langs-title" class="cfg-card-title">Shop languages</h3>
+													<p class="cfg-card-desc">
+														Shoppers pick from the languages that are on. Anything not yet
+														translated shows in English.
+													</p>
+												</div>
+											</header>
+											<ul data-cfg-langs class="cfg-langs"></ul>
+											<div class="cfg-add-lang">
+												<label for="cfg-lang-add" class="form-label">Add a language</label>
+												<div class="cfg-add-lang-row">
+													<input
+														data-basalt-combobox
+														data-noun="languages"
+														data-strict
+														data-cfg-ignore
+														id="cfg-lang-add"
+														type="text"
+														placeholder="Start typing, like Italian"
+														autocomplete="off"
+														class="form-control"
+														list="cfg-lang-list"
+													/>
+													<button
+														data-cfg-lang-add-btn
+														type="button"
+														class="btn btn-outline-secondary"
+													>
+														Add
+													</button>
+												</div>
+												<datalist id="cfg-lang-list">
+													<option value="Italian"></option>
+													<option value="Portuguese"></option>
+													<option value="Dutch"></option>
+													<option value="Swedish"></option>
+													<option value="Korean"></option>
+													<option value="Polish"></option>
+													<option value="Danish"></option>
+												</datalist>
+												<p data-cfg-lang-note aria-live="polite" class="cfg-note"></p>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Branding: logo upload, the email accent color and the receipt note. -->
+							<section
+								data-cfg-pane="branding"
+								id="cfg-branding"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-branding"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Branding</h2>
+									<p class="cfg-pane-desc">
+										The mark and color that follow the shop into emails, receipts and packing slips.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article aria-labelledby="cfg-logo-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-logo-title" class="cfg-card-title">Logo</h3>
+													<p class="cfg-card-desc">
+														Square PNG or SVG, at least 200 pixels wide. It is shown at 32
+														pixels on receipts.
+													</p>
+												</div>
+											</header>
+											<div data-cfg-logo-now class="cfg-logo-now">
+												<span data-cfg-logo-mark aria-hidden="true" class="cfg-logo-mark"
+													><i class="bi bi-flower1"></i
+												></span>
+												<div class="cfg-logo-now-text">
+													<p data-cfg-logo-name class="cfg-logo-now-name">basalt-mark.svg</p>
+													<p data-cfg-logo-meta class="cfg-help mb-0">
+														Added in March by Elaine Gill
+													</p>
+												</div>
+												<button
+													data-cfg-logo-reset
+													type="button"
+													class="btn btn-outline-secondary btn-sm"
+													hidden
+												>
+													Use the old logo
+												</button>
+											</div>
+											<div
+												data-basalt-drop
+												data-cfg-logo-drop
+												class="basalt-empty basalt-empty-framed basalt-empty-drop cfg-drop"
+											>
+												<h4 class="basalt-empty-title">Drop a new logo here</h4>
+												<p class="basalt-empty-text">Or choose one from your computer.</p>
+												<div class="basalt-empty-actions">
+													<button
+														data-basalt-drop-browse
+														type="button"
+														class="btn btn-sm btn-outline-secondary"
+													>
+														<i aria-hidden="true" class="bi bi-upload me-1"></i>Choose a
+														file
+													</button>
+												</div>
+												<p class="basalt-empty-hint">PNG, SVG or JPG, up to 2 MB</p>
+												<input
+													data-basalt-drop-input
+													data-cfg-ignore
+													aria-hidden="true"
+													type="file"
+													accept=".png,.svg,.jpg,.jpeg,image/png,image/svg+xml,image/jpeg"
+													tabindex="-1"
+													class="visually-hidden"
+												/>
+												<p aria-hidden="true" class="basalt-empty-overlay">
+													<i class="bi bi-download"></i>Drop to use this logo
+												</p>
+											</div>
+											<p data-cfg-logo-note aria-live="polite" class="cfg-note"></p>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-accent-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-accent-title" class="cfg-card-title">Accent color</h3>
+													<p class="cfg-card-desc">
+														Used for buttons and links in your emails. Every choice reads
+														clearly on white and on dark mail apps.
+													</p>
+												</div>
+											</header>
+											<div
+												data-cfg-swatches
+												role="radiogroup"
+												aria-label="Accent color"
+												class="cfg-swatches"
+											>
+												<label class="cfg-swatch cfg-swatch-1"
+													><input type="radio" name="cfg-accent" value="1" checked /><span
+														aria-hidden="true"
+														class="cfg-swatch-dot"
+													></span
+													><span class="cfg-swatch-name">Ink</span></label
+												>
+												<label class="cfg-swatch cfg-swatch-2"
+													><input type="radio" name="cfg-accent" value="2" /><span
+														aria-hidden="true"
+														class="cfg-swatch-dot"
+													></span
+													><span class="cfg-swatch-name">Berry</span></label
+												>
+												<label class="cfg-swatch cfg-swatch-3"
+													><input type="radio" name="cfg-accent" value="3" /><span
+														aria-hidden="true"
+														class="cfg-swatch-dot"
+													></span
+													><span class="cfg-swatch-name">Leaf</span></label
+												>
+												<label class="cfg-swatch cfg-swatch-4"
+													><input type="radio" name="cfg-accent" value="4" /><span
+														aria-hidden="true"
+														class="cfg-swatch-dot"
+													></span
+													><span class="cfg-swatch-name">Clay</span></label
+												>
+												<label class="cfg-swatch cfg-swatch-5"
+													><input type="radio" name="cfg-accent" value="5" /><span
+														aria-hidden="true"
+														class="cfg-swatch-dot"
+													></span
+													><span class="cfg-swatch-name">Plum</span></label
+												>
+												<label class="cfg-swatch cfg-swatch-6"
+													><input type="radio" name="cfg-accent" value="6" /><span
+														aria-hidden="true"
+														class="cfg-swatch-dot"
+													></span
+													><span class="cfg-swatch-name">Rust</span></label
+												>
+											</div>
+											<div
+												data-cfg-mail
+												aria-label="Preview of an order email"
+												role="img"
+												class="cfg-mail cfg-accent-1"
+											>
+												<div aria-hidden="true" class="cfg-mail-bar"></div>
+												<div aria-hidden="true" class="cfg-mail-body">
+													<div class="cfg-mail-head">
+														<span data-cfg-logo-mark class="cfg-logo-mark cfg-logo-mark-sm"
+															><i class="bi bi-flower1"></i></span
+														><span data-cfg-mail-shop class="cfg-mail-shop"
+															>Marlo Clothing</span
+														>
+													</div>
+													<p class="cfg-mail-title">Your order is on its way</p>
+													<p class="cfg-mail-text">
+														Your Sculpted Shoulder Blazer and a Cat-Eye Sunglasses left us
+														this morning.
+													</p>
+													<span class="cfg-mail-btn">Track your parcel</span>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-receipt-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-receipt-title" class="cfg-card-title">
+														Receipts and packing slips
+													</h3>
+													<p class="cfg-card-desc">
+														A short note printed at the bottom of both.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-slip-note" class="form-label"
+														>Note at the bottom</label
+													>
+													<textarea
+														id="cfg-slip-note"
+														aria-describedby="cfg-slip-help"
+														class="form-control"
+														rows="2"
+														maxlength="160"
+													>
+Charge new batteries fully before first use. Questions? Reply to your order email.</textarea>
+													<p id="cfg-slip-help" class="cfg-help">
+														<span data-cfg-count-for="cfg-slip-note">88</span> of 160
+														characters
+													</p>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-slip-prices" class="cfg-switch-title"
+															>Show prices on packing slips</label
+														>
+														<p id="cfg-slip-prices-d" class="cfg-switch-desc">
+															Turn this off when orders are sent as gifts.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-slip-prices"
+															role="switch"
+															aria-describedby="cfg-slip-prices-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Email: DNS records to verify, the sender identity and a test send. -->
+							<section
+								data-cfg-pane="email"
+								id="cfg-email"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-email"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Email sending</h2>
+									<p class="cfg-pane-desc">
+										The address order emails come from, and the DNS records that stop them landing
+										in spam.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										aria-labelledby="cfg-dns-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-dns-title" class="cfg-card-title">
+														DNS records for marlo.com
+													</h3>
+													<p class="cfg-card-desc">
+														Add these at the company that hosts your domain, then check them
+														here.
+													</p>
+												</div>
+												<button
+													data-cfg-dns-check
+													type="button"
+													class="btn btn-primary btn-sm btn-loading"
+												>
+													<span class="btn-loading-state btn-loading-idle"
+														><i aria-hidden="true" class="bi bi-arrow-repeat"></i>Check
+														records</span
+													>
+													<span class="btn-loading-state btn-loading-busy"
+														><span
+															aria-hidden="true"
+															class="spinner-border spinner-border-sm"
+														></span
+														>Checking</span
+													>
+													<span class="btn-loading-state btn-loading-done"
+														><i aria-hidden="true" class="bi bi-check2"></i>All found</span
+													>
+													<span class="btn-loading-state btn-loading-fail"
+														><i aria-hidden="true" class="bi bi-exclamation-circle"></i>One
+														missing</span
+													>
+												</button>
+											</header>
+											<div
+												data-cfg-dns-alert
+												role="status"
+												class="alert basalt-alert basalt-alert-compact alert-warning cfg-dns-alert"
+											>
+												<span aria-hidden="true" class="basalt-alert-icon"
+													><i class="bi bi-exclamation-triangle"></i
+												></span>
+												<div class="basalt-alert-body">
+													<p data-cfg-dns-alert-title class="basalt-alert-title">
+														The DKIM record isn't there yet
+													</p>
+													<p data-cfg-dns-alert-text class="basalt-alert-text">
+														Without it, some mail apps put order emails in spam. New records
+														can take up to an hour to show.
+													</p>
+												</div>
+											</div>
+											<div class="table-responsive cfg-table-wrap">
+												<table class="table cfg-table align-middle mb-0">
+													<caption class="visually-hidden">
+														DNS records to add
+													</caption>
+													<thead>
+														<tr>
+															<th scope="col">Type</th>
+															<th scope="col">Name</th>
+															<th scope="col">Value</th>
+															<th scope="col">Status</th>
+														</tr>
+													</thead>
+													<tbody data-cfg-dns-rows></tbody>
+												</table>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-sender-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-sender-title" class="cfg-card-title">Sender</h3>
+													<p class="cfg-card-desc">What customers see in their inbox.</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-from-name" class="form-label">From name</label
+													><input
+														id="cfg-from-name"
+														type="text"
+														value="Marlo Clothing"
+														class="form-control"
+														required
+													/>
+													<div class="invalid-feedback">Add a name to send from.</div>
+												</div>
+												<div>
+													<label for="cfg-from-email" class="form-label">From address</label
+													><input
+														id="cfg-from-email"
+														type="email"
+														value="orders@marlo.com"
+														class="form-control"
+														required
+													/>
+													<div class="invalid-feedback">
+														Enter an email address on your own domain.
+													</div>
+												</div>
+												<div>
+													<label for="cfg-reply" class="form-label">Replies go to</label
+													><input
+														id="cfg-reply"
+														type="email"
+														value="hello@marlo.com"
+														class="form-control"
+													/>
+													<div class="invalid-feedback">Enter an email address.</div>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article aria-labelledby="cfg-test-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-test-title" class="cfg-card-title">Send a test</h3>
+													<p class="cfg-card-desc">
+														See an order email the way a customer does.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-test-template" class="form-label">Email</label>
+													<select data-cfg-ignore id="cfg-test-template" class="form-select">
+														<option>Order confirmation</option>
+														<option>Shipped, with tracking</option>
+														<option>Subscription renewing soon</option>
+														<option>Refund sent</option>
+													</select>
+												</div>
+												<div>
+													<label for="cfg-test-to" class="form-label">Send to</label
+													><input
+														data-cfg-ignore
+														id="cfg-test-to"
+														type="email"
+														value="elaine@marlo.com"
+														class="form-control"
+														required
+													/>
+													<div class="invalid-feedback">
+														Enter an email address to send the test to.
+													</div>
+												</div>
+											</div>
+											<button
+												data-cfg-test-send
+												type="button"
+												class="btn btn-outline-secondary btn-sm mt-3 btn-loading"
+											>
+												<span class="btn-loading-state btn-loading-idle"
+													><i aria-hidden="true" class="bi bi-send"></i>Send test email</span
+												>
+												<span class="btn-loading-state btn-loading-busy"
+													><span
+														aria-hidden="true"
+														class="spinner-border spinner-border-sm"
+													></span
+													>Sending</span
+												>
+												<span class="btn-loading-state btn-loading-done"
+													><i aria-hidden="true" class="bi bi-check2"></i>Sent</span
+												>
+											</button>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Team: people with access, pending invites and the permission grid. -->
+							<section
+								data-cfg-pane="team"
+								id="cfg-team"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-team"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head cfg-pane-head-row">
+									<div>
+										<h2 class="cfg-pane-title">Team and roles</h2>
+										<p class="cfg-pane-desc">
+											Everyone who can sign in to this admin, and what each role is allowed to do.
+										</p>
+									</div>
+									<button
+										data-bs-toggle="offcanvas"
+										data-bs-target="#cfg-invite"
+										aria-controls="cfg-invite"
+										type="button"
+										class="btn btn-primary btn-sm"
+									>
+										<i aria-hidden="true" class="bi bi-person-plus me-1"></i>Invite people
+									</button>
+								</header>
+								<div class="cfg-grid">
+									<article
+										aria-labelledby="cfg-people-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-people-title" class="cfg-card-title">People</h3>
+													<p class="cfg-card-desc">
+														Change a role straight from the list. Removing someone signs
+														them out at once.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-toolbar">
+												<div class="cfg-search">
+													<i aria-hidden="true" class="bi bi-search"></i>
+													<input
+														data-cfg-people-search
+														data-cfg-ignore
+														aria-label="Search people by name or email"
+														type="search"
+														placeholder="Search by name or email"
+														class="form-control"
+													/>
+												</div>
+												<select
+													data-cfg-people-role
+													data-cfg-ignore
+													aria-label="Show one role"
+													class="form-select cfg-toolbar-select"
+												>
+													<option value="">All roles</option>
+													<option>Owner</option>
+													<option>Admin</option>
+													<option>Staff</option>
+													<option>Packer</option>
+												</select>
+											</div>
+											<div class="table-responsive cfg-table-wrap">
+												<table class="table cfg-table cfg-people align-middle mb-0">
+													<caption class="visually-hidden">
+														People with access
+													</caption>
+													<thead>
+														<tr>
+															<th scope="col">Name</th>
+															<th scope="col">Role</th>
+															<th scope="col">2-step sign-in</th>
+															<th scope="col">Last active</th>
+															<th scope="col">
+																<span class="visually-hidden">Actions</span>
+															</th>
+														</tr>
+													</thead>
+													<tbody data-cfg-people-rows></tbody>
+												</table>
+											</div>
+											<div
+												data-cfg-people-empty
+												class="basalt-empty basalt-empty-compact cfg-empty"
+												hidden
+											>
+												<h4 data-cfg-people-empty-title class="basalt-empty-title">
+													No one matches
+												</h4>
+												<p class="basalt-empty-text">
+													Try part of a first name, or look in every role.
+												</p>
+												<div class="basalt-empty-actions">
+													<button
+														data-cfg-people-clear
+														type="button"
+														class="btn btn-sm btn-outline-secondary"
+													>
+														Clear the search
+													</button>
+												</div>
+											</div>
+											<div data-cfg-people-pager class="basalt-pager cfg-pager">
+												<p
+													data-basalt-pager-range
+													aria-live="polite"
+													class="basalt-pager-range"
+												></p>
+												<nav aria-label="People pages" class="basalt-pager-nav">
+													<ul
+														data-basalt-pager-pages
+														class="mb-0 pagination pagination-sm"
+													></ul>
+												</nav>
+											</div>
+										</div>
+									</article>
+
+									<article aria-labelledby="cfg-invites-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-invites-title" class="cfg-card-title">
+														Waiting to join
+													</h3>
+													<p class="cfg-card-desc">
+														Invites last seven days. Send one again if it got lost.
+													</p>
+												</div>
+											</header>
+											<ul data-cfg-invites class="cfg-invites"></ul>
+											<div
+												data-cfg-invites-empty
+												class="basalt-empty basalt-empty-compact cfg-empty"
+												hidden
+											>
+												<h4 class="basalt-empty-title">No invites waiting</h4>
+												<p class="basalt-empty-text">Everyone you asked has joined.</p>
+												<div class="basalt-empty-actions">
+													<button
+														data-bs-toggle="offcanvas"
+														data-bs-target="#cfg-invite"
+														aria-controls="cfg-invite"
+														type="button"
+														class="btn btn-sm btn-outline-secondary"
+													>
+														Invite someone
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-roles-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-roles-title" class="cfg-card-title">
+														What each role can do
+													</h3>
+													<p class="cfg-card-desc">Owners can always do everything.</p>
+												</div>
+											</header>
+											<div class="table-responsive cfg-table-wrap">
+												<table class="table cfg-table cfg-matrix mb-0">
+													<caption class="visually-hidden">
+														Permissions by role
+													</caption>
+													<thead>
+														<tr>
+															<th scope="col">Area</th>
+															<th scope="col">Admin</th>
+															<th scope="col">Staff</th>
+															<th scope="col">Packer</th>
+														</tr>
+													</thead>
+													<tbody data-cfg-roles-rows></tbody>
+												</table>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Notifications: where each alert goes, the summary email and quiet hours. -->
+							<section
+								data-cfg-pane="notify"
+								id="cfg-notify"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-notify"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Notifications</h2>
+									<p class="cfg-pane-desc">
+										What the team hears about, and where. These are for staff; customer emails live
+										under Email sending.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-alerts-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-alerts-title" class="cfg-card-title">Alerts</h3>
+													<p class="cfg-card-desc">Check where each one should reach you.</p>
+												</div>
+												<button
+													data-cfg-alerts-quiet
+													type="button"
+													class="btn btn-outline-secondary btn-sm"
+												>
+													Email only
+												</button>
+											</header>
+											<div class="table-responsive cfg-table-wrap">
+												<table class="table cfg-table cfg-matrix align-middle mb-0">
+													<caption class="visually-hidden">
+														Where each alert is sent
+													</caption>
+													<thead>
+														<tr>
+															<th scope="col">When</th>
+															<th scope="col">Email</th>
+															<th scope="col">In the app</th>
+															<th scope="col">Text message</th>
+														</tr>
+													</thead>
+													<tbody data-cfg-alert-rows></tbody>
+												</table>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-digest-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-digest-title" class="cfg-card-title">Sales summary</h3>
+													<p class="cfg-card-desc">
+														One email with orders, top sellers and stock running low.
+													</p>
+												</div>
+											</header>
+											<fieldset class="mb-3">
+												<legend class="form-label">How often</legend>
+												<div
+													data-basalt-segmented
+													data-cfg-digest
+													role="radiogroup"
+													aria-label="How often"
+													class="basalt-segmented"
+												>
+													<input
+														id="cfg-digest-off"
+														type="radio"
+														name="cfg-digest"
+														value="off"
+														class="btn-check"
+													/>
+													<label for="cfg-digest-off" class="basalt-segmented-option"
+														>Off</label
+													>
+													<input
+														id="cfg-digest-day"
+														type="radio"
+														name="cfg-digest"
+														value="day"
+														class="btn-check"
+														checked
+													/>
+													<label for="cfg-digest-day" class="basalt-segmented-option"
+														>Daily</label
+													>
+													<input
+														id="cfg-digest-week"
+														type="radio"
+														name="cfg-digest"
+														value="week"
+														class="btn-check"
+													/>
+													<label for="cfg-digest-week" class="basalt-segmented-option"
+														>Weekly</label
+													>
+												</div>
+											</fieldset>
+											<div data-cfg-digest-fields class="cfg-fields">
+												<div>
+													<label for="cfg-digest-time" class="form-label">Send at</label>
+													<select id="cfg-digest-time" class="form-select">
+														<option>6:00 AM</option>
+														<option selected>7:30 AM</option>
+														<option>9:00 AM</option>
+														<option>6:00 PM</option>
+													</select>
+												</div>
+											</div>
+											<p data-cfg-digest-note aria-live="polite" class="cfg-note">
+												Arrives every morning at 7:30 AM.
+											</p>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-quiet-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-quiet-title" class="cfg-card-title">
+														Quiet hours and stock
+													</h3>
+													<p class="cfg-card-desc">
+														Texts and app alerts wait until morning. Failed payments still
+														come through.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-switch">
+												<div class="cfg-switch-text">
+													<label for="cfg-quiet" class="cfg-switch-title">Quiet hours</label>
+													<p id="cfg-quiet-d" class="cfg-switch-desc">
+														From 9 PM to 7 AM, shop time.
+													</p>
+												</div>
+												<div class="form-check form-switch m-0">
+													<input
+														id="cfg-quiet"
+														role="switch"
+														aria-describedby="cfg-quiet-d"
+														type="checkbox"
+														class="form-check-input"
+														checked
+													/>
+												</div>
+											</div>
+											<div class="cfg-inline-field">
+												<label for="cfg-low-stock" class="form-label mb-0"
+													>Warn when a product drops below, in units</label
+												>
+												<div data-basalt-stepper class="basalt-stepper">
+													<button
+														data-basalt-step="-1"
+														aria-label="Five units fewer"
+														type="button"
+														class="basalt-stepper-btn"
+													>
+														<i aria-hidden="true" class="bi bi-dash-lg"></i>
+													</button>
+													<input
+														id="cfg-low-stock"
+														type="number"
+														value="20"
+														min="5"
+														max="200"
+														step="5"
+														class="basalt-stepper-input"
+														inputmode="numeric"
+													/>
+													<button
+														data-basalt-step="1"
+														aria-label="Five units more"
+														type="button"
+														class="basalt-stepper-btn"
+													>
+														<i aria-hidden="true" class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Billing: plan usage, the card on file, invoice recipients and past invoices. -->
+							<section
+								data-cfg-pane="billing"
+								id="cfg-billing"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-billing"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Plan and billing</h2>
+									<p class="cfg-pane-desc">
+										What this admin costs, how much of the plan you use, and every invoice so far.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										aria-labelledby="cfg-plan-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-plan-title" class="cfg-card-title">
+														<span data-cfg-plan-name>Pro</span> plan
+													</h3>
+													<p class="cfg-card-desc">
+														<span data-cfg-plan-price>$79 a month</span>, renews on Oct 14.
+														This month so far:
+													</p>
+												</div>
+												<button
+													data-bs-toggle="modal"
+													data-bs-target="#cfg-plan"
+													type="button"
+													class="btn btn-outline-secondary btn-sm"
+												>
+													Change plan
+												</button>
+											</header>
+											<div class="cfg-usage">
+												<div class="basalt-rings cfg-usage-rings">
+													<svg aria-hidden="true" viewBox="0 0 120 120">
+														<g class="cfg-tone-1">
+															<circle
+																r="54"
+																cx="60"
+																cy="60"
+																class="basalt-rings-track"
+															></circle>
+															<path
+																data-cfg-usage-ring="0"
+																d="M114 60 A54 54 0 1 1 6 60 A54 54 0 1 1 114 60"
+																class="basalt-rings-bar"
+																pathLength="100"
+															></path>
+														</g>
+														<g class="cfg-tone-2">
+															<circle
+																r="42"
+																cx="60"
+																cy="60"
+																class="basalt-rings-track"
+															></circle>
+															<path
+																data-cfg-usage-ring="1"
+																d="M102 60 A42 42 0 1 1 18 60 A42 42 0 1 1 102 60"
+																class="basalt-rings-bar"
+																pathLength="100"
+															></path>
+														</g>
+														<g class="cfg-tone-3">
+															<circle
+																r="30"
+																cx="60"
+																cy="60"
+																class="basalt-rings-track"
+															></circle>
+															<path
+																data-cfg-usage-ring="2"
+																d="M90 60 A30 30 0 1 1 30 60 A30 30 0 1 1 90 60"
+																class="basalt-rings-bar"
+																pathLength="100"
+															></path>
+														</g>
+													</svg>
+													<div aria-hidden="true" class="basalt-rings-center">
+														<span data-cfg-usage-top class="basalt-rings-value">61%</span
+														><span class="basalt-rings-caption">of orders</span>
+													</div>
+												</div>
+												<ul
+													data-cfg-usage-list
+													aria-label="Plan usage"
+													class="cfg-usage-list"
+												></ul>
+											</div>
+										</div>
+									</article>
+
+									<article aria-labelledby="cfg-card-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-card-title" class="cfg-card-title">Payment method</h3>
+													<p class="cfg-card-desc">Charged on the 14th of each month.</p>
+												</div>
+											</header>
+											<div data-cfg-paycard class="cfg-paycard">
+												<span aria-hidden="true" class="cfg-paycard-brand"
+													><i class="bi bi-credit-card-2-front"></i
+												></span>
+												<div class="cfg-paycard-text">
+													<p data-cfg-card-num class="cfg-paycard-num">Visa ending 4242</p>
+													<p data-cfg-card-exp class="cfg-paycard-exp">Expires 11/26</p>
+												</div>
+												<span data-cfg-card-status class="basalt-status basalt-status-warning"
+													><i aria-hidden="true" class="bi bi-hourglass-split"></i>Expires
+													soon</span
+												>
+											</div>
+											<div class="d-flex flex-wrap gap-2 mt-3">
+												<button
+													data-bs-toggle="offcanvas"
+													data-bs-target="#cfg-card"
+													aria-controls="cfg-card"
+													type="button"
+													class="btn btn-primary btn-sm"
+												>
+													Update card
+												</button>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-billto-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-billto-title" class="cfg-card-title">Invoices go to</h3>
+													<p class="cfg-card-desc">
+														Add your bookkeeper so they get a copy too.
+													</p>
+												</div>
+											</header>
+											<label for="cfg-billto-input" class="form-label">Email addresses</label>
+											<div
+												data-basalt-tags
+												data-max="4"
+												data-full-placeholder="Four is the limit"
+												data-cfg-billto
+												class="basalt-tags"
+											>
+												<span data-value="accounts@marlo.com" class="basalt-tags-tag"
+													>accounts@marlo.com</span
+												>
+												<span data-value="elaine@marlo.com" class="basalt-tags-tag"
+													>elaine@marlo.com</span
+												>
+												<input
+													data-cfg-ignore
+													id="cfg-billto-input"
+													aria-describedby="cfg-billto-help"
+													type="text"
+													placeholder="Add an email"
+													autocomplete="off"
+													class="basalt-tags-input"
+												/>
+											</div>
+											<input data-basalt-tags-value id="cfg-billto" type="hidden" />
+											<div class="basalt-tags-meta cfg-help">
+												<span id="cfg-billto-help">Enter or comma adds one.</span
+												><span data-basalt-tags-count></span>
+											</div>
+											<p data-cfg-billto-note aria-live="polite" class="cfg-note"></p>
+										</div>
+									</article>
+
+									<article
+										aria-labelledby="cfg-invoices-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-invoices-title" class="cfg-card-title">Invoices</h3>
+													<p class="cfg-card-desc">
+														Each one downloads as a plain text copy for your records.
+													</p>
+												</div>
+											</header>
+											<div data-cfg-inv-loading aria-hidden="true" class="cfg-inv-loading">
+												<span class="basalt-skeleton basalt-skeleton-line"></span>
+												<span class="basalt-skeleton basalt-skeleton-line"></span>
+												<span class="basalt-skeleton basalt-skeleton-line"></span>
+												<span class="basalt-skeleton basalt-skeleton-line"></span>
+											</div>
+											<div data-cfg-inv-ready hidden>
+												<div class="table-responsive cfg-table-wrap">
+													<table class="table cfg-table align-middle mb-0">
+														<caption class="visually-hidden">
+															Invoices
+														</caption>
+														<thead>
+															<tr>
+																<th scope="col">Invoice</th>
+																<th scope="col">Date</th>
+																<th scope="col">Amount</th>
+																<th scope="col">Status</th>
+																<th scope="col">
+																	<span class="visually-hidden">Download</span>
+																</th>
+															</tr>
+														</thead>
+														<tbody data-cfg-inv-rows></tbody>
+													</table>
+												</div>
+												<div data-cfg-inv-pager class="basalt-pager cfg-pager">
+													<p
+														data-basalt-pager-range
+														aria-live="polite"
+														class="basalt-pager-range"
+													></p>
+													<nav aria-label="Invoice pages" class="basalt-pager-nav">
+														<ul
+															data-basalt-pager-pages
+															class="mb-0 pagination pagination-sm"
+														></ul>
+													</nav>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- API: keys in use, the request limit and the shop ID apps ask for. -->
+							<section
+								data-cfg-pane="api"
+								id="cfg-api"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-api"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head cfg-pane-head-row">
+									<div>
+										<h2 class="cfg-pane-title">API keys</h2>
+										<p class="cfg-pane-desc">
+											Keys let other apps read or change shop data. Give each app its own key,
+											with only what it needs.
+										</p>
+									</div>
+									<button
+										data-bs-toggle="offcanvas"
+										data-bs-target="#cfg-key"
+										aria-controls="cfg-key"
+										type="button"
+										class="btn btn-primary btn-sm"
+									>
+										<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>New key
+									</button>
+								</header>
+								<div class="cfg-grid">
+									<article
+										aria-labelledby="cfg-keys-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-keys-title" class="cfg-card-title">Keys in use</h3>
+													<p class="cfg-card-desc">
+														Only the start of each key is kept. Replacing a key keeps the
+														old one working for 24 hours.
+													</p>
+												</div>
+											</header>
+											<ul data-cfg-keys class="cfg-keys"></ul>
+											<div
+												data-cfg-keys-empty
+												class="basalt-empty basalt-empty-framed cfg-empty"
+												hidden
+											>
+												<h4 class="basalt-empty-title">No API keys</h4>
+												<p class="basalt-empty-text">
+													Nothing outside the admin can read your shop data. Make a key when
+													an app asks for one.
+												</p>
+												<div class="basalt-empty-actions">
+													<button
+														data-bs-toggle="offcanvas"
+														data-bs-target="#cfg-key"
+														aria-controls="cfg-key"
+														type="button"
+														class="btn btn-sm btn-primary"
+													>
+														<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>New key
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-limits-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-limits-title" class="cfg-card-title">Limits</h3>
+													<p class="cfg-card-desc">
+														Apps that go over get asked to slow down, not cut off.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-inline-field">
+												<label for="cfg-rate" class="form-label mb-0"
+													>Requests a minute, per key</label
+												>
+												<div data-basalt-stepper class="basalt-stepper">
+													<button
+														data-basalt-step="-1"
+														aria-label="Ten fewer requests"
+														type="button"
+														class="basalt-stepper-btn"
+													>
+														<i aria-hidden="true" class="bi bi-dash-lg"></i>
+													</button>
+													<input
+														id="cfg-rate"
+														type="number"
+														value="120"
+														min="30"
+														max="600"
+														step="10"
+														class="basalt-stepper-input"
+														inputmode="numeric"
+													/>
+													<button
+														data-basalt-step="1"
+														aria-label="Ten more requests"
+														type="button"
+														class="basalt-stepper-btn"
+													>
+														<i aria-hidden="true" class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</div>
+											<div class="cfg-switch">
+												<div class="cfg-switch-text">
+													<label for="cfg-api-log" class="cfg-switch-title"
+														>Keep a log of every request</label
+													>
+													<p id="cfg-api-log-d" class="cfg-switch-desc">
+														Kept for 30 days. Handy when an app misbehaves.
+													</p>
+												</div>
+												<div class="form-check form-switch m-0">
+													<input
+														id="cfg-api-log"
+														role="switch"
+														aria-describedby="cfg-api-log-d"
+														type="checkbox"
+														class="form-check-input"
+														checked
+													/>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article aria-labelledby="cfg-apidocs-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-apidocs-title" class="cfg-card-title">Shop ID</h3>
+													<p class="cfg-card-desc">Apps ask for this along with a key.</p>
+												</div>
+											</header>
+											<div class="cfg-copy-field">
+												<label for="cfg-shop-id" class="visually-hidden">Shop ID</label>
+												<input
+													data-cfg-ignore
+													id="cfg-shop-id"
+													type="text"
+													value="shop_7614_basalt"
+													class="form-control cfg-mono"
+													readonly
+												/>
+												<button
+													data-basalt-copy="#cfg-shop-id"
+													type="button"
+													class="btn btn-outline-secondary btn-copy"
+												>
+													<span class="btn-copy-idle"
+														><i aria-hidden="true" class="bi bi-clipboard"></i>Copy</span
+													>
+													<span class="btn-copy-done"
+														><i aria-hidden="true" class="bi bi-check2"></i>Copied</span
+													>
+												</button>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Webhooks: each address with its status, a test button and its delivery log. -->
+							<section
+								data-cfg-pane="hooks"
+								id="cfg-hooks"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-hooks"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head cfg-pane-head-row">
+									<div>
+										<h2 class="cfg-pane-title">Webhooks</h2>
+										<p class="cfg-pane-desc">
+											When something happens in the shop, we tell these addresses. Failed sends
+											are retried for a day before the address is paused.
+										</p>
+									</div>
+									<button
+										data-bs-toggle="offcanvas"
+										data-bs-target="#cfg-hook"
+										aria-controls="cfg-hook"
+										type="button"
+										class="btn btn-primary btn-sm"
+									>
+										<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>Add an address
+									</button>
+								</header>
+								<div class="cfg-grid">
+									<article
+										aria-labelledby="cfg-hooks-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-hooks-title" class="cfg-card-title">Addresses</h3>
+													<p class="cfg-card-desc">
+														Send a test to see an address answer, or open its sends to see
+														what went out.
+													</p>
+												</div>
+											</header>
+											<ul data-cfg-hooks class="cfg-hooks"></ul>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Security: 2-step rules, session limits, allowed networks and signed-in devices. -->
+							<section
+								data-cfg-pane="security"
+								id="cfg-security"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-security"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Security</h2>
+									<p class="cfg-pane-desc">
+										Sign-in rules for everyone on the team, and the devices signed in right now.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-2fa-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-2fa-title" class="cfg-card-title">2-step sign-in</h3>
+													<p class="cfg-card-desc">
+														A code from a phone, or a security key, on top of the password.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-switches">
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-2fa-all" class="cfg-switch-title"
+															>Everyone must use it</label
+														>
+														<p id="cfg-2fa-all-d" class="cfg-switch-desc">
+															People without it are asked to set it up when they next sign
+															in.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-2fa-all"
+															role="switch"
+															aria-describedby="cfg-2fa-all-d"
+															type="checkbox"
+															class="form-check-input"
+														/>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-2fa-admin" class="cfg-switch-title"
+															>Owners and admins must use it</label
+														>
+														<p id="cfg-2fa-admin-d" class="cfg-switch-desc">
+															Always on while the rule above is on.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-2fa-admin"
+															role="switch"
+															aria-describedby="cfg-2fa-admin-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-2fa-keys" class="cfg-switch-title"
+															>Allow security keys and passkeys</label
+														>
+														<p id="cfg-2fa-keys-d" class="cfg-switch-desc">
+															No code to type. Tap the key or use a fingerprint.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-2fa-keys"
+															role="switch"
+															aria-describedby="cfg-2fa-keys-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-session-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-session-title" class="cfg-card-title">
+														Sessions and passwords
+													</h3>
+													<p class="cfg-card-desc">
+														Shorter times suit a shared iPad on the packing bench.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-idle" class="form-label"
+														>Sign out after no activity for</label
+													>
+													<select id="cfg-idle" class="form-select">
+														<option>15 minutes</option>
+														<option>30 minutes</option>
+														<option selected>2 hours</option>
+														<option>8 hours</option>
+													</select>
+												</div>
+												<div class="cfg-inline-field">
+													<label for="cfg-pw-len" class="form-label mb-0"
+														>Shortest password, in characters</label
+													>
+													<div data-basalt-stepper class="basalt-stepper">
+														<button
+															data-basalt-step="-1"
+															aria-label="One character fewer"
+															type="button"
+															class="basalt-stepper-btn"
+														>
+															<i aria-hidden="true" class="bi bi-dash-lg"></i>
+														</button>
+														<input
+															id="cfg-pw-len"
+															type="number"
+															value="12"
+															min="8"
+															max="32"
+															class="basalt-stepper-input"
+															inputmode="numeric"
+														/>
+														<button
+															data-basalt-step="1"
+															aria-label="One character more"
+															type="button"
+															class="basalt-stepper-btn"
+														>
+															<i aria-hidden="true" class="bi bi-plus-lg"></i>
+														</button>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-pw-leaked" class="cfg-switch-title"
+															>Refuse passwords found in data leaks</label
+														>
+														<p id="cfg-pw-leaked-d" class="cfg-switch-desc">
+															Checked against a list of known leaked passwords.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-pw-leaked"
+															role="switch"
+															aria-describedby="cfg-pw-leaked-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-ip-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-ip-title" class="cfg-card-title">
+														Admin only from these networks
+													</h3>
+													<p class="cfg-card-desc">
+														The shop and the API still work from anywhere. Leave it empty to
+														allow every network.
+													</p>
+												</div>
+											</header>
+											<label for="cfg-ip-input" class="form-label">Network addresses</label>
+											<div
+												data-basalt-tags
+												data-max="8"
+												data-full-placeholder="Eight is the limit"
+												data-cfg-ips
+												class="basalt-tags"
+											>
+												<span data-value="10.24.6.0/24" class="basalt-tags-tag"
+													>10.24.6.0/24</span
+												>
+												<span data-value="198.51.100.0/24" class="basalt-tags-tag"
+													>198.51.100.0/24</span
+												>
+												<span data-value="203.0.113.9" class="basalt-tags-tag"
+													>203.0.113.9</span
+												>
+												<input
+													data-cfg-ignore
+													id="cfg-ip-input"
+													aria-describedby="cfg-ip-help cfg-ip-note"
+													type="text"
+													placeholder="Like 203.0.113.9"
+													autocomplete="off"
+													class="basalt-tags-input cfg-mono"
+												/>
+											</div>
+											<input data-basalt-tags-value id="cfg-ips" type="hidden" />
+											<div class="basalt-tags-meta cfg-help">
+												<span id="cfg-ip-help">One address or range at a time.</span
+												><span data-basalt-tags-count></span>
+											</div>
+											<p data-cfg-ip-note id="cfg-ip-note" aria-live="polite" class="cfg-note">
+												Your address now is 203.0.113.9, which is on the list.
+											</p>
+										</div>
+									</article>
+
+									<article aria-labelledby="cfg-devices-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-devices-title" class="cfg-card-title">Signed in now</h3>
+													<p class="cfg-card-desc">
+														Your own devices. Sign out anything you don't recognize.
+													</p>
+												</div>
+											</header>
+											<ul data-cfg-devices class="cfg-devices"></ul>
+											<button
+												data-basalt-confirm
+												data-cfg-signout-all
+												type="button"
+												class="btn btn-outline-danger btn-sm btn-confirm mt-3"
+											>
+												<span class="btn-confirm-idle"
+													><i aria-hidden="true" class="bi bi-box-arrow-right"></i>Sign out
+													everywhere else</span
+												>
+												<span class="btn-confirm-ask">Click again to sign out</span>
+											</button>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Data: nightly backups, where data is kept and the export. -->
+							<section
+								data-cfg-pane="data"
+								id="cfg-data"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-data"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Data and backups</h2>
+									<p class="cfg-pane-desc">
+										A full copy of the shop is made every night at 11:30 PM. Keep your own copy with
+										an export.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										aria-labelledby="cfg-backups-title"
+										class="card basalt-box cfg-card cfg-card-wide"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-backups-title" class="cfg-card-title">
+														Nightly backups
+													</h3>
+													<p data-cfg-backup-sum class="cfg-card-desc">
+														The last two nights failed. The copy from Sep 26 is the newest
+														good one.
+													</p>
+												</div>
+												<button
+													data-cfg-backup-now
+													type="button"
+													class="btn btn-primary btn-sm btn-loading btn-loading-progress"
+												>
+													<span class="btn-loading-state btn-loading-idle"
+														><i aria-hidden="true" class="bi bi-cloud-arrow-up"></i>Back up
+														now</span
+													>
+													<span class="btn-loading-state btn-loading-busy"
+														><span
+															aria-hidden="true"
+															class="spinner-border spinner-border-sm"
+														></span
+														>Backing up <span data-btn-progress>0%</span></span
+													>
+													<span class="btn-loading-state btn-loading-done"
+														><i aria-hidden="true" class="bi bi-check2"></i>Backed up</span
+													>
+												</button>
+											</header>
+											<div class="table-responsive cfg-table-wrap">
+												<table class="table cfg-table align-middle mb-0">
+													<caption class="visually-hidden">
+														Backups, newest first
+													</caption>
+													<thead>
+														<tr>
+															<th scope="col">Started</th>
+															<th scope="col">Size</th>
+															<th scope="col">Status</th>
+															<th scope="col">
+																<span class="visually-hidden">Actions</span>
+															</th>
+														</tr>
+													</thead>
+													<tbody data-cfg-backup-rows></tbody>
+												</table>
+											</div>
+											<div data-cfg-backup-pager class="basalt-pager cfg-pager">
+												<p
+													data-basalt-pager-range
+													aria-live="polite"
+													class="basalt-pager-range"
+												></p>
+												<nav aria-label="Backup pages" class="basalt-pager-nav">
+													<ul
+														data-basalt-pager-pages
+														class="mb-0 pagination pagination-sm"
+													></ul>
+												</nav>
+											</div>
+										</div>
+									</article>
+
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-storage-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-storage-title" class="cfg-card-title">
+														Where data is kept
+													</h3>
+													<p class="cfg-card-desc">
+														Moving region takes about an hour, and the shop stays open.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-fields">
+												<div>
+													<label for="cfg-region" class="form-label">Region</label>
+													<select id="cfg-region" class="form-select">
+														<option selected>United States, west</option>
+														<option>United States, east</option>
+														<option>United States, central</option>
+														<option>United States, south</option>
+													</select>
+												</div>
+												<div class="cfg-fields-pair">
+													<div>
+														<label for="cfg-keep-deleted" class="form-label"
+															>Keep deleted items for</label
+														>
+														<select id="cfg-keep-deleted" class="form-select">
+															<option>7 days</option>
+															<option>30 days</option>
+															<option selected>90 days</option>
+														</select>
+													</div>
+													<div>
+														<label for="cfg-keep-log" class="form-label"
+															>Keep the change history for</label
+														>
+														<select id="cfg-keep-log" class="form-select">
+															<option>6 months</option>
+															<option selected>2 years</option>
+															<option>5 years</option>
+															<option>As long as the account is open</option>
+														</select>
+													</div>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article aria-labelledby="cfg-export-title" class="card basalt-box cfg-card">
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-export-title" class="cfg-card-title">
+														Export your data
+													</h3>
+													<p class="cfg-card-desc">
+														Pick what to include. The file downloads straight away.
+													</p>
+												</div>
+											</header>
+											<fieldset>
+												<legend class="visually-hidden">What to include</legend>
+												<div
+													data-cfg-export-what
+													class="basalt-choices basalt-choices-compact cfg-export-choices"
+												>
+													<label class="basalt-choice"
+														><input
+															data-cfg-ignore
+															type="checkbox"
+															value="orders"
+															checked
+														/>Orders</label
+													>
+													<label class="basalt-choice"
+														><input
+															data-cfg-ignore
+															type="checkbox"
+															value="customers"
+															checked
+														/>Customers</label
+													>
+													<label class="basalt-choice"
+														><input
+															data-cfg-ignore
+															type="checkbox"
+															value="products"
+														/>Products</label
+													>
+													<label class="basalt-choice"
+														><input
+															data-cfg-ignore
+															type="checkbox"
+															value="subscriptions"
+														/>Subscriptions</label
+													>
+												</div>
+											</fieldset>
+											<div class="cfg-export-row">
+												<div
+													data-basalt-segmented
+													role="radiogroup"
+													aria-label="File type"
+													class="basalt-segmented basalt-segmented-sm"
+												>
+													<input
+														data-cfg-ignore
+														id="cfg-export-csv"
+														type="radio"
+														name="cfg-export-fmt"
+														value="csv"
+														class="btn-check"
+														checked
+													/>
+													<label for="cfg-export-csv" class="basalt-segmented-option"
+														>CSV</label
+													>
+													<input
+														data-cfg-ignore
+														id="cfg-export-json"
+														type="radio"
+														name="cfg-export-fmt"
+														value="json"
+														class="btn-check"
+													/>
+													<label for="cfg-export-json" class="basalt-segmented-option"
+														>JSON</label
+													>
+												</div>
+												<button
+													data-cfg-export
+													type="button"
+													class="btn btn-outline-secondary btn-sm btn-loading btn-export"
+												>
+													<span class="btn-loading-state btn-loading-idle"
+														><i aria-hidden="true" class="bi bi-download"></i>Export</span
+													>
+													<span class="btn-loading-state btn-loading-busy"
+														><span
+															aria-hidden="true"
+															class="spinner-border spinner-border-sm"
+														></span
+														>Preparing</span
+													>
+													<span class="btn-loading-state btn-loading-done"
+														><i aria-hidden="true" class="bi bi-check2"></i>Downloaded</span
+													>
+												</button>
+											</div>
+											<p data-cfg-export-note aria-live="polite" class="cfg-note"></p>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Advanced: early features and the actions that are hard to undo. -->
+							<section
+								data-cfg-pane="advanced"
+								id="cfg-advanced"
+								role="tabpanel"
+								aria-labelledby="cfg-tab-advanced"
+								tabindex="0"
+								class="tab-pane fade cfg-pane"
+							>
+								<header class="cfg-pane-head">
+									<h2 class="cfg-pane-title">Advanced</h2>
+									<p class="cfg-pane-desc">
+										Features still being tried out, and a few actions that are hard to take back.
+									</p>
+								</header>
+								<div class="cfg-grid">
+									<article
+										data-cfg-form
+										aria-labelledby="cfg-early-title"
+										class="card basalt-box cfg-card"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-early-title" class="cfg-card-title">Early features</h3>
+													<p class="cfg-card-desc">
+														Try them out on your own shop. Turn one off and everything goes
+														back as it was.
+													</p>
+												</div>
+											</header>
+											<div class="cfg-switches">
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-ff-views" class="cfg-switch-title"
+															>Saved views on every list
+															<span class="basalt-status basalt-status-info"
+																>New</span
+															></label
+														>
+														<p id="cfg-ff-views-d" class="cfg-switch-desc">
+															Keep a filter and share it with the team.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-ff-views"
+															role="switch"
+															aria-describedby="cfg-ff-views-d"
+															type="checkbox"
+															class="form-check-input"
+															checked
+														/>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-ff-bundles" class="cfg-switch-title"
+															>Build-a-bundle</label
+														>
+														<p id="cfg-ff-bundles-d" class="cfg-switch-desc">
+															Shoppers pick a blazer, sunglasses and a pair of loafers and
+															get the bundle price.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-ff-bundles"
+															role="switch"
+															aria-describedby="cfg-ff-bundles-d"
+															type="checkbox"
+															class="form-check-input"
+														/>
+													</div>
+												</div>
+												<div class="cfg-switch">
+													<div class="cfg-switch-text">
+														<label for="cfg-ff-sandbox" class="cfg-switch-title"
+															>Practice shop</label
+														>
+														<p id="cfg-ff-sandbox-d" class="cfg-switch-desc">
+															A copy of the shop, refreshed nightly, for trying things
+															safely.
+														</p>
+													</div>
+													<div class="form-check form-switch m-0">
+														<input
+															id="cfg-ff-sandbox"
+															role="switch"
+															aria-describedby="cfg-ff-sandbox-d"
+															type="checkbox"
+															class="form-check-input"
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+									</article>
+
+									<article
+										aria-labelledby="cfg-danger-title"
+										class="card basalt-box cfg-card cfg-danger"
+									>
+										<div class="card-body">
+											<header class="cfg-card-head">
+												<div>
+													<h3 id="cfg-danger-title" class="cfg-card-title">Danger zone</h3>
+													<p class="cfg-card-desc">
+														Each of these asks before it does anything.
+													</p>
+												</div>
+											</header>
+											<ul class="cfg-danger-list">
+												<li class="cfg-danger-row">
+													<div>
+														<p class="cfg-danger-name">Clear saved prices</p>
+														<p class="cfg-danger-desc">
+															Every price is worked out fresh. Pages are slower for a few
+															minutes.
+														</p>
+													</div>
+													<button
+														data-basalt-confirm
+														data-cfg-danger="cache"
+														type="button"
+														class="btn btn-outline-danger btn-sm btn-confirm"
+													>
+														<span class="btn-confirm-idle">Clear prices</span>
+														<span class="btn-confirm-ask">Click again</span>
+													</button>
+												</li>
+												<li class="cfg-danger-row">
+													<div>
+														<p class="cfg-danger-name">Rebuild the search</p>
+														<p class="cfg-danger-desc">
+															Search may miss new products for about ten minutes.
+														</p>
+													</div>
+													<button
+														data-cfg-danger="search"
+														type="button"
+														class="btn btn-outline-danger btn-sm btn-loading"
+													>
+														<span class="btn-loading-state btn-loading-idle">Rebuild</span>
+														<span class="btn-loading-state btn-loading-busy"
+															><span
+																aria-hidden="true"
+																class="spinner-border spinner-border-sm"
+															></span
+															>Rebuilding</span
+														>
+														<span class="btn-loading-state btn-loading-done"
+															><i aria-hidden="true" class="bi bi-check2"></i
+															>Rebuilt</span
+														>
+													</button>
+												</li>
+												<li class="cfg-danger-row">
+													<div>
+														<p class="cfg-danger-name">Hand the shop to someone else</p>
+														<p class="cfg-danger-desc">
+															They become the owner and you become an admin.
+														</p>
+													</div>
+													<button
+														data-bs-toggle="modal"
+														data-bs-target="#cfg-transfer"
+														type="button"
+														class="btn btn-outline-danger btn-sm"
+													>
+														Hand over
+													</button>
+												</li>
+												<li class="cfg-danger-row">
+													<div>
+														<p class="cfg-danger-name">Close the shop for good</p>
+														<p class="cfg-danger-desc">
+															Orders stop and the shop page goes offline. Data is kept for
+															30 days.
+														</p>
+													</div>
+													<button
+														data-bs-toggle="modal"
+														data-bs-target="#cfg-close"
+														type="button"
+														class="btn btn-danger btn-sm"
+													>
+														Close the shop
+													</button>
+												</li>
+											</ul>
+										</div>
+									</article>
+								</div>
+							</section>
+						</div>
+					</div>
+
+					<!-- Sticky bar that counts held-back edits and offers Save or Discard. -->
+					<div data-cfg-savebar role="region" aria-label="Unsaved changes" class="cfg-savebar" hidden>
+						<p aria-live="polite" class="cfg-savebar-text">
+							<i aria-hidden="true" class="bi bi-pencil-square"></i
+							><span data-cfg-savebar-text>1 unsaved change</span>
+						</p>
+						<div class="cfg-savebar-actions">
+							<button data-cfg-discard type="button" class="btn btn-outline-secondary btn-sm">
+								Discard
+							</button>
+							<button data-cfg-save type="button" class="btn btn-primary btn-sm btn-loading">
+								<span class="btn-loading-state btn-loading-idle"
+									><i aria-hidden="true" class="bi bi-check2"></i>Save changes</span
+								>
+								<span class="btn-loading-state btn-loading-busy"
+									><span aria-hidden="true" class="spinner-border spinner-border-sm"></span
+									>Saving</span
+								>
+								<span class="btn-loading-state btn-loading-done"
+									><i aria-hidden="true" class="bi bi-check2"></i>Saved</span
+								>
+								<span class="btn-loading-state btn-loading-fail"
+									><i aria-hidden="true" class="bi bi-exclamation-circle"></i>Check the form</span
+								>
+							</button>
+						</div>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Command menu for jumping to any setting; settings.js builds its list from the page. -->
+		<div
+			id="cfg-find"
+			role="dialog"
+			aria-label="Find a setting"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade basalt-modal-command cfg-dialog"
+		>
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div data-cfg-command class="basalt-command">
+						<div class="basalt-command-search">
+							<i aria-hidden="true" class="bi bi-search"></i>
+							<input
+								role="combobox"
+								aria-expanded="true"
+								aria-controls="cfg-find-list"
+								aria-autocomplete="list"
+								aria-label="Find a setting by name"
+								type="text"
+								placeholder="Search settings, like tax, logo or backups"
+								autocomplete="off"
+								class="basalt-command-input"
+								spellcheck="false"
+							/>
+							<kbd class="basalt-command-esc">Esc</kbd>
+						</div>
+						<div
+							data-cfg-command-list
+							id="cfg-find-list"
+							role="listbox"
+							aria-label="Matching settings"
+							class="basalt-command-list"
+						></div>
+						<div class="basalt-command-empty" hidden>
+							<i aria-hidden="true" class="bi bi-search"></i>
+							<p>No setting matches "<span data-basalt-command-term></span>".</p>
+						</div>
+						<div aria-hidden="true" class="basalt-command-foot">
+							<span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+							<span><kbd>Enter</kbd> open</span>
+							<span><kbd>Esc</kbd> close</span>
+							<span data-basalt-command-count class="basalt-command-count"></span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Drawer for inviting people by email with a starting role. -->
+		<div
+			id="cfg-invite"
+			role="dialog"
+			aria-labelledby="cfg-invite-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer cfg-dialog"
+		>
+			<div class="offcanvas-header">
+				<div>
+					<h2 id="cfg-invite-title" class="offcanvas-title">Invite people</h2>
+					<p class="basalt-drawer-sub">They get an email with a link that works for seven days.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<form data-cfg-invite-form class="basalt-drawer-form" novalidate>
+				<div class="offcanvas-body">
+					<div class="basalt-drawer-section">
+						<label for="cfg-invite-input" class="form-label">Email addresses</label>
+						<div
+							data-basalt-tags
+							data-max="10"
+							data-full-placeholder="Ten at a time"
+							data-cfg-invite-tags
+							class="basalt-tags"
+						>
+							<input
+								id="cfg-invite-input"
+								aria-describedby="cfg-invite-help cfg-invite-err"
+								type="text"
+								placeholder="name@example.com"
+								autocomplete="off"
+								class="basalt-tags-input"
+							/>
+						</div>
+						<input data-basalt-tags-value type="hidden" />
+						<div class="basalt-tags-meta cfg-help">
+							<span id="cfg-invite-help">Enter or comma adds one. Paste a list to add them all.</span
+							><span data-basalt-tags-count></span>
+						</div>
+						<p data-cfg-invite-err id="cfg-invite-err" aria-live="polite" class="cfg-field-error"></p>
+					</div>
+					<fieldset class="basalt-drawer-section">
+						<legend class="basalt-drawer-legend">Role</legend>
+						<div class="basalt-choices cfg-role-choices">
+							<label class="basalt-choice"
+								><input type="radio" name="cfg-invite-role" value="Admin" /><i
+									aria-hidden="true"
+									class="bi bi-person-gear"
+								></i
+								>Admin<span class="basalt-choice-hint">Everything but billing</span></label
+							>
+							<label class="basalt-choice"
+								><input type="radio" name="cfg-invite-role" value="Staff" checked /><i
+									aria-hidden="true"
+									class="bi bi-person"
+								></i
+								>Staff<span class="basalt-choice-hint">Orders and customers</span></label
+							>
+							<label class="basalt-choice"
+								><input type="radio" name="cfg-invite-role" value="Packer" /><i
+									aria-hidden="true"
+									class="bi bi-box-seam"
+								></i
+								>Packer<span class="basalt-choice-hint">Packing list only</span></label
+							>
+						</div>
+					</fieldset>
+					<div class="basalt-drawer-section">
+						<label for="cfg-invite-msg" class="form-label"
+							>A note with the invite <span class="cfg-optional">optional</span></label
+						>
+						<textarea
+							id="cfg-invite-msg"
+							placeholder="Welcome aboard. You start on tailoring orders on Monday."
+							class="form-control"
+							rows="3"
+							maxlength="240"
+						></textarea>
+					</div>
+				</div>
+				<div class="basalt-drawer-foot">
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-outline-secondary">Cancel</button>
+					<button data-cfg-invite-submit type="submit" class="btn btn-primary">Send invites</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Drawer for replacing the card on file. -->
+		<div
+			id="cfg-card"
+			role="dialog"
+			aria-labelledby="cfg-card-sheet-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer cfg-dialog"
+		>
+			<div class="offcanvas-header">
+				<div>
+					<h2 id="cfg-card-sheet-title" class="offcanvas-title">Update card</h2>
+					<p class="basalt-drawer-sub">The next charge, on Oct 14, uses the new card.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<form data-cfg-card-form class="basalt-drawer-form" novalidate>
+				<div class="offcanvas-body">
+					<div class="basalt-drawer-section cfg-fields">
+						<div>
+							<label for="cfg-cc-name" class="form-label">Name on card</label
+							><input
+								id="cfg-cc-name"
+								type="text"
+								autocomplete="cc-name"
+								value="Elaine Gill"
+								class="form-control"
+								required
+							/>
+							<div class="invalid-feedback">Add the name printed on the card.</div>
+						</div>
+						<div>
+							<label for="cfg-cc-num" class="form-label">Card number</label
+							><input
+								id="cfg-cc-num"
+								type="text"
+								autocomplete="cc-number"
+								placeholder="1234 5678 9012 3456"
+								pattern="[0-9 ]{15,23}"
+								class="form-control cfg-mono"
+								inputmode="numeric"
+								required
+							/>
+							<div class="invalid-feedback">Card numbers have 15 or 16 digits.</div>
+						</div>
+						<div class="cfg-fields-pair">
+							<div>
+								<label for="cfg-cc-exp" class="form-label">Expires</label
+								><input
+									id="cfg-cc-exp"
+									type="text"
+									autocomplete="cc-exp"
+									placeholder="MM/YY"
+									pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+									class="form-control cfg-mono"
+									inputmode="numeric"
+									required
+								/>
+								<div class="invalid-feedback">Use MM/YY, like 08/29.</div>
+							</div>
+							<div>
+								<label for="cfg-cc-cvc" class="form-label">Security code</label
+								><input
+									id="cfg-cc-cvc"
+									type="text"
+									autocomplete="cc-csc"
+									placeholder="3 or 4 digits"
+									pattern="[0-9]{3,4}"
+									class="form-control cfg-mono"
+									inputmode="numeric"
+									required
+								/>
+								<div class="invalid-feedback">
+									Three digits on the back, or four on the front for Amex.
+								</div>
+							</div>
+						</div>
+						<p class="cfg-help mb-0">
+							This demo never sends card details anywhere. Try 4000 0000 0000 0002 to see a declined card.
+						</p>
+					</div>
+				</div>
+				<div class="basalt-drawer-foot">
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-outline-secondary">Cancel</button>
+					<button
+						data-busy-label="Checking the card"
+						data-cfg-card-submit
+						type="submit"
+						class="btn btn-primary"
+					>
+						Save card
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Drawer that makes an API key, then shows it once to copy. -->
+		<div
+			id="cfg-key"
+			role="dialog"
+			aria-labelledby="cfg-key-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer cfg-dialog"
+		>
+			<div class="offcanvas-header">
+				<div>
+					<h2 id="cfg-key-title" class="offcanvas-title">New API key</h2>
+					<p class="basalt-drawer-sub">Name it after the app that will use it.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<form data-cfg-key-form class="basalt-drawer-form" novalidate>
+				<div data-cfg-key-body class="offcanvas-body">
+					<div class="basalt-drawer-section">
+						<label for="cfg-key-name" class="form-label">Name</label>
+						<input
+							id="cfg-key-name"
+							type="text"
+							placeholder="Like packing laptop"
+							class="form-control"
+							required
+							maxlength="40"
+						/>
+						<div class="invalid-feedback">Give the key a name so you know what uses it.</div>
+					</div>
+					<fieldset class="basalt-drawer-section">
+						<legend class="basalt-drawer-legend">What it can do</legend>
+						<div class="basalt-choices cfg-role-choices">
+							<label class="basalt-choice"
+								><input type="radio" name="cfg-key-access" value="Read only" checked /><i
+									aria-hidden="true"
+									class="bi bi-eye"
+								></i
+								>Read<span class="basalt-choice-hint">Look, never change</span></label
+							>
+							<label class="basalt-choice"
+								><input type="radio" name="cfg-key-access" value="Read and write" /><i
+									aria-hidden="true"
+									class="bi bi-pencil"
+								></i
+								>Read and write<span class="basalt-choice-hint">Orders and stock</span></label
+							>
+							<label class="basalt-choice basalt-choice-warning"
+								><input type="radio" name="cfg-key-access" value="Full access" /><i
+									aria-hidden="true"
+									class="bi bi-unlock"
+								></i
+								>Full<span class="basalt-choice-hint">Includes refunds</span></label
+							>
+						</div>
+					</fieldset>
+					<div class="basalt-drawer-section">
+						<label for="cfg-key-expiry" class="form-label">Stops working</label>
+						<select id="cfg-key-expiry" class="form-select">
+							<option>In 30 days</option>
+							<option selected>In 90 days</option>
+							<option>In a year</option>
+							<option>Never</option>
+						</select>
+					</div>
+				</div>
+				<div data-cfg-key-done class="offcanvas-body cfg-key-done" hidden>
+					<div class="basalt-done cfg-key-done-inner">
+						<svg aria-hidden="true" class="basalt-done-mark" viewBox="0 0 52 52">
+							<circle r="24" cx="26" cy="26" />
+							<path d="M15 27l7 7 15-15" />
+						</svg>
+						<h3 data-cfg-key-done-title tabindex="-1" class="basalt-done-title">Key made</h3>
+						<p class="basalt-done-text">Copy it now. For your safety it won't be shown again.</p>
+					</div>
+					<div class="cfg-copy-field">
+						<label for="cfg-key-secret" class="visually-hidden">New key</label>
+						<input id="cfg-key-secret" type="text" value="" class="form-control cfg-mono" readonly />
+						<button
+							data-basalt-copy="#cfg-key-secret"
+							type="button"
+							class="btn btn-outline-secondary btn-copy"
+						>
+							<span class="btn-copy-idle"><i aria-hidden="true" class="bi bi-clipboard"></i>Copy</span>
+							<span class="btn-copy-done"><i aria-hidden="true" class="bi bi-check2"></i>Copied</span>
+						</button>
+					</div>
+				</div>
+				<div data-cfg-key-foot class="basalt-drawer-foot">
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-outline-secondary">Cancel</button>
+					<button type="submit" class="btn btn-primary">Make key</button>
+				</div>
+				<div data-cfg-key-foot-done class="basalt-drawer-foot" hidden>
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-primary">I've copied it</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Drawer for adding a webhook address and the events it hears about. -->
+		<div
+			id="cfg-hook"
+			role="dialog"
+			aria-labelledby="cfg-hook-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer cfg-dialog"
+		>
+			<div class="offcanvas-header">
+				<div>
+					<h2 id="cfg-hook-title" class="offcanvas-title">Add an address</h2>
+					<p class="basalt-drawer-sub">We send a small message there each time one of these happens.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<form data-cfg-hook-form class="basalt-drawer-form" novalidate>
+				<div class="offcanvas-body">
+					<div class="basalt-drawer-section">
+						<label for="cfg-hook-name" class="form-label">Name</label>
+						<input
+							id="cfg-hook-name"
+							type="text"
+							placeholder="Like warehouse screen"
+							class="form-control"
+							required
+							maxlength="40"
+						/>
+						<div class="invalid-feedback">Give it a name.</div>
+					</div>
+					<div class="basalt-drawer-section">
+						<label for="cfg-hook-url" class="form-label">Address</label>
+						<input
+							id="cfg-hook-url"
+							type="url"
+							placeholder="https://"
+							pattern="https://.+\..+"
+							class="form-control cfg-mono"
+							required
+						/>
+						<div class="invalid-feedback">Use a full address that starts with https://</div>
+					</div>
+					<fieldset data-cfg-hook-events class="basalt-drawer-section">
+						<legend class="basalt-drawer-legend">Send when</legend>
+						<div class="form-check">
+							<input
+								id="cfg-he-1"
+								type="checkbox"
+								value="Order placed"
+								class="form-check-input"
+								checked
+							/><label for="cfg-he-1" class="form-check-label">An order is placed</label>
+						</div>
+						<div class="form-check">
+							<input id="cfg-he-2" type="checkbox" value="Order shipped" class="form-check-input" /><label
+								for="cfg-he-2"
+								class="form-check-label"
+								>An order ships</label
+							>
+						</div>
+						<div class="form-check">
+							<input id="cfg-he-3" type="checkbox" value="Refund issued" class="form-check-input" /><label
+								for="cfg-he-3"
+								class="form-check-label"
+								>A refund is issued</label
+							>
+						</div>
+						<div class="form-check">
+							<input id="cfg-he-4" type="checkbox" value="Stock low" class="form-check-input" /><label
+								for="cfg-he-4"
+								class="form-check-label"
+								>Stock runs low</label
+							>
+						</div>
+						<div class="form-check">
+							<input
+								id="cfg-he-5"
+								type="checkbox"
+								value="Subscription renewed"
+								class="form-check-input"
+							/><label for="cfg-he-5" class="form-check-label">A subscription renews</label>
+						</div>
+						<p data-cfg-hook-events-err aria-live="polite" class="cfg-field-error"></p>
+					</fieldset>
+				</div>
+				<div class="basalt-drawer-foot">
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-outline-secondary">Cancel</button>
+					<button type="submit" class="btn btn-primary">Add address</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Drawer listing recent deliveries to one webhook address. -->
+		<div
+			id="cfg-sends"
+			role="dialog"
+			aria-labelledby="cfg-sends-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer cfg-dialog cfg-sends-drawer"
+		>
+			<div class="offcanvas-header">
+				<div>
+					<h2 data-cfg-sends-title id="cfg-sends-title" class="offcanvas-title">Sends</h2>
+					<p data-cfg-sends-sub class="basalt-drawer-sub">Last 24 hours</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<div class="offcanvas-body">
+				<div
+					data-basalt-segmented
+					data-cfg-sends-filter
+					role="radiogroup"
+					aria-label="Show"
+					class="basalt-segmented basalt-segmented-sm mb-3"
+				>
+					<input
+						id="cfg-sends-all"
+						type="radio"
+						name="cfg-sends-show"
+						value="all"
+						class="btn-check"
+						checked
+					/>
+					<label for="cfg-sends-all" class="basalt-segmented-option">All</label>
+					<input id="cfg-sends-failed" type="radio" name="cfg-sends-show" value="failed" class="btn-check" />
+					<label for="cfg-sends-failed" class="basalt-segmented-option">Failed</label>
+				</div>
+				<ul data-cfg-sends-list class="cfg-sends"></ul>
+				<div
+					data-cfg-sends-empty
+					class="basalt-empty basalt-empty-compact basalt-empty-success cfg-empty"
+					hidden
+				>
+					<h3 class="basalt-empty-title">Nothing failed</h3>
+					<p class="basalt-empty-text">Every send in the last day got an answer.</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Hold-to-confirm dialog shown before an API key is deleted. -->
+		<div
+			id="cfg-revoke"
+			role="dialog"
+			aria-labelledby="cfg-revoke-title"
+			aria-describedby="cfg-revoke-text"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade basalt-modal-confirm cfg-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-confirm">
+						<span aria-hidden="true" class="basalt-confirm-icon"><i class="bi bi-key"></i></span>
+						<h2 id="cfg-revoke-title" class="basalt-confirm-title">
+							Delete <span data-cfg-revoke-name>this key</span>?
+						</h2>
+						<p id="cfg-revoke-text" class="basalt-confirm-text">
+							The app using it stops working straight away. You can make a new key, but not bring this one
+							back.
+						</p>
+						<div class="basalt-confirm-actions">
+							<button
+								data-basalt-hold
+								data-hold-ms="1200"
+								data-cfg-revoke-hold
+								type="button"
+								class="btn btn-danger basalt-hold"
+							>
+								<span class="basalt-hold-idle"
+									><i aria-hidden="true" class="bi bi-hand-index me-1"></i>Hold to delete</span
+								>
+								<span class="basalt-hold-busy">Keep holding</span>
+								<span class="basalt-hold-done"
+									><i aria-hidden="true" class="bi bi-check2 me-1"></i>Deleted</span
+								>
+							</button>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Keep it
+							</button>
+						</div>
+						<p class="basalt-confirm-hint">Hold the button, or hold Enter while it has focus.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Hold-to-confirm dialog shown before a backup is restored. -->
+		<div
+			id="cfg-restore"
+			role="dialog"
+			aria-labelledby="cfg-restore-title"
+			aria-describedby="cfg-restore-text"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade basalt-modal-confirm cfg-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div data-cfg-restore-body class="basalt-confirm">
+						<span aria-hidden="true" class="basalt-confirm-icon"><i class="bi bi-clock-history"></i></span>
+						<h2 id="cfg-restore-title" class="basalt-confirm-title">
+							Go back to <span data-cfg-restore-when>this backup</span>?
+						</h2>
+						<p id="cfg-restore-text" class="basalt-confirm-text">
+							The shop closes for about ten minutes while it is put back. Orders placed after the backup
+							are kept and added again.
+						</p>
+						<div class="basalt-confirm-actions">
+							<button
+								data-basalt-hold
+								data-hold-ms="1500"
+								data-cfg-restore-hold
+								type="button"
+								class="btn btn-danger basalt-hold"
+							>
+								<span class="basalt-hold-idle"
+									><i aria-hidden="true" class="bi bi-hand-index me-1"></i>Hold to restore</span
+								>
+								<span class="basalt-hold-busy">Keep holding</span>
+								<span class="basalt-hold-done"
+									><i aria-hidden="true" class="bi bi-check2 me-1"></i>Restoring</span
+								>
+							</button>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+						</div>
+						<p class="basalt-confirm-hint">Hold the button, or hold Enter while it has focus.</p>
+					</div>
+					<div class="basalt-done" hidden>
+						<svg aria-hidden="true" class="basalt-done-mark" viewBox="0 0 52 52">
+							<circle r="24" cx="26" cy="26" />
+							<path d="M15 27l7 7 15-15" />
+						</svg>
+						<h2 tabindex="-1" class="basalt-done-title">Restore started</h2>
+						<p data-md-done-text class="basalt-done-text">We'll email you when the shop is back.</p>
+						<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Done</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Plan picker with monthly or yearly billing. -->
+		<div
+			id="cfg-plan"
+			role="dialog"
+			aria-labelledby="cfg-plan-dialog-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade cfg-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<form data-cfg-plan-form class="modal-content" novalidate>
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"><i class="bi bi-stars"></i></span>
+						<div>
+							<h2 id="cfg-plan-dialog-title" class="basalt-dialog-head-title">Change plan</h2>
+							<p class="basalt-dialog-head-sub">
+								You pay the difference for the rest of this month, and nothing is lost if you move down.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="basalt-dialog-body">
+						<div class="cfg-plan-period">
+							<div
+								data-basalt-segmented
+								data-cfg-plan-period
+								role="radiogroup"
+								aria-label="Pay"
+								class="basalt-segmented basalt-segmented-sm"
+							>
+								<input
+									id="cfg-plan-month"
+									type="radio"
+									name="cfg-plan-period"
+									value="month"
+									class="btn-check"
+									checked
+								/>
+								<label for="cfg-plan-month" class="basalt-segmented-option">Monthly</label>
+								<input
+									id="cfg-plan-year"
+									type="radio"
+									name="cfg-plan-period"
+									value="year"
+									class="btn-check"
+								/>
+								<label for="cfg-plan-year" class="basalt-segmented-option"
+									>Yearly, two months free</label
+								>
+							</div>
+						</div>
+						<fieldset>
+							<legend class="visually-hidden">Plan</legend>
+							<div data-cfg-plan-choices class="basalt-choices cfg-plan-choices">
+								<label class="basalt-choice"
+									><input type="radio" name="cfg-plan" value="Basic" /><i
+										aria-hidden="true"
+										class="bi bi-box"
+									></i
+									>Basic<span data-cfg-plan-price-for="Basic" class="basalt-choice-hint"
+										>$29 a month</span
+									><span class="basalt-choice-hint">500 orders, 3 people</span></label
+								>
+								<label class="basalt-choice"
+									><input type="radio" name="cfg-plan" value="Pro" checked /><i
+										aria-hidden="true"
+										class="bi bi-boxes"
+									></i
+									>Pro<span data-cfg-plan-price-for="Pro" class="basalt-choice-hint">$79 a month</span
+									><span class="basalt-choice-hint">3,000 orders, 20 people</span></label
+								>
+								<label class="basalt-choice"
+									><input type="radio" name="cfg-plan" value="Max" /><i
+										aria-hidden="true"
+										class="bi bi-shop-window"
+									></i
+									>Max<span data-cfg-plan-price-for="Max" class="basalt-choice-hint"
+										>$199 a month</span
+									><span class="basalt-choice-hint">Unlimited orders and people</span></label
+								>
+							</div>
+						</fieldset>
+						<p data-cfg-plan-note aria-live="polite" class="cfg-note">This is the plan you're on.</p>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button data-cfg-plan-submit type="submit" class="btn btn-primary" disabled>Switch plan</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Ownership transfer to one of the admins, confirmed by holding. -->
+		<div
+			id="cfg-transfer"
+			role="dialog"
+			aria-labelledby="cfg-transfer-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade cfg-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon basalt-dialog-head-icon-danger"
+							><i class="bi bi-person-check"></i
+						></span>
+						<div>
+							<h2 id="cfg-transfer-title" class="basalt-dialog-head-title">Hand the shop over</h2>
+							<p class="basalt-dialog-head-sub">
+								Only admins can become the owner. You stay on as an admin.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div data-cfg-transfer-body class="basalt-dialog-body">
+						<label for="cfg-transfer-to" class="form-label">New owner</label>
+						<select data-cfg-transfer-to id="cfg-transfer-to" class="form-select"></select>
+						<p class="cfg-help mt-2 mb-0">They get an email and must accept within two days.</p>
+					</div>
+					<div data-cfg-transfer-foot class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button
+							data-basalt-hold
+							data-hold-ms="1200"
+							data-cfg-transfer-hold
+							type="button"
+							class="btn btn-danger basalt-hold"
+						>
+							<span class="basalt-hold-idle">Hold to hand over</span>
+							<span class="basalt-hold-busy">Keep holding</span>
+							<span class="basalt-hold-done"
+								><i aria-hidden="true" class="bi bi-check2 me-1"></i>Sent</span
+							>
+						</button>
+					</div>
+					<div class="basalt-done" hidden>
+						<svg aria-hidden="true" class="basalt-done-mark" viewBox="0 0 52 52">
+							<circle r="24" cx="26" cy="26" />
+							<path d="M15 27l7 7 15-15" />
+						</svg>
+						<h2 tabindex="-1" class="basalt-done-title">Request sent</h2>
+						<p data-md-done-text class="basalt-done-text">Nothing changes until they accept.</p>
+						<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Done</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Closing the shop asks for its name to be typed out first. -->
+		<div
+			id="cfg-close"
+			role="dialog"
+			aria-labelledby="cfg-close-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade cfg-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon basalt-dialog-head-icon-danger"
+							><i class="bi bi-shop"></i
+						></span>
+						<div>
+							<h2 id="cfg-close-title" class="basalt-dialog-head-title">Close the shop for good</h2>
+							<p class="basalt-dialog-head-sub">
+								Open orders are refunded, subscriptions stop and the shop page goes offline.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="basalt-dialog-body">
+						<div data-basalt-type-confirm="Marlo Clothing" class="basalt-type-confirm">
+							<label for="cfg-close-input" class="form-label"
+								>Type <span class="basalt-type-confirm-phrase">Marlo Clothing</span> to confirm</label
+							>
+							<input
+								id="cfg-close-input"
+								aria-describedby="cfg-close-state"
+								type="text"
+								autocomplete="off"
+								class="form-control"
+								spellcheck="false"
+							/>
+							<div aria-hidden="true" class="basalt-type-confirm-meter"><span></span></div>
+							<p id="cfg-close-state" aria-live="polite" class="basalt-type-confirm-state">
+								Nothing typed yet.
+							</p>
+						</div>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+							Keep the shop open
+						</button>
+						<button
+							data-basalt-type-confirm-action
+							data-cfg-close-go
+							type="button"
+							class="btn btn-danger"
+							disabled
+						>
+							Close the shop
+						</button>
+					</div>
+					<div class="basalt-done" hidden>
+						<svg aria-hidden="true" class="basalt-done-mark" viewBox="0 0 52 52">
+							<circle r="24" cx="26" cy="26" />
+							<path d="M15 27l7 7 15-15" />
+						</svg>
+						<h2 tabindex="-1" class="basalt-done-title">Not really closed</h2>
+						<p data-md-done-text class="basalt-done-text">
+							This is a demo, so the shop stays open. In a live shop, this is where it would close.
+						</p>
+						<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Done</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/fields.js" defer></script>
+		<script src="assets/basalt/js/add-ons/alerts.js" defer></script>
+		<script src="assets/basalt/js/add-ons/empty-states.js" defer></script>
+		<script src="assets/basalt/js/add-ons/tabs.js" defer></script>
+		<script src="assets/basalt/js/add-ons/paging.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/settings.js" defer></script>
+	</body>
+
+</html>

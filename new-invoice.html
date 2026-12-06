@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>New Invoice · BillStack</title>
+		<meta
+			name="description"
+			content="BillStack admin template: build a new invoice for a customer, with lines, tax and discount, beside a live preview of the invoice they receive."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/datepicker.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/invoice-details.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/new-invoice.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a aria-current="page" href="new-invoice.html" class="basalt-menu-entry active"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-inew-root class="container-fluid px-3 px-lg-4 py-4 inew-page">
+					<!-- Page title, with Save draft and Send kept in reach at the top. -->
+					<header class="basalt-hero basalt-hero-detail inew-head mb-4">
+						<div class="basalt-hero-body">
+							<a data-basalt-back href="invoices.html" class="basalt-hero-back"
+								><i aria-hidden="true" class="bi bi-arrow-left"></i>Back</a
+							>
+							<h1 class="basalt-hero-title">New invoice</h1>
+							<p class="basalt-hero-desc">Bill an account for seats, add-ons or services.</p>
+						</div>
+						<div class="basalt-hero-actions">
+							<button data-inew-draft type="button" class="btn btn-outline-secondary btn-sm">
+								<i aria-hidden="true" class="bi bi-floppy me-1"></i>Save draft
+							</button>
+							<button data-inew-send type="button" class="btn btn-primary btn-sm">
+								<i aria-hidden="true" class="bi bi-send me-1"></i>Send
+							</button>
+						</div>
+					</header>
+
+					<div class="inew-grid">
+						<!-- Editor, in three cards: the customer and dates, the lines, then notes. -->
+						<form data-inew-form class="inew-form" novalidate>
+							<section aria-labelledby="inew-to-title" class="card basalt-box inew-card">
+								<div class="card-body">
+									<header class="inew-card-head">
+										<h2 id="inew-to-title" class="inew-card-title">Bill to</h2>
+										<p class="inew-card-desc">
+											The account, the invoice number and when it falls due.
+										</p>
+									</header>
+									<div class="inew-field">
+										<label for="inew-customer" class="form-label">Customer</label>
+										<select
+											data-basalt-select="search"
+											data-inew-f="customer"
+											id="inew-customer"
+											aria-describedby="inew-customer-hint inew-customer-error"
+											class="form-select"
+										></select>
+										<div id="inew-customer-error" class="invalid-feedback">
+											Choose who the invoice is for.
+										</div>
+										<p data-inew-f="contact" id="inew-customer-hint" class="inew-help">
+											The invoice goes to the account’s billing contact.
+										</p>
+									</div>
+									<div class="inew-fields">
+										<div class="inew-field">
+											<label for="inew-number" class="form-label">Invoice number</label>
+											<input
+												data-inew-f="number"
+												id="inew-number"
+												aria-describedby="inew-number-error"
+												type="text"
+												autocomplete="off"
+												class="form-control"
+												spellcheck="false"
+											/>
+											<div id="inew-number-error" class="invalid-feedback">
+												Give the invoice a number.
+											</div>
+										</div>
+										<div class="inew-field">
+											<label for="inew-terms" class="form-label">Payment terms</label>
+											<select data-inew-f="terms" id="inew-terms" class="form-select">
+												<option value="30" selected>Net 30</option>
+												<option value="15">Net 15</option>
+												<option value="7">Net 7</option>
+												<option value="0">On receipt</option>
+												<option value="custom">Custom date</option>
+											</select>
+										</div>
+										<div class="inew-field">
+											<label for="inew-issued" class="form-label">Issue date</label>
+											<div
+												data-basalt-datepicker
+												data-today="2026-10-09"
+												data-inew-f="issued"
+												class="basalt-datepicker"
+											>
+												<div class="input-group">
+													<input
+														id="inew-issued"
+														type="text"
+														placeholder="Pick a date"
+														autocomplete="off"
+														class="form-control"
+													/>
+													<button
+														aria-label="Open calendar for the issue date"
+														type="button"
+														class="btn btn-outline-secondary basalt-datepicker-btn"
+													>
+														<i aria-hidden="true" class="bi bi-calendar3"></i>
+													</button>
+												</div>
+												<input type="hidden" name="issued" value="2026-10-09" />
+											</div>
+										</div>
+										<div class="inew-field">
+											<label for="inew-due" class="form-label">Due date</label>
+											<div
+												data-basalt-datepicker
+												data-today="2026-10-09"
+												data-inew-f="due"
+												class="basalt-datepicker"
+											>
+												<div class="input-group">
+													<input
+														id="inew-due"
+														aria-describedby="inew-due-error"
+														type="text"
+														placeholder="Pick a date"
+														autocomplete="off"
+														class="form-control"
+													/>
+													<button
+														aria-label="Open calendar for the due date"
+														type="button"
+														class="btn btn-outline-secondary basalt-datepicker-btn"
+													>
+														<i aria-hidden="true" class="bi bi-calendar3"></i>
+													</button>
+												</div>
+												<input type="hidden" name="due" value="2026-11-08" />
+												<div
+													id="inew-due-error"
+													class="invalid-feedback inew-error"
+													hidden
+												></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</section>
+
+							<!-- Line items with the discount and running totals underneath. -->
+							<section aria-labelledby="inew-lines-title" class="card basalt-box inew-card">
+								<div class="card-body">
+									<header class="inew-card-head">
+										<h2 id="inew-lines-title" class="inew-card-title">Lines</h2>
+										<p class="inew-card-desc">
+											Plan seats, add-ons, set-up and training, at list price. Tax follows the
+											account’s address.
+										</p>
+									</header>
+									<div data-inew-lines-box class="inew-lines">
+										<div aria-hidden="true" class="inew-line inew-line-head">
+											<span>Item</span><span class="inew-num">Qty</span
+											><span class="inew-num">Price</span><span>Tax</span
+											><span class="inew-num">Amount</span><span></span>
+										</div>
+										<ul data-inew-lines class="inew-line-list"></ul>
+									</div>
+									<div data-inew-lines-error class="invalid-feedback inew-error" hidden>
+										Add at least one line with an item and an amount.
+									</div>
+									<button
+										data-inew-add
+										type="button"
+										class="btn btn-outline-secondary btn-sm inew-add"
+									>
+										<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>Add line
+									</button>
+
+									<div class="inew-sums">
+										<div class="inew-discount">
+											<span id="inew-discount-label" class="form-label d-block">Discount</span>
+											<div class="inew-discount-row">
+												<div
+													data-basalt-segmented
+													role="radiogroup"
+													aria-labelledby="inew-discount-label"
+													class="basalt-segmented basalt-segmented-sm"
+												>
+													<input
+														data-inew-discount-kind
+														id="inew-discount-pct"
+														type="radio"
+														name="inewDiscountKind"
+														value="pct"
+														class="btn-check"
+														checked
+													/>
+													<label for="inew-discount-pct" class="basalt-segmented-option"
+														>Percent</label
+													>
+													<input
+														data-inew-discount-kind
+														id="inew-discount-amt"
+														type="radio"
+														name="inewDiscountKind"
+														value="amt"
+														class="btn-check"
+													/>
+													<label for="inew-discount-amt" class="basalt-segmented-option"
+														>Amount</label
+													>
+												</div>
+												<div class="input-group input-group-sm inew-discount-value">
+													<span data-inew-discount-unit class="input-group-text">%</span>
+													<input
+														data-inew-f="discount"
+														aria-labelledby="inew-discount-label"
+														type="text"
+														value="0"
+														class="form-control"
+														inputmode="decimal"
+													/>
+												</div>
+											</div>
+										</div>
+										<dl data-inew-totals class="inew-totals"></dl>
+									</div>
+								</div>
+							</section>
+
+							<!-- Free text printed at the bottom of the sheet. -->
+							<section aria-labelledby="inew-notes-title" class="card basalt-box inew-card">
+								<div class="card-body">
+									<header class="inew-card-head">
+										<h2 id="inew-notes-title" class="inew-card-title">Notes and terms</h2>
+										<p class="inew-card-desc">Printed at the foot of the invoice.</p>
+									</header>
+									<div class="inew-field">
+										<label for="inew-note" class="form-label">Note to the customer</label>
+										<textarea data-inew-f="note" id="inew-note" class="form-control" rows="2">
+Please quote the invoice number on every payment so it is matched without a query.</textarea>
+									</div>
+									<div class="inew-field">
+										<label for="inew-terms-text" class="form-label">Terms</label>
+										<textarea
+											data-inew-f="terms-text"
+											id="inew-terms-text"
+											class="form-control"
+											rows="3"
+										>
+Payment is due by the date above. Unpaid balances accrue 2.9% per month. Questions about any line go to billing@fieldline.app.</textarea>
+									</div>
+								</div>
+							</section>
+						</form>
+
+						<!-- Live preview on the invoice-details.css sheet; the data-inew-p slots are filled by script. -->
+						<section aria-labelledby="inew-preview-title" class="inew-preview">
+							<header class="inew-preview-head">
+								<h2 id="inew-preview-title" class="inew-card-title">Preview</h2>
+								<p class="inew-card-desc">Updates as you type.</p>
+							</header>
+							<div class="ivc-desk">
+								<article aria-label="Invoice preview" class="ivc-paper">
+									<header class="ivc-doc-header">
+										<div class="ivc-brand">
+											<span aria-hidden="true" class="ivc-brand-mark">
+												<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+													<path
+														d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+														fill="#ffffff"
+													/>
+												</svg>
+											</span>
+											<div>
+												<span class="ivc-brand-name">Fieldline Inc.</span>
+												<address class="ivc-sender">
+													500 Sansome Street, Suite 900, Oakland, CA 94111<br />
+													billing@fieldline.app · +1 415 555 0148 ·
+													<span class="text-nowrap">Tax ID 47-3196407</span>
+												</address>
+											</div>
+										</div>
+										<div class="ivc-doc-title">
+											<p class="ivc-doc-title-word">Invoice</p>
+											<p data-inew-p="number" class="ivc-doc-title-num"></p>
+										</div>
+									</header>
+
+									<div class="ivc-facts">
+										<div data-inew-p="billto" class="ivc-billto"></div>
+										<dl class="ivc-meta">
+											<div>
+												<dt>Issued</dt>
+												<dd data-inew-p="issued"></dd>
+											</div>
+											<div>
+												<dt>Due</dt>
+												<dd data-inew-p="due"></dd>
+											</div>
+											<div>
+												<dt>Terms</dt>
+												<dd data-inew-p="terms"></dd>
+											</div>
+											<div>
+												<dt>Account no.</dt>
+												<dd data-inew-p="account"></dd>
+											</div>
+											<div>
+												<dt>Currency</dt>
+												<dd>USD</dd>
+											</div>
+										</dl>
+									</div>
+
+									<div class="inew-items-wrap">
+										<table class="ivc-items">
+											<thead>
+												<tr>
+													<th scope="col">Item</th>
+													<th scope="col">Period</th>
+													<th class="ivc-items-num" scope="col">Qty</th>
+													<th class="ivc-items-num" scope="col">Unit price</th>
+													<th class="ivc-items-num" scope="col">Amount</th>
+												</tr>
+											</thead>
+											<tbody data-inew-p="items"></tbody>
+										</table>
+									</div>
+
+									<div class="ivc-totals">
+										<div class="ivc-totals-side">
+											<p data-inew-p="note" class="ivc-totals-note"></p>
+										</div>
+										<dl data-inew-p="totals" class="ivc-totals-list"></dl>
+									</div>
+
+									<div class="ivc-payinfo">
+										<div>
+											<p class="ivc-label">How to pay</p>
+											<dl class="ivc-bank">
+												<div>
+													<dt>Bank</dt>
+													<dd>Fenwick Commercial Bank</dd>
+												</div>
+												<div>
+													<dt>Account name</dt>
+													<dd>Fieldline Inc.</dd>
+												</div>
+												<div>
+													<dt>Account number</dt>
+													<dd>7318 4409 2265</dd>
+												</div>
+												<div>
+													<dt>Routing (ACH)</dt>
+													<dd>325081403</dd>
+												</div>
+												<div>
+													<dt>SWIFT</dt>
+													<dd>FNWKUS4P</dd>
+												</div>
+											</dl>
+										</div>
+										<div>
+											<p class="ivc-label">Terms</p>
+											<p data-inew-p="terms-text"></p>
+											<div class="ivc-signature">
+												<span class="ivc-signature-name">Neal Carson</span>
+												<span data-inew-p="signed" class="ivc-signature-meta"></span>
+											</div>
+										</div>
+									</div>
+
+									<footer class="ivc-paper-foot">We appreciate your business.</footer>
+								</article>
+							</div>
+						</section>
+					</div>
+
+					<!-- Screen readers hear line additions and removals through this region. -->
+					<div data-inew-live aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Send asks once more here, with the billing contact's address prefilled. -->
+		<div
+			id="inew-send"
+			role="dialog"
+			aria-labelledby="inew-send-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade inew-modal"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-inew-send-form class="modal-content" novalidate>
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"><i class="bi bi-send"></i></span>
+						<div>
+							<h2 data-inew-s="title" id="inew-send-title" class="basalt-dialog-head-title">
+								Send this invoice?
+							</h2>
+							<p data-inew-s="sub" class="basalt-dialog-head-sub"></p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="basalt-dialog-body">
+						<label for="inew-send-to" class="form-label">Email it to</label>
+						<input
+							data-inew-s="to"
+							id="inew-send-to"
+							aria-describedby="inew-send-to-help inew-send-to-error"
+							type="email"
+							autocomplete="off"
+							class="form-control"
+							required
+						/>
+						<div id="inew-send-to-error" class="invalid-feedback">Enter an email address.</div>
+						<p data-inew-s="help" id="inew-send-to-help" class="inew-help"></p>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button type="submit" class="btn btn-primary">
+							<i aria-hidden="true" class="bi bi-send me-1"></i>Send invoice
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/datepicker.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/accounts.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/billing.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/sales-tax.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/new-invoice.js" defer></script>
+	</body>
+
+</html>

@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Announcement Details · BillStack</title>
+		<meta
+			name="description"
+			content="BillStack — Announcement Details: one team announcement on a full page, with the rich-text editor, audience and delivery, who has read and confirmed it, reactions, comments and history."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/datepicker.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/empty-states.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/announcement-details.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-ad-root class="container-fluid px-3 px-lg-4 py-4 ad-page">
+					<!-- Title, byline and tags, with the main action and the more menu beside them. -->
+					<header class="basalt-hero basalt-hero-detail ad-head mb-4">
+						<div class="basalt-hero-body">
+							<a data-basalt-back href="announcements.html" class="basalt-hero-back"
+								><i aria-hidden="true" class="bi bi-arrow-left"></i>Back</a
+							>
+							<h1 data-ad="title" class="basalt-hero-title">Post</h1>
+							<p data-ad="sub" class="basalt-hero-desc"></p>
+							<div data-ad="tags" class="ad-tags"></div>
+						</div>
+						<div class="basalt-hero-actions">
+							<button
+								data-ad-primary
+								type="button"
+								class="btn btn-primary btn-sm btn-loading"
+								hidden
+							></button>
+							<div class="dropdown">
+								<button
+									data-ad-more
+									data-bs-toggle="dropdown"
+									data-bs-popper-config='{"strategy":"fixed"}'
+									aria-expanded="false"
+									aria-label="More for this post"
+									type="button"
+									class="btn btn-outline-secondary btn-sm btn-square"
+								>
+									<i aria-hidden="true" class="bi bi-three-dots"></i>
+								</button>
+								<ul data-ad="menu" class="dropdown-menu dropdown-menu-end"></ul>
+							</div>
+						</div>
+					</header>
+
+					<!-- Says why a post is out of the feed: archived, scheduled or a draft. -->
+					<p data-ad="notice" class="ad-notice" hidden></p>
+
+					<!-- announcement-details.js fills every card from its sample data. On wide
+             screens they pair up: post and reach, readers and audience, comments and history. -->
+					<div class="ad-grid">
+						<!-- The message as readers receive it, and the form that edits it in place. -->
+						<section aria-labelledby="ad-post-title" class="card basalt-box ad-card ad-card-post">
+							<div class="card-body">
+								<header class="ad-card-head">
+									<div>
+										<h2 id="ad-post-title" class="ad-card-title">The post</h2>
+										<p data-ad="post-desc" class="ad-card-desc"></p>
+									</div>
+									<button data-ad-edit type="button" class="btn btn-outline-secondary btn-sm">
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit
+									</button>
+								</header>
+
+								<div data-ad-view>
+									<article aria-labelledby="ad-letter-title" class="ad-letter">
+										<div data-ad="from" class="ad-letter-from"></div>
+										<h3 data-ad="letter-title" id="ad-letter-title" class="ad-letter-title">
+											Announcement
+										</h3>
+										<div data-ad="body" class="ad-prose"></div>
+										<p data-ad="letter-ack" class="ad-letter-ack" hidden>
+											<i aria-hidden="true" class="bi bi-patch-check"></i>Readers confirm with an
+											“I have read this” button under the post.
+										</p>
+									</article>
+									<div
+										data-ad="reactions"
+										role="group"
+										aria-label="Reactions"
+										class="ad-reactions"
+									></div>
+								</div>
+
+								<form data-ad-form class="ad-edit" novalidate hidden>
+									<div class="ad-field">
+										<label for="ad-title" class="form-label">Title</label>
+										<input
+											data-ad-f="title"
+											id="ad-title"
+											aria-describedby="ad-title-note ad-title-error"
+											type="text"
+											autocomplete="off"
+											class="form-control"
+											maxlength="60"
+											required
+										/>
+										<p id="ad-title-error" class="ad-error" hidden>Give the post a title.</p>
+										<p data-ad-title-count id="ad-title-note" class="ad-note"></p>
+									</div>
+									<div class="ad-field">
+										<span id="ad-body-label" class="form-label d-block">Message</span>
+										<div data-ad-editor class="ad-editor">
+											<div
+												role="toolbar"
+												aria-label="Formatting"
+												aria-controls="ad-body"
+												class="ad-toolbar"
+											>
+												<button
+													data-ad-cmd="bold"
+													aria-pressed="false"
+													aria-label="Bold"
+													type="button"
+													class="ad-tool"
+													title="Bold (Ctrl+B)"
+												>
+													<i aria-hidden="true" class="bi bi-type-bold"></i>
+												</button>
+												<button
+													data-ad-cmd="italic"
+													aria-pressed="false"
+													aria-label="Italic"
+													type="button"
+													class="ad-tool"
+													title="Italic (Ctrl+I)"
+												>
+													<i aria-hidden="true" class="bi bi-type-italic"></i>
+												</button>
+												<span aria-hidden="true" class="ad-toolbar-sep"></span>
+												<button
+													data-ad-cmd="insertUnorderedList"
+													aria-pressed="false"
+													aria-label="Bulleted list"
+													type="button"
+													class="ad-tool"
+													title="Bulleted list"
+												>
+													<i aria-hidden="true" class="bi bi-list-ul"></i>
+												</button>
+												<button
+													data-ad-cmd="insertOrderedList"
+													aria-pressed="false"
+													aria-label="Numbered list"
+													type="button"
+													class="ad-tool"
+													title="Numbered list"
+												>
+													<i aria-hidden="true" class="bi bi-list-ol"></i>
+												</button>
+												<button
+													data-ad-link
+													aria-expanded="false"
+													aria-controls="ad-link-form"
+													aria-label="Link"
+													type="button"
+													class="ad-tool"
+													title="Link"
+												>
+													<i aria-hidden="true" class="bi bi-link-45deg"></i>
+												</button>
+												<span aria-hidden="true" class="ad-toolbar-sep"></span>
+												<button
+													data-ad-cmd="undo"
+													aria-label="Undo"
+													type="button"
+													class="ad-tool"
+													title="Undo (Ctrl+Z)"
+												>
+													<i aria-hidden="true" class="bi bi-arrow-counterclockwise"></i>
+												</button>
+												<button
+													data-ad-cmd="redo"
+													aria-label="Redo"
+													type="button"
+													class="ad-tool"
+													title="Redo (Ctrl+Y)"
+												>
+													<i aria-hidden="true" class="bi bi-arrow-clockwise"></i>
+												</button>
+											</div>
+											<div data-ad-linkform id="ad-link-form" class="ad-linkform" hidden>
+												<label for="ad-link-url" class="visually-hidden">Link address</label>
+												<input
+													data-ad-link-url
+													id="ad-link-url"
+													aria-describedby="ad-link-error"
+													type="text"
+													placeholder="https:// or a page, like schedule.html"
+													autocomplete="off"
+													class="form-control form-control-sm"
+												/>
+												<button data-ad-link-add type="button" class="btn btn-sm btn-primary">
+													Add link
+												</button>
+												<button
+													data-ad-link-remove
+													type="button"
+													class="btn btn-sm btn-outline-secondary"
+												>
+													Remove
+												</button>
+												<p data-ad-link-error id="ad-link-error" class="ad-error" hidden>
+													Use a web address, an email or a page name.
+												</p>
+											</div>
+											<div
+												data-placeholder="Write the message"
+												data-ad-body
+												id="ad-body"
+												role="textbox"
+												aria-multiline="true"
+												aria-labelledby="ad-body-label"
+												aria-describedby="ad-body-error"
+												class="ad-editor-body ad-prose"
+												contenteditable="true"
+												spellcheck="true"
+											></div>
+										</div>
+										<p data-ad-body-error id="ad-body-error" class="ad-error" hidden>
+											Write the message.
+										</p>
+									</div>
+									<div class="form-check form-switch ad-field">
+										<input
+											data-ad-f="notify"
+											id="ad-notify"
+											role="switch"
+											type="checkbox"
+											class="form-check-input"
+										/>
+										<label for="ad-notify" class="form-check-label">Tell readers it changed</label>
+									</div>
+									<div class="ad-edit-foot">
+										<p data-ad-edit-note class="ad-note me-auto"></p>
+										<button data-ad-cancel type="button" class="btn btn-outline-secondary btn-sm">
+											Cancel
+										</button>
+										<button type="submit" class="btn btn-primary btn-sm">Save changes</button>
+									</div>
+								</form>
+							</div>
+						</section>
+
+						<!-- Reading progress: a ring for the whole audience, then a bar per team. -->
+						<section aria-labelledby="ad-reach-title" class="card basalt-box ad-card ad-card-reach">
+							<div class="card-body">
+								<header class="ad-card-head">
+									<div>
+										<h2 id="ad-reach-title" class="ad-card-title">Read so far</h2>
+										<p data-ad="reach-desc" class="ad-card-desc"></p>
+									</div>
+								</header>
+								<div data-ad="ring" class="ad-ring-wrap"></div>
+								<h3 data-ad="reach-sub" class="ad-sub">By team</h3>
+								<ul data-ad="teams" class="ad-teams"></ul>
+								<p data-ad="teams-more" class="ad-note" hidden></p>
+								<p data-ad="reminded" class="ad-note ad-reach-foot"></p>
+							</div>
+						</section>
+
+						<!-- Recipients and where each one stands; accounts for a customer post. -->
+						<section aria-labelledby="ad-readers-title" class="card basalt-box ad-card ad-card-readers">
+							<div class="card-body">
+								<header class="ad-card-head ad-card-head-wrap">
+									<div>
+										<h2 id="ad-readers-title" class="ad-card-title">Readers</h2>
+										<p data-ad="readers-desc" class="ad-card-desc"></p>
+									</div>
+									<div
+										data-basalt-segmented
+										data-ad="filter"
+										role="radiogroup"
+										aria-label="Show"
+										class="basalt-segmented basalt-segmented-sm"
+									></div>
+								</header>
+								<table class="table ad-table">
+									<caption data-ad="readers-caption" class="visually-hidden"></caption>
+									<thead data-ad="readers-head"></thead>
+									<tbody data-ad="readers"></tbody>
+								</table>
+								<div data-ad="readers-empty" hidden></div>
+								<div data-ad="readers-foot" class="ad-card-foot" hidden>
+									<p data-ad="readers-note" class="ad-note"></p>
+									<button
+										data-ad-readers-more
+										aria-expanded="false"
+										type="button"
+										class="btn btn-outline-secondary btn-sm"
+									>
+										Show all
+									</button>
+								</div>
+							</div>
+						</section>
+
+						<!-- Audience and delivery settings, shown as facts and edited as one form. -->
+						<section aria-labelledby="ad-aud-title" class="card basalt-box ad-card ad-card-audience">
+							<div class="card-body">
+								<header class="ad-card-head">
+									<div>
+										<h2 id="ad-aud-title" class="ad-card-title">Audience and delivery</h2>
+										<p class="ad-card-desc">Who sees it and how.</p>
+									</div>
+									<button data-ad-aud-edit type="button" class="btn btn-outline-secondary btn-sm">
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit
+									</button>
+								</header>
+								<dl data-ad="audience" class="ad-facts"></dl>
+
+								<form data-ad-aud-form class="ad-aud-form" novalidate hidden>
+									<!-- The script adds the team checkboxes, or role, plan and region ones. -->
+									<div data-ad-picks class="ad-field"></div>
+									<fieldset class="ad-field ad-switches">
+										<legend class="form-label">Options</legend>
+										<div class="form-check form-switch">
+											<input
+												data-ad-o="ack"
+												id="ad-ack"
+												role="switch"
+												type="checkbox"
+												class="form-check-input"
+											/>
+											<label for="ad-ack" class="form-check-label">Ask readers to confirm</label>
+										</div>
+										<div class="form-check form-switch">
+											<input
+												data-ad-o="pinned"
+												id="ad-pin"
+												role="switch"
+												type="checkbox"
+												class="form-check-input"
+											/>
+											<label for="ad-pin" class="form-check-label"
+												>Pin to the top of the list</label
+											>
+										</div>
+										<div class="form-check form-switch">
+											<input
+												data-ad-o="comments"
+												id="ad-comments"
+												role="switch"
+												type="checkbox"
+												class="form-check-input"
+											/>
+											<label for="ad-comments" class="form-check-label"
+												>Let the team comment</label
+											>
+										</div>
+										<div class="form-check form-switch">
+											<input
+												data-ad-o="email"
+												id="ad-email"
+												role="switch"
+												type="checkbox"
+												class="form-check-input"
+											/>
+											<label for="ad-email" class="form-check-label">Also send it by email</label>
+										</div>
+									</fieldset>
+									<fieldset data-ad-send-field class="ad-field">
+										<legend class="form-label">Goes out</legend>
+										<div class="ad-send">
+											<label for="ad-send-date" class="visually-hidden">Day</label>
+											<input
+												data-ad-send-date
+												id="ad-send-date"
+												aria-describedby="ad-send-error"
+												type="date"
+												class="form-control ad-date"
+											/>
+											<label for="ad-send-time" class="visually-hidden">Time</label>
+											<input
+												data-ad-send-time
+												id="ad-send-time"
+												aria-describedby="ad-send-error"
+												type="time"
+												step="900"
+												class="form-control ad-time"
+											/>
+										</div>
+										<p data-ad-send-error id="ad-send-error" class="ad-error" hidden>
+											Pick a time later than now.
+										</p>
+									</fieldset>
+									<div class="ad-field">
+										<label for="ad-until" class="form-label">Archive on</label>
+										<input
+											data-ad-o="until"
+											id="ad-until"
+											aria-describedby="ad-until-note ad-until-error"
+											type="date"
+											class="form-control ad-date"
+										/>
+										<p data-ad-until-error id="ad-until-error" class="ad-error" hidden>
+											Pick a day after today.
+										</p>
+										<p id="ad-until-note" class="ad-note">
+											Leave empty to keep it in the feed until you archive it.
+										</p>
+									</div>
+									<div class="ad-edit-foot">
+										<button
+											data-ad-aud-cancel
+											type="button"
+											class="btn btn-outline-secondary btn-sm"
+										>
+											Cancel
+										</button>
+										<button type="submit" class="btn btn-primary btn-sm">Save</button>
+									</div>
+								</form>
+							</div>
+						</section>
+
+						<!-- The team's comment thread and the box for a new one. -->
+						<section aria-labelledby="ad-comments-title" class="card basalt-box ad-card ad-card-comments">
+							<div class="card-body">
+								<header class="ad-card-head">
+									<div>
+										<h2 id="ad-comments-title" class="ad-card-title">Comments</h2>
+										<p data-ad="comments-desc" class="ad-card-desc"></p>
+									</div>
+								</header>
+								<ol data-ad="comments" class="ad-comments"></ol>
+								<form data-ad-reply-form class="ad-reply" novalidate>
+									<p data-ad-reply-to class="ad-reply-to" hidden></p>
+									<label for="ad-reply-text" class="visually-hidden">Write a comment</label>
+									<textarea
+										data-ad-reply-text
+										id="ad-reply-text"
+										aria-describedby="ad-reply-error"
+										placeholder="Write a comment"
+										class="form-control"
+										rows="2"
+										maxlength="600"
+									></textarea>
+									<p data-ad-reply-error id="ad-reply-error" class="ad-error" hidden>
+										Write the comment first.
+									</p>
+									<div class="ad-reply-foot">
+										<span data-ad-keys class="ad-note">Ctrl + Enter sends</span>
+										<button type="submit" class="btn btn-outline-primary btn-sm">Comment</button>
+									</div>
+								</form>
+							</div>
+						</section>
+
+						<!-- Every change to the post, newest at the top. -->
+						<section aria-labelledby="ad-act-title" class="card basalt-box ad-card ad-card-activity">
+							<div class="card-body">
+								<header class="ad-card-head">
+									<div>
+										<h2 id="ad-act-title" class="ad-card-title">History</h2>
+										<p class="ad-card-desc">Changes to the post, newest first.</p>
+									</div>
+								</header>
+								<ol data-ad="activity" class="ad-feed"></ol>
+							</div>
+						</section>
+					</div>
+
+					<!-- Screen readers hear changes made while the page is open through here. -->
+					<div data-ad-live aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Deleting needs a press and hold, so a stray click cannot remove the post. -->
+		<div
+			id="ad-delete"
+			role="dialog"
+			aria-labelledby="ad-delete-title"
+			aria-describedby="ad-delete-text"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade basalt-modal-confirm ad-delete-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-confirm">
+						<span aria-hidden="true" class="basalt-confirm-icon"><i class="bi bi-trash3"></i></span>
+						<h2 id="ad-delete-title" class="basalt-confirm-title">Delete this post?</h2>
+						<p id="ad-delete-text" class="basalt-confirm-text">
+							It disappears from every feed, with its comments and read history.
+						</p>
+						<div class="basalt-confirm-actions">
+							<button
+								data-basalt-hold
+								data-hold-ms="1200"
+								data-ad-delete-hold
+								type="button"
+								class="btn btn-danger basalt-hold"
+							>
+								<span class="basalt-hold-state basalt-hold-idle"
+									><i aria-hidden="true" class="bi bi-hand-index me-1"></i>Hold to delete</span
+								>
+								<span class="basalt-hold-state basalt-hold-busy">Keep holding</span>
+								<span class="basalt-hold-state basalt-hold-done"
+									><i aria-hidden="true" class="bi bi-check2 me-1"></i>Deleted</span
+								>
+							</button>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Keep it
+							</button>
+						</div>
+						<p class="basalt-confirm-hint">
+							Hold the button, or hold Enter while it has focus. Archive instead if you might want it
+							back.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/datepicker.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/announcement-details.js" defer></script>
+	</body>
+
+</html>

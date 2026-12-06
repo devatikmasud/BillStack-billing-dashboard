@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Verify Email · BillStack</title>
+		<meta name="description" content="Confirm your email address." />
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/sign-in.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc signin-body signin-body-daylight">
+		<div class="signin-page">
+			<div data-signin-sky class="signin-sky">
+				<div aria-hidden="true" class="signin-sky-art">
+					<i class="signin-sky-stars"></i>
+					<i class="signin-sky-stars signin-sky-stars-b"></i>
+					<i class="signin-sky-sun"></i>
+					<i class="signin-sky-clouds"></i>
+					<svg aria-hidden="true" class="signin-sky-hills" viewBox="0 0 1440 230" preserveAspectRatio="none">
+						<path
+							d="M0 120 C160 60 300 90 440 70 S720 20 880 60 S1180 110 1300 70 S1420 60 1440 70 V230 H0Z"
+							class="signin-hill-back"
+						/>
+						<path
+							d="M0 160 C180 120 320 150 520 125 S820 100 980 135 S1260 170 1440 130 V230 H0Z"
+							class="signin-hill-mid"
+						/>
+						<path
+							d="M0 200 C240 170 480 190 720 182 S1200 170 1440 196 V230 H0Z"
+							class="signin-hill-front"
+						/>
+					</svg>
+				</div>
+				<header class="signin-top">
+					<a aria-label="Go to the BillStack dashboard" href="index.html" class="signin-brand"
+						><svg aria-hidden="true" viewBox="0 0 32 32">
+							<path
+								d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+							/></svg
+						><span>BillStack</span
+						></a
+					>
+					<button
+						data-basalt-chrome="mode"
+						aria-label="Toggle theme"
+						type="button"
+						class="signin-theme-toggle"
+					>
+						<i class="bi bi-moon"></i>
+						<i class="bi bi-brightness-high"></i>
+					</button>
+				</header>
+				<section aria-label="About this step" class="signin-intro">
+					<p data-signin-clock class="signin-eyebrow">Verify your email</p>
+					<h1 class="signin-title signin-title-long">Check your inbox.</h1>
+					<p class="signin-lead">
+						We sent a confirmation link to <span class="signin-address">admin@billstack.app</span>.
+						Open it on any device, or type the six-digit code from the email.
+					</p>
+				</section>
+			</div>
+
+			<main class="signin-main signin-main-narrow">
+				<div class="signin-stack">
+					<!-- The code from the confirmation email, then the button that checks it. -->
+					<div class="signin-row signin-row-otp">
+						<div
+							data-signin-otp
+							data-signin-otp-submit="#verify-code"
+							data-signin-otp-redirect="index.html"
+							role="group"
+							aria-label="Six digit code from the email"
+							class="signin-otp"
+						>
+							<input aria-label="Number 1 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 2 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 3 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 4 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 5 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 6 of 6" type="text" class="signin-otp-input" />
+						</div>
+						<div class="signin-row-go">
+							<button
+								data-busy-label="Checking the code…"
+								id="verify-code"
+								type="button"
+								class="signin-btn"
+								disabled
+							>
+								<span>Confirm email</span><i class="bi bi-check-lg"></i>
+							</button>
+						</div>
+					</div>
+					<div class="signin-links">
+						<span class="signin-resend"
+							><span data-signin-resend-timer-target>Another email in 30s</span> &middot;
+							<button
+								data-signin-resend="30"
+								data-signin-resend-timer="[data-signin-resend-timer-target]"
+								data-signin-resend-wait="Another email in {s}s"
+								data-signin-resend-message="New confirmation email on its way."
+								type="button"
+								disabled
+							>
+								Send it again
+							</button></span
+						>
+					</div>
+					<!-- Where a missing email usually ends up. -->
+					<div class="signin-note">
+						<i class="bi bi-lightbulb"></i>
+						<div>
+							<p>
+								<strong>Can&rsquo;t find it?</strong> Look in spam or promotions, or search your mail
+								for &ldquo;BillStack&rdquo;.
+							</p>
+							<p>Wrong address? <a href="sign-up.html">Change it</a>.</p>
+						</div>
+					</div>
+				</div>
+			</main>
+
+			<footer class="signin-foot"><a href="sign-in.html">Back to sign in</a></footer>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/sign-in.js" defer></script>
+	</body>
+
+</html>

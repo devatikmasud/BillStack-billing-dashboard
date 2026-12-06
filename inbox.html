@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Inbox · BillStack</title>
+		<meta
+			name="description"
+			content="BillStack — Team chat one to one or in small groups: pinned and unread threads, replies, reactions, shared files, @mentions and saved drafts."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/empty-states.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/loaders.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/inbox.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc dm-body">
+		<!-- A full-window app with no admin menu, top bar or page header;
+       the workspace menu at the top of the list returns to the dashboard. -->
+		<main id="basalt-stage" aria-labelledby="dm-app-title" class="basalt-stage dm-shell">
+			<h1 id="dm-app-title" class="visually-hidden">Inbox</h1>
+			<div data-dm-root class="dm-page">
+				<div data-dm-app data-view="list" class="dm-app">
+					<!-- Left pane: search, folders and every thread -->
+					<section aria-label="Your conversations" class="dm-list">
+						<!-- Back link, workspace menu and the New message button -->
+						<div class="dm-side-head">
+							<a
+								data-bs-toggle="tooltip"
+								data-bs-title="Back to dashboard"
+								aria-label="Back to dashboard"
+								href="index.html"
+								class="btn btn-icon dm-side-back"
+								><i aria-hidden="true" class="bi bi-arrow-left"></i
+							></a>
+							<div class="dropdown dm-ws">
+								<button
+									data-bs-toggle="dropdown"
+									aria-expanded="false"
+									aria-describedby="dm-team-line"
+									type="button"
+									class="dm-ws-btn"
+								>
+									<span aria-hidden="true" class="dm-side-mark"
+										><i class="bi bi-lightning-charge-fill"></i
+									></span>
+									<span class="dm-side-brand-text">
+										<span id="dm-side-title" class="dm-side-title"
+											>Fieldline<i aria-hidden="true" class="bi bi-chevron-down"></i
+										></span>
+										<span data-dm-team-line id="dm-team-line" class="dm-side-sub">Inbox</span>
+									</span>
+								</button>
+								<ul aria-label="Workspace" class="dropdown-menu dm-ws-menu">
+									<li class="dm-ws-head">
+										<span aria-hidden="true" class="dm-side-mark"
+											><i class="bi bi-lightning-charge-fill"></i
+										></span>
+										<span class="dm-ws-head-text"
+											><span class="dm-ws-name">Fieldline</span
+											><span class="dm-ws-app">Inbox</span></span
+										>
+									</li>
+									<li><hr class="dropdown-divider" /></li>
+									<li>
+										<button data-dm-new type="button" class="dropdown-item">
+											<i aria-hidden="true" class="bi bi-pencil-square"></i>New message<kbd
+												class="dm-menu-key"
+												>C</kbd
+											>
+										</button>
+									</li>
+									<li>
+										<button data-dm-search-open type="button" class="dropdown-item">
+											<i aria-hidden="true" class="bi bi-search"></i>Search messages<kbd
+												class="dm-menu-key"
+												>/</kbd
+											>
+										</button>
+									</li>
+									<li>
+										<button data-dm-read-all type="button" class="dropdown-item">
+											<i aria-hidden="true" class="bi bi-check2-all"></i>Mark everything as read
+										</button>
+									</li>
+									<li><hr class="dropdown-divider" /></li>
+									<li>
+										<button data-dm-theme aria-pressed="false" type="button" class="dropdown-item">
+											<i aria-hidden="true" class="bi bi-moon-stars"></i>Dark mode<span
+												aria-hidden="true"
+												class="dm-switch"
+											></span>
+										</button>
+									</li>
+									<li>
+										<button
+											data-basalt-appearance-open
+											aria-expanded="false"
+											type="button"
+											class="dropdown-item"
+										>
+											<i aria-hidden="true" class="bi bi-palette"></i>Appearance
+										</button>
+									</li>
+									<li>
+										<button
+											data-bs-toggle="modal"
+											data-bs-target="#dm-keys"
+											type="button"
+											class="dropdown-item"
+										>
+											<i aria-hidden="true" class="bi bi-keyboard"></i>Keyboard shortcuts<kbd
+												class="dm-menu-key"
+												>?</kbd
+											>
+										</button>
+									</li>
+									<li><hr class="dropdown-divider" /></li>
+									<li>
+										<a href="index.html" class="dropdown-item"
+											><i aria-hidden="true" class="bi bi-arrow-left"></i>Back to dashboard</a
+										>
+									</li>
+								</ul>
+							</div>
+							<button
+								data-dm-new
+								data-bs-toggle="tooltip"
+								data-bs-title="New message (C)"
+								aria-label="New message"
+								aria-keyshortcuts="c"
+								type="button"
+								class="btn btn-primary dm-side-new"
+							>
+								<i aria-hidden="true" class="bi bi-pencil-square"></i>
+							</button>
+						</div>
+						<div class="dm-search">
+							<i aria-hidden="true" class="bi bi-search"></i>
+							<input
+								data-dm-search
+								aria-label="Search people and messages"
+								aria-keyshortcuts="/"
+								type="search"
+								placeholder="Search messages"
+								autocomplete="off"
+								class="form-control"
+							/>
+							<kbd aria-hidden="true" class="dm-kbd dm-search-key">/</kbd>
+						</div>
+						<div
+							data-basalt-segmented
+							role="radiogroup"
+							aria-label="Show"
+							class="basalt-segmented basalt-segmented-sm basalt-segmented-block dm-filter"
+						>
+							<input
+								data-dm-filter
+								id="dm-filter-all"
+								type="radio"
+								name="dm-filter"
+								value="all"
+								class="btn-check"
+								checked
+							/>
+							<label for="dm-filter-all" class="basalt-segmented-option">Inbox</label>
+							<input
+								data-dm-filter
+								id="dm-filter-unread"
+								type="radio"
+								name="dm-filter"
+								value="unread"
+								class="btn-check"
+							/>
+							<label for="dm-filter-unread" class="basalt-segmented-option"
+								>Unread <span data-dm-count="unread" class="dm-filter-count"></span
+							></label>
+							<input
+								data-dm-filter
+								id="dm-filter-archived"
+								type="radio"
+								name="dm-filter"
+								value="archived"
+								class="btn-check"
+							/>
+							<label for="dm-filter-archived" class="basalt-segmented-option"
+								>Archived <span data-dm-count="archived" class="dm-filter-count"></span
+							></label>
+						</div>
+						<p data-dm-count-line aria-live="polite" class="dm-list-count"></p>
+						<div class="dm-list-scroll">
+							<ul
+								data-dm-convs
+								data-basalt-context="#dm-conv-menu"
+								aria-label="Conversations in this view"
+								aria-busy="true"
+								class="dm-convs"
+							></ul>
+							<div data-dm-list-empty hidden></div>
+						</div>
+					</section>
+
+					<!-- Middle pane: the open thread, its log and the composer -->
+					<section data-dm-thread aria-labelledby="dm-thread-name" class="dm-thread">
+						<div data-dm-head class="dm-thread-head" hidden>
+							<button
+								data-dm-back
+								aria-label="Back to conversations"
+								type="button"
+								class="btn btn-icon dm-icon-btn dm-thread-back"
+							>
+								<i aria-hidden="true" class="bi bi-arrow-left"></i>
+							</button>
+							<span data-dm-head-avatar class="dm-thread-avatar"></span>
+							<div class="dm-thread-who">
+								<h2 data-dm-head-name id="dm-thread-name" class="dm-thread-name">Conversation</h2>
+								<p data-dm-head-meta class="dm-thread-meta"></p>
+							</div>
+							<div class="dm-thread-tools">
+								<button
+									data-dm-pin
+									data-bs-toggle="tooltip"
+									data-bs-title="Pin (P)"
+									aria-pressed="false"
+									aria-label="Pin conversation"
+									aria-keyshortcuts="p"
+									type="button"
+									class="btn btn-icon dm-icon-btn"
+								>
+									<i aria-hidden="true" class="bi bi-pin-angle"></i>
+								</button>
+								<button
+									data-dm-profile-toggle
+									data-bs-toggle="tooltip"
+									data-bs-title="Profile and files (I)"
+									aria-controls="dm-profile"
+									aria-expanded="true"
+									aria-label="Profile and shared files"
+									aria-keyshortcuts="i"
+									type="button"
+									class="btn btn-icon dm-icon-btn"
+								>
+									<i aria-hidden="true" class="bi bi-layout-sidebar-inset-reverse"></i>
+								</button>
+								<div class="dropdown">
+									<button
+										data-bs-toggle="dropdown"
+										data-bs-popper-config='{"strategy":"fixed"}'
+										aria-expanded="false"
+										aria-label="More actions for this conversation"
+										type="button"
+										class="btn btn-icon dm-icon-btn"
+									>
+										<i aria-hidden="true" class="bi bi-three-dots-vertical"></i>
+									</button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li>
+											<button data-dm-head-act="unread" type="button" class="dropdown-item">
+												<i aria-hidden="true" class="bi bi-envelope me-2"></i>Mark as unread
+												<kbd aria-hidden="true" class="dm-kbd dm-kbd-menu">U</kbd>
+											</button>
+										</li>
+										<li>
+											<button data-dm-head-act="mute" type="button" class="dropdown-item">
+												<i aria-hidden="true" class="bi bi-bell-slash me-2"></i
+												><span data-dm-mute-label>Mute notifications</span>
+											</button>
+										</li>
+										<li>
+											<button data-dm-head-act="archive" type="button" class="dropdown-item">
+												<i aria-hidden="true" class="bi bi-archive me-2"></i
+												><span data-dm-archive-label>Archive</span>
+												<kbd aria-hidden="true" class="dm-kbd dm-kbd-menu">E</kbd>
+											</button>
+										</li>
+										<li><hr class="dropdown-divider" /></li>
+										<li>
+											<button
+												data-dm-head-act="delete"
+												type="button"
+												class="dropdown-item basalt-dd-danger"
+											>
+												<i aria-hidden="true" class="bi bi-trash3 me-2"></i>Delete conversation…
+											</button>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<div data-dm-log class="dm-log">
+							<ol
+								data-dm-messages
+								data-basalt-context="#dm-message-menu"
+								aria-labelledby="dm-thread-name"
+								class="dm-log-list"
+							></ol>
+							<div data-dm-thread-empty hidden></div>
+						</div>
+						<button data-dm-jump type="button" class="btn btn-sm dm-jump" hidden>
+							<i aria-hidden="true" class="bi bi-arrow-down me-1"></i
+							><span data-dm-jump-label>New messages</span>
+						</button>
+
+						<!-- Composer: reply or edit strip, files waiting to go, then the box and its tools -->
+						<form data-dm-composer class="dm-composer" novalidate hidden>
+							<div data-dm-context class="dm-composer-context" hidden>
+								<i data-dm-context-icon aria-hidden="true" class="bi bi-reply"></i>
+								<div class="dm-composer-context-text">
+									<p data-dm-context-title class="dm-composer-context-title"></p>
+									<p data-dm-context-quote class="dm-composer-context-quote"></p>
+								</div>
+								<button
+									data-dm-context-cancel
+									aria-label="Cancel"
+									type="button"
+									class="btn btn-icon dm-icon-btn"
+								>
+									<i aria-hidden="true" class="bi bi-x-lg"></i>
+								</button>
+							</div>
+							<ul data-dm-pending aria-label="Files to send" class="dm-composer-files" hidden></ul>
+							<div class="dm-composer-box">
+								<label data-dm-input-label for="dm-input" class="visually-hidden">Message</label>
+								<textarea
+									data-dm-input
+									id="dm-input"
+									aria-describedby="dm-composer-hint"
+									aria-autocomplete="list"
+									placeholder="Write a message"
+									autocomplete="off"
+									class="dm-composer-input"
+									rows="1"
+								></textarea>
+								<div class="dm-composer-bar">
+									<button
+										data-dm-emoji-btn
+										aria-haspopup="dialog"
+										aria-expanded="false"
+										aria-label="Add an emoji"
+										type="button"
+										class="btn btn-icon dm-icon-btn"
+									>
+										<i aria-hidden="true" class="bi bi-emoji-smile"></i>
+									</button>
+									<button
+										data-dm-attach
+										aria-label="Attach files"
+										type="button"
+										class="btn btn-icon dm-icon-btn"
+									>
+										<i aria-hidden="true" class="bi bi-paperclip"></i>
+									</button>
+									<button
+										data-dm-mention-btn
+										aria-label="Mention someone"
+										type="button"
+										class="btn btn-icon dm-icon-btn"
+									>
+										<i aria-hidden="true" class="bi bi-at"></i>
+									</button>
+									<p id="dm-composer-hint" class="dm-composer-hint">
+										<span data-dm-draft-note></span
+										><span class="dm-composer-keys"
+											><kbd>Enter</kbd> sends<span class="dm-composer-keys-long"
+												>, <kbd>Shift</kbd>+<kbd>Enter</kbd> adds a line</span
+											></span
+										>
+									</p>
+									<button data-dm-send type="submit" class="btn btn-primary btn-sm dm-send">
+										<i aria-hidden="true" class="bi bi-send me-1"></i
+										><span data-dm-send-label>Send</span>
+									</button>
+								</div>
+							</div>
+							<ul
+								data-dm-mention
+								id="dm-mention-list"
+								role="listbox"
+								aria-label="People you can mention"
+								class="dm-mention"
+								hidden
+							></ul>
+							<input
+								data-dm-file-input
+								aria-hidden="true"
+								type="file"
+								tabindex="-1"
+								class="visually-hidden"
+								multiple
+							/>
+						</form>
+						<div aria-hidden="true" class="dm-drop">
+							<i class="bi bi-cloud-arrow-up"></i><span>Drop to attach</span>
+						</div>
+					</section>
+
+					<!-- Right pane: who is in the thread and what was shared; a column from 1200px, a side sheet below -->
+					<aside
+						id="dm-profile"
+						aria-labelledby="dm-profile-title"
+						tabindex="-1"
+						class="dm-profile offcanvas-xl offcanvas-end"
+					>
+						<div class="offcanvas-header">
+							<h2 id="dm-profile-title" class="offcanvas-title">Profile</h2>
+							<button
+								data-bs-dismiss="offcanvas"
+								data-bs-target="#dm-profile"
+								aria-label="Close"
+								type="button"
+								class="btn-close"
+							></button>
+						</div>
+						<div data-dm-profile class="dm-profile-body"></div>
+					</aside>
+				</div>
+
+				<!-- Screen readers hear incoming messages through this region -->
+				<div data-dm-live aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+
+				<!-- Thread menu, opened by right-click, Shift+F10 or a row's three-dot button -->
+				<ul
+					id="dm-conv-menu"
+					role="menu"
+					aria-label="Conversation actions"
+					class="dropdown-menu basalt-context-menu dm-menu"
+				>
+					<li role="none">
+						<button data-dm-act="pin" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-pin-angle"></i><span data-dm-menu-label="pin">Pin</span>
+						</button>
+					</li>
+					<li role="none">
+						<button data-dm-act="read" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-envelope"></i
+							><span data-dm-menu-label="read">Mark as unread</span>
+						</button>
+					</li>
+					<li role="none">
+						<button data-dm-act="mute" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-bell-slash"></i
+							><span data-dm-menu-label="mute">Mute</span>
+						</button>
+					</li>
+					<li role="none">
+						<button data-dm-act="archive" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-archive"></i
+							><span data-dm-menu-label="archive">Archive</span>
+						</button>
+					</li>
+					<li role="none"><hr class="dropdown-divider" /></li>
+					<li role="none">
+						<button
+							data-dm-act="delete"
+							role="menuitem"
+							type="button"
+							class="dropdown-item basalt-dd-danger"
+						>
+							<i aria-hidden="true" class="bi bi-trash3"></i>Delete conversation…
+						</button>
+					</li>
+				</ul>
+
+				<!-- Message menu, with the same three ways in as the thread menu -->
+				<ul
+					id="dm-message-menu"
+					role="menu"
+					aria-label="Actions for this message"
+					class="dropdown-menu basalt-context-menu dm-menu"
+				>
+					<li role="none">
+						<button data-dm-mact="react" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-emoji-smile"></i>Add a reaction
+						</button>
+					</li>
+					<li role="none">
+						<button data-dm-mact="reply" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-reply"></i>Reply
+							<kbd aria-hidden="true" class="dm-kbd dm-kbd-menu">R</kbd>
+						</button>
+					</li>
+					<li role="none">
+						<button data-dm-mact="copy" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-copy"></i>Copy text
+						</button>
+					</li>
+					<li data-dm-own-only role="none"><hr class="dropdown-divider" /></li>
+					<li data-dm-own-only role="none">
+						<button data-dm-mact="edit" role="menuitem" type="button" class="dropdown-item">
+							<i aria-hidden="true" class="bi bi-pencil"></i>Edit
+							<kbd aria-hidden="true" class="dm-kbd dm-kbd-menu">E</kbd>
+						</button>
+					</li>
+					<li data-dm-own-only role="none">
+						<button
+							data-dm-mact="delete"
+							role="menuitem"
+							type="button"
+							class="dropdown-item basalt-dd-danger"
+						>
+							<i aria-hidden="true" class="bi bi-trash3"></i>Delete
+							<kbd aria-hidden="true" class="dm-kbd dm-kbd-menu">Del</kbd>
+						</button>
+					</li>
+				</ul>
+
+				<!-- Emoji panel shared by the composer and by reactions -->
+				<div data-dm-emoji role="dialog" aria-label="Pick an emoji" class="dropdown-menu dm-emoji">
+					<p data-dm-emoji-title class="dm-emoji-title">Add to your message</p>
+					<div data-dm-emoji-grid role="group" aria-label="Emoji" class="dm-emoji-grid"></div>
+				</div>
+
+				<!-- Dialog: start a thread with one to five people -->
+				<div
+					id="dm-new-dialog"
+					role="dialog"
+					aria-labelledby="dm-new-title"
+					aria-hidden="true"
+					tabindex="-1"
+					class="modal fade dm-dialog"
+				>
+					<div class="modal-dialog modal-dialog-centered">
+						<form data-dm-new-form class="modal-content" novalidate>
+							<div class="basalt-dialog-head">
+								<span aria-hidden="true" class="basalt-dialog-head-icon"
+									><i class="bi bi-pencil-square"></i
+								></span>
+								<div>
+									<h2 id="dm-new-title" class="basalt-dialog-head-title">New message</h2>
+									<p class="basalt-dialog-head-sub">
+										Pick one person for a direct message, or up to five for a small group.
+									</p>
+								</div>
+								<button
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									type="button"
+									class="btn-close"
+								></button>
+							</div>
+							<div class="basalt-dialog-body">
+								<p id="dm-new-to-label" class="form-label mb-1">To</p>
+								<ul data-dm-picked aria-labelledby="dm-new-to-label" class="dm-picked"></ul>
+								<p data-dm-picked-none class="dm-picked-none">
+									Nobody yet. Search below and press Enter to add someone.
+								</p>
+								<div data-dm-people class="basalt-command dm-people">
+									<div class="basalt-command-search">
+										<i aria-hidden="true" class="bi bi-search"></i>
+										<input
+											role="combobox"
+											aria-expanded="true"
+											aria-controls="dm-people-list"
+											aria-autocomplete="list"
+											aria-label="Search the team by name, role or team"
+											type="text"
+											placeholder="Search by name, role or team"
+											autocomplete="off"
+											class="basalt-command-input"
+											spellcheck="false"
+										/>
+									</div>
+									<div
+										data-dm-people-list
+										id="dm-people-list"
+										role="listbox"
+										aria-label="Team"
+										class="basalt-command-list"
+									></div>
+									<div class="basalt-command-empty" hidden>
+										<i aria-hidden="true" class="bi bi-search"></i>
+										<p>Nobody on the team matches "<span data-basalt-command-term></span>".</p>
+									</div>
+								</div>
+								<div data-dm-new-err class="invalid-feedback dm-new-err">Add at least one person.</div>
+								<label for="dm-new-text" class="form-label mt-3">Message</label>
+								<textarea
+									data-dm-new-text
+									id="dm-new-text"
+									placeholder="Say hello, or leave it empty and write in the conversation"
+									class="form-control"
+									rows="3"
+								></textarea>
+							</div>
+							<div class="basalt-dialog-foot">
+								<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+									Cancel
+								</button>
+								<button data-dm-new-submit type="submit" class="btn btn-primary btn-loading">
+									<span class="btn-loading-state btn-loading-idle"
+										><i aria-hidden="true" class="bi bi-send me-1"></i
+										><span data-dm-new-submit-label>Start conversation</span></span
+									>
+									<span class="btn-loading-state btn-loading-busy"
+										><span aria-hidden="true" class="spinner-border spinner-border-sm me-1"></span
+										>Starting…</span
+									>
+									<span class="btn-loading-state btn-loading-done"
+										><i aria-hidden="true" class="bi bi-check-lg me-1"></i>Started</span
+									>
+									<span class="btn-loading-state btn-loading-fail"
+										><i aria-hidden="true" class="bi bi-exclamation-triangle me-1"></i>Try
+										again</span
+									>
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+
+				<!-- Dialog: look inside an attachment -->
+				<div
+					id="dm-preview"
+					role="dialog"
+					aria-labelledby="dm-preview-title"
+					aria-hidden="true"
+					tabindex="-1"
+					class="modal fade dm-dialog"
+				>
+					<div class="modal-dialog modal-dialog-centered modal-lg">
+						<div class="modal-content">
+							<div class="basalt-dialog-head">
+								<span data-dm-pv-icon aria-hidden="true" class="basalt-dialog-head-icon"
+									><i class="bi bi-file-earmark"></i
+								></span>
+								<div>
+									<h2 data-dm-pv-name id="dm-preview-title" class="basalt-dialog-head-title">File</h2>
+									<p data-dm-pv-sub class="basalt-dialog-head-sub"></p>
+								</div>
+								<button
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									type="button"
+									class="btn-close"
+								></button>
+							</div>
+							<div data-dm-pv-body class="basalt-dialog-body dm-preview"></div>
+							<div class="basalt-dialog-foot">
+								<button data-dm-pv-show type="button" class="btn btn-outline-secondary me-auto">
+									<i aria-hidden="true" class="bi bi-chat-square-text me-1"></i>Show in conversation
+								</button>
+								<button data-dm-pv-download type="button" class="btn btn-primary btn-loading">
+									<span class="btn-loading-state btn-loading-idle"
+										><i aria-hidden="true" class="bi bi-download me-1"></i>Download</span
+									>
+									<span class="btn-loading-state btn-loading-busy"
+										><span aria-hidden="true" class="spinner-border spinner-border-sm me-1"></span
+										>Preparing…</span
+									>
+									<span class="btn-loading-state btn-loading-done"
+										><i aria-hidden="true" class="bi bi-check-lg me-1"></i>Downloaded</span
+									>
+									<span class="btn-loading-state btn-loading-fail"
+										><i aria-hidden="true" class="bi bi-exclamation-triangle me-1"></i>Try
+										again</span
+									>
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Dialog: hold the button to delete a thread for good -->
+				<div
+					id="dm-delete-dialog"
+					role="dialog"
+					aria-labelledby="dm-delete-title"
+					aria-describedby="dm-delete-text"
+					aria-hidden="true"
+					tabindex="-1"
+					class="modal fade basalt-modal-confirm dm-dialog"
+				>
+					<div class="modal-dialog modal-dialog-centered">
+						<div class="modal-content">
+							<div class="basalt-confirm">
+								<span aria-hidden="true" class="basalt-confirm-icon"><i class="bi bi-trash3"></i></span>
+								<h2 data-dm-del-title id="dm-delete-title" class="basalt-confirm-title">
+									Delete this conversation?
+								</h2>
+								<p data-dm-del-text id="dm-delete-text" class="basalt-confirm-text">
+									Your copy of the messages and files goes for good. The other people keep theirs.
+								</p>
+								<ul data-dm-del-list class="basalt-confirm-list"></ul>
+								<div class="basalt-confirm-actions">
+									<button
+										data-basalt-hold
+										data-hold-ms="1200"
+										data-dm-del-hold
+										type="button"
+										class="btn btn-danger basalt-hold"
+									>
+										<span class="basalt-hold-state basalt-hold-idle"
+											><i aria-hidden="true" class="bi bi-hand-index me-1"></i>Hold to
+											delete</span
+										>
+										<span class="basalt-hold-state basalt-hold-busy">Keep holding…</span>
+										<span class="basalt-hold-state basalt-hold-done">Deleted</span>
+									</button>
+									<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+										Keep it
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Dialog: every single-key shortcut on the page -->
+				<div
+					id="dm-keys"
+					role="dialog"
+					aria-labelledby="dm-keys-title"
+					aria-hidden="true"
+					tabindex="-1"
+					class="modal fade dm-dialog"
+				>
+					<div class="modal-dialog modal-dialog-centered">
+						<div class="modal-content">
+							<div class="basalt-dialog-head">
+								<span aria-hidden="true" class="basalt-dialog-head-icon"
+									><i class="bi bi-keyboard"></i
+								></span>
+								<div>
+									<h2 id="dm-keys-title" class="basalt-dialog-head-title">Keyboard shortcuts</h2>
+									<p class="basalt-dialog-head-sub">
+										They work anywhere on the page except while you are typing.
+									</p>
+								</div>
+								<button
+									data-bs-dismiss="modal"
+									aria-label="Close"
+									type="button"
+									class="btn-close"
+								></button>
+							</div>
+							<div class="basalt-dialog-body">
+								<dl class="dm-keys">
+									<div>
+										<dt><kbd>J</kbd> <kbd>K</kbd></dt>
+										<dd>Next or previous conversation</dd>
+									</div>
+									<div>
+										<dt><kbd>/</kbd></dt>
+										<dd>Search people and messages</dd>
+									</div>
+									<div>
+										<dt><kbd>C</kbd></dt>
+										<dd>New message</dd>
+									</div>
+									<div>
+										<dt><kbd>R</kbd></dt>
+										<dd>Reply to the latest message, or the one you are on</dd>
+									</div>
+									<div>
+										<dt><kbd>E</kbd></dt>
+										<dd>Archive the conversation, or edit your message you are on</dd>
+									</div>
+									<div>
+										<dt><kbd>U</kbd></dt>
+										<dd>Mark the conversation as unread</dd>
+									</div>
+									<div>
+										<dt><kbd>P</kbd></dt>
+										<dd>Pin or unpin the conversation</dd>
+									</div>
+									<div>
+										<dt><kbd>I</kbd></dt>
+										<dd>Show or hide the profile and shared files</dd>
+									</div>
+									<div>
+										<dt><kbd>↑</kbd> <kbd>↓</kbd></dt>
+										<dd>Move between messages; <kbd>↑</kbd> in an empty box edits your last one</dd>
+									</div>
+									<div>
+										<dt><kbd>Shift</kbd>+<kbd>F10</kbd></dt>
+										<dd>Everything you can do with a message or conversation</dd>
+									</div>
+									<div>
+										<dt><kbd>Esc</kbd></dt>
+										<dd>Stop replying or editing</dd>
+									</div>
+									<div>
+										<dt><kbd>?</kbd></dt>
+										<dd>This list</dd>
+									</div>
+								</dl>
+							</div>
+							<div class="basalt-dialog-foot">
+								<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Got it</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/inbox.js" defer></script>
+	</body>
+
+</html>

@@ -1,0 +1,1628 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>System Status · BillStack</title>
+		<meta
+			name="description"
+			content="BillStack — Live health of the shop: status of each service, 90-day uptime, response times, incidents and planned maintenance"
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/datepicker.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/empty-states.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/loaders.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/progress.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/system-status.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-ss-root class="container-fluid px-3 px-lg-4 py-4 ss-page">
+					<!-- Page title with the two shop-wide actions and three headline figures. -->
+					<header class="basalt-hero basalt-hero-aurora mb-4">
+						<div class="basalt-hero-body">
+							<span aria-hidden="true" class="basalt-hero-icon"><i class="bi bi-heart-pulse"></i></span>
+							<h1 class="basalt-hero-title">System status</h1>
+							<p class="basalt-hero-desc">
+								How each part of the shop is running right now, what went wrong lately and what work is
+								planned.
+							</p>
+						</div>
+						<div class="basalt-hero-actions">
+							<button
+								data-bs-toggle="modal"
+								data-bs-target="#ss-report"
+								type="button"
+								class="btn btn-primary btn-sm"
+							>
+								<i aria-hidden="true" class="bi bi-megaphone me-1"></i>Report an incident
+							</button>
+							<button
+								data-bs-toggle="offcanvas"
+								data-bs-target="#ss-subscribe"
+								aria-controls="ss-subscribe"
+								type="button"
+								class="btn btn-outline-secondary btn-sm"
+							>
+								<i aria-hidden="true" class="bi bi-bell me-1"></i
+								><span data-ss-subscribe-label>Get updates</span>
+							</button>
+						</div>
+						<div class="basalt-hero-aside">
+							<dl class="basalt-hero-figures">
+								<div class="basalt-hero-figure">
+									<dt class="basalt-hero-label">uptime, 90 days</dt>
+									<dd data-ss-fig="uptime" class="basalt-hero-value">99.97%</dd>
+								</div>
+								<div class="basalt-hero-figure">
+									<dt
+										class="basalt-hero-label"
+										data-basalt-hint="Half of all requests were answered faster than this."
+									>
+										median response
+									</dt>
+									<dd data-ss-fig="median" class="basalt-hero-value">210 ms</dd>
+								</div>
+								<div class="basalt-hero-figure">
+									<dt class="basalt-hero-label">open incidents</dt>
+									<dd data-ss-fig="open" class="basalt-hero-value">1</dd>
+								</div>
+							</dl>
+						</div>
+					</header>
+
+					<div class="ss-grid">
+						<!-- The live board: a banner for the whole shop, then a row per service
+               with its daily history strip, filled in by system-status.js. -->
+						<section
+							aria-labelledby="ss-banner-title"
+							class="card basalt-box ss-card ss-card-full ss-board"
+						>
+							<div class="card-body">
+								<div data-ss-banner data-tone="warning" class="ss-banner">
+									<span aria-hidden="true" class="ss-banner-icon"
+										><i data-ss-banner-icon class="bi bi-exclamation-triangle"></i
+									></span>
+									<div class="ss-banner-text">
+										<h2 data-ss-banner-title id="ss-banner-title" class="ss-banner-title">
+											Payments is slow right now
+										</h2>
+										<p data-ss-banner-sub class="ss-banner-sub">
+											Card payments are taking longer to go through. Everything else is working.
+										</p>
+									</div>
+									<div class="ss-banner-side">
+										<p data-ss-checked class="ss-banner-checked">Checked just now</p>
+										<button
+											data-ss-check
+											type="button"
+											class="btn btn-sm btn-outline-secondary btn-loading"
+										>
+											<span class="btn-loading-state btn-loading-idle"
+												><i aria-hidden="true" class="bi bi-arrow-clockwise"></i>Check now</span
+											>
+											<span class="btn-loading-state btn-loading-busy"
+												><span
+													aria-hidden="true"
+													class="spinner-border spinner-border-sm"
+												></span
+												>Checking</span
+											>
+											<span class="btn-loading-state btn-loading-done"
+												><i aria-hidden="true" class="bi bi-check2"></i>Up to date</span
+											>
+										</button>
+									</div>
+								</div>
+
+								<div class="ss-board-tools">
+									<p class="ss-board-public">
+										<span class="ss-board-public-label">Public page</span>
+										<span class="ss-board-public-link">status.fieldline.app</span>
+										<button
+											data-basalt-copy="https://status.fieldline.app"
+											data-basalt-copy-done="Copied"
+											data-bs-toggle="tooltip"
+											data-bs-title="Copy address"
+											aria-label="Copy the public status page link"
+											type="button"
+											class="btn btn-sm btn-icon ss-copy"
+										>
+											<i aria-hidden="true" class="bi bi-copy"></i>
+										</button>
+									</p>
+									<div
+										data-basalt-segmented
+										role="radiogroup"
+										aria-label="Days of history"
+										class="basalt-segmented basalt-segmented-sm"
+									>
+										<input
+											id="ss-range-90"
+											type="radio"
+											name="ss-range"
+											value="90"
+											class="btn-check"
+											checked
+										/>
+										<label for="ss-range-90" class="basalt-segmented-option">90 days</label>
+										<input
+											id="ss-range-30"
+											type="radio"
+											name="ss-range"
+											value="30"
+											class="btn-check"
+										/>
+										<label for="ss-range-30" class="basalt-segmented-option">30 days</label>
+										<input
+											id="ss-range-7"
+											type="radio"
+											name="ss-range"
+											value="7"
+											class="btn-check"
+										/>
+										<label for="ss-range-7" class="basalt-segmented-option">7 days</label>
+									</div>
+								</div>
+
+								<ul data-ss-services aria-busy="true" aria-label="Services" class="ss-services">
+									<li aria-hidden="true" class="ss-svc ss-svc-ghost">
+										<span class="basalt-skeleton basalt-skeleton-circle"></span
+										><span class="ss-svc-ghost-lines"
+											><span class="basalt-skeleton basalt-skeleton-title"></span
+											><span class="basalt-skeleton basalt-skeleton-line"></span
+										></span>
+									</li>
+									<li aria-hidden="true" class="ss-svc ss-svc-ghost">
+										<span class="basalt-skeleton basalt-skeleton-circle"></span
+										><span class="ss-svc-ghost-lines"
+											><span class="basalt-skeleton basalt-skeleton-title"></span
+											><span class="basalt-skeleton basalt-skeleton-line"></span
+										></span>
+									</li>
+									<li aria-hidden="true" class="ss-svc ss-svc-ghost">
+										<span class="basalt-skeleton basalt-skeleton-circle"></span
+										><span class="ss-svc-ghost-lines"
+											><span class="basalt-skeleton basalt-skeleton-title"></span
+											><span class="basalt-skeleton basalt-skeleton-line"></span
+										></span>
+									</li>
+								</ul>
+
+								<ul aria-label="What the colors mean" class="ss-legend">
+									<li><span aria-hidden="true" class="ss-legend-swatch ss-tone-ok"></span>Working</li>
+									<li><span aria-hidden="true" class="ss-legend-swatch ss-tone-slow"></span>Slow</li>
+									<li><span aria-hidden="true" class="ss-legend-swatch ss-tone-down"></span>Down</li>
+									<li>
+										<span aria-hidden="true" class="ss-legend-swatch ss-tone-maint"></span>Planned
+										maintenance
+									</li>
+									<li class="ss-legend-how">
+										<button
+											data-bs-toggle="popover"
+											data-bs-trigger="focus"
+											data-bs-placement="top"
+											data-bs-title="How uptime is counted"
+											data-bs-content="Each service is checked every minute from three regions. A minute counts as down when two regions can't reach it. Slow minutes and planned maintenance don't count against uptime."
+											type="button"
+											class="ss-how"
+										>
+											How uptime is counted
+										</button>
+									</li>
+								</ul>
+							</div>
+						</section>
+
+						<!-- Anything broken right now, with its posted updates. -->
+						<section aria-labelledby="ss-open-title" class="card basalt-box ss-card">
+							<div class="card-body">
+								<header class="ss-card-head">
+									<div>
+										<h2 id="ss-open-title" class="ss-card-title">Open incidents</h2>
+										<p class="ss-card-desc">
+											What is wrong right now, and what shoppers have been told so far.
+										</p>
+									</div>
+									<span data-ss-open-count class="ss-card-kind">1 open</span>
+								</header>
+								<div data-ss-open class="ss-open"></div>
+							</div>
+						</section>
+
+						<!-- How fast each service answers, as a chart with three summary figures. -->
+						<section aria-labelledby="ss-resp-title" class="card basalt-box ss-card">
+							<div class="card-body">
+								<header class="ss-card-head">
+									<div>
+										<h2 id="ss-resp-title" class="ss-card-title">Response time</h2>
+										<p class="ss-card-desc">
+											How long each service takes to answer. The dashed line is the 400 ms we aim
+											to stay under.
+										</p>
+									</div>
+								</header>
+								<div class="ss-card-tools">
+									<div
+										data-basalt-segmented
+										role="radiogroup"
+										aria-label="Chart period"
+										class="basalt-segmented basalt-segmented-sm"
+									>
+										<input
+											id="ss-period-24"
+											type="radio"
+											name="ss-period"
+											value="24h"
+											class="btn-check"
+											checked
+										/>
+										<label for="ss-period-24" class="basalt-segmented-option">24 hours</label>
+										<input
+											id="ss-period-7"
+											type="radio"
+											name="ss-period"
+											value="7d"
+											class="btn-check"
+										/>
+										<label for="ss-period-7" class="basalt-segmented-option">7 days</label>
+										<input
+											id="ss-period-30"
+											type="radio"
+											name="ss-period"
+											value="30d"
+											class="btn-check"
+										/>
+										<label for="ss-period-30" class="basalt-segmented-option">30 days</label>
+									</div>
+								</div>
+								<ul data-ss-keys aria-label="Services on the chart" class="ss-keys">
+									<li>
+										<button
+											data-ss-key="storefront"
+											aria-pressed="true"
+											type="button"
+											class="ss-key ss-c1"
+										>
+											<span aria-hidden="true" class="ss-key-line"></span>Storefront
+										</button>
+									</li>
+									<li>
+										<button
+											data-ss-key="checkout"
+											aria-pressed="true"
+											type="button"
+											class="ss-key ss-c2"
+										>
+											<span aria-hidden="true" class="ss-key-line"></span>Checkout
+										</button>
+									</li>
+									<li>
+										<button
+											data-ss-key="payments"
+											aria-pressed="true"
+											type="button"
+											class="ss-key ss-c3"
+										>
+											<span aria-hidden="true" class="ss-key-line"></span>Payments
+										</button>
+									</li>
+									<li>
+										<button
+											data-ss-key="search"
+											aria-pressed="false"
+											type="button"
+											class="ss-key ss-c4"
+										>
+											<span aria-hidden="true" class="ss-key-line"></span>Search
+										</button>
+									</li>
+									<li>
+										<button
+											data-ss-key="api"
+											aria-pressed="false"
+											type="button"
+											class="ss-key ss-c5"
+										>
+											<span aria-hidden="true" class="ss-key-line"></span>API
+										</button>
+									</li>
+								</ul>
+								<div class="ss-chart">
+									<canvas
+										data-ss-chart
+										role="img"
+										aria-label="Response time for the chosen services"
+									></canvas>
+									<div data-ss-chart-empty class="ss-chart-empty" hidden>
+										<div class="basalt-empty basalt-empty-compact">
+											<span aria-hidden="true" class="basalt-empty-badge"
+												><i class="bi bi-graph-up"></i
+											></span>
+											<p class="basalt-empty-title">No services picked</p>
+											<p class="basalt-empty-text">
+												Choose one or more services above to draw their lines.
+											</p>
+										</div>
+									</div>
+								</div>
+								<dl data-ss-stats class="ss-stats">
+									<div class="ss-stat">
+										<dt>Median</dt>
+										<dd data-ss-stat="median">210 ms</dd>
+									</div>
+									<div class="ss-stat">
+										<dt>Slowest</dt>
+										<dd data-ss-stat="peak">1.6 s</dd>
+									</div>
+									<div class="ss-stat">
+										<dt>Over 400 ms</dt>
+										<dd data-ss-stat="over">3 of 24 hours</dd>
+									</div>
+								</dl>
+							</div>
+						</section>
+
+						<!-- Work booked ahead, each with change and cancel buttons. -->
+						<section aria-labelledby="ss-maint-title" class="card basalt-box ss-card">
+							<div class="card-body">
+								<header class="ss-card-head">
+									<div>
+										<h2 id="ss-maint-title" class="ss-card-title">Planned maintenance</h2>
+										<p class="ss-card-desc">
+											Work booked in for quiet hours. Subscribers get a note the day before and
+											when it is done.
+										</p>
+									</div>
+									<button
+										data-ss-plan
+										type="button"
+										class="btn btn-sm btn-outline-secondary ss-card-action"
+									>
+										<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>Plan maintenance
+									</button>
+								</header>
+								<ul data-ss-maint aria-label="Upcoming maintenance" class="ss-maint"></ul>
+								<div
+									data-ss-maint-empty
+									class="basalt-empty basalt-empty-compact basalt-empty-success ss-maint-empty"
+									hidden
+								>
+									<span aria-hidden="true" class="basalt-empty-badge"
+										><i class="bi bi-calendar-check"></i
+									></span>
+									<h3 class="basalt-empty-title">Nothing planned</h3>
+									<p class="basalt-empty-text">
+										No maintenance is booked. Plan some when a service needs downtime.
+									</p>
+									<div class="basalt-empty-actions">
+										<button data-ss-plan type="button" class="btn btn-sm btn-primary">
+											<i aria-hidden="true" class="bi bi-plus-lg me-1"></i>Plan maintenance
+										</button>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- How much of the monthly uptime promise has been spent, per service. -->
+						<section aria-labelledby="ss-budget-title" class="card basalt-box ss-card">
+							<div class="card-body">
+								<header class="ss-card-head">
+									<div>
+										<h2 id="ss-budget-title" class="ss-card-title">Downtime allowance</h2>
+										<p class="ss-card-desc">
+											How much downtime our uptime promise leaves for the last 30 days, and how
+											much each service has used.
+										</p>
+									</div>
+								</header>
+								<div class="ss-card-tools">
+									<div
+										data-basalt-segmented
+										role="radiogroup"
+										aria-label="Uptime promise"
+										class="basalt-segmented basalt-segmented-sm"
+									>
+										<input
+											id="ss-target-999"
+											type="radio"
+											name="ss-target"
+											value="99.9"
+											class="btn-check"
+											checked
+										/>
+										<label for="ss-target-999" class="basalt-segmented-option">99.9%</label>
+										<input
+											id="ss-target-995"
+											type="radio"
+											name="ss-target"
+											value="99.5"
+											class="btn-check"
+										/>
+										<label for="ss-target-995" class="basalt-segmented-option">99.5%</label>
+										<input
+											id="ss-target-9999"
+											type="radio"
+											name="ss-target"
+											value="99.99"
+											class="btn-check"
+										/>
+										<label for="ss-target-9999" class="basalt-segmented-option">99.99%</label>
+									</div>
+								</div>
+								<div class="ss-budget">
+									<div
+										data-ss-ring
+										role="img"
+										aria-label="Downtime allowance used"
+										class="basalt-ring ss-budget-ring"
+									>
+										<svg aria-hidden="true" viewBox="0 0 36 36">
+											<circle class="basalt-ring-track" cx="18" cy="18" r="15.9155"></circle>
+											<circle class="basalt-ring-bar" cx="18" cy="18" r="15.9155"></circle>
+										</svg>
+										<span aria-hidden="true" class="basalt-ring-label"
+											><span data-ss-ring-value class="basalt-ring-value">0%</span
+											><span class="basalt-ring-caption">used</span></span
+										>
+									</div>
+									<div class="ss-budget-text">
+										<p data-ss-budget-big class="ss-budget-big">14 of 43 minutes used</p>
+										<p data-ss-budget-note class="ss-budget-note">
+											29 minutes left before the promise is broken.
+										</p>
+									</div>
+								</div>
+								<ul data-ss-budget-list aria-label="Downtime by service" class="ss-budget-list"></ul>
+							</div>
+						</section>
+
+						<!-- Closed incidents, filtered by kind and service, five to a page. -->
+						<section aria-labelledby="ss-hist-title" class="card basalt-box ss-card ss-card-full">
+							<div class="card-body">
+								<header class="ss-card-head ss-card-head-row">
+									<div>
+										<h2 id="ss-hist-title" class="ss-card-title">Past incidents</h2>
+										<p class="ss-card-desc">
+											Everything that went wrong or was worked on in the last 90 days, with the
+											updates shoppers saw.
+										</p>
+									</div>
+									<div class="ss-hist-filter">
+										<label for="ss-hist-svc" class="visually-hidden">Service</label>
+										<select data-ss-hist-svc id="ss-hist-svc" class="form-select">
+											<option value="">All services</option>
+											<option value="storefront">Storefront</option>
+											<option value="checkout">Checkout</option>
+											<option value="payments">Payments</option>
+											<option value="search">Search</option>
+											<option value="email">Email</option>
+											<option value="api">API</option>
+										</select>
+									</div>
+								</header>
+
+								<div data-basalt-tabs class="basalt-tabs ss-hist-tabs">
+									<div role="tablist" aria-label="Incidents by kind" class="nav basalt-tabs-list">
+										<button
+											data-ss-kind=""
+											data-bs-toggle="tab"
+											id="ss-tab-all"
+											role="tab"
+											aria-controls="ss-hist-panel"
+											aria-selected="true"
+											type="button"
+											class="nav-link active"
+										>
+											All <span data-ss-count="" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ss-kind="down"
+											data-bs-toggle="tab"
+											id="ss-tab-down"
+											role="tab"
+											aria-controls="ss-hist-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Outages <span data-ss-count="down" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ss-kind="slow"
+											data-bs-toggle="tab"
+											id="ss-tab-slow"
+											role="tab"
+											aria-controls="ss-hist-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Slowdowns <span data-ss-count="slow" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ss-kind="maint"
+											data-bs-toggle="tab"
+											id="ss-tab-maint"
+											role="tab"
+											aria-controls="ss-hist-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Maintenance <span data-ss-count="maint" class="basalt-tabs-count">0</span>
+										</button>
+									</div>
+								</div>
+
+								<div
+									id="ss-hist-panel"
+									role="tabpanel"
+									aria-labelledby="ss-tab-all"
+									tabindex="0"
+									class="ss-hist"
+								>
+									<ol data-ss-hist class="ss-hist-list"></ol>
+									<div
+										data-ss-hist-empty
+										class="basalt-empty basalt-empty-compact ss-hist-empty"
+										hidden
+									>
+										<span aria-hidden="true" class="basalt-empty-badge"
+											><i class="bi bi-emoji-smile"></i
+										></span>
+										<h3 data-ss-hist-empty-title class="basalt-empty-title">Nothing here</h3>
+										<p data-ss-hist-empty-text class="basalt-empty-text">No incidents match.</p>
+										<div class="basalt-empty-actions">
+											<button
+												data-ss-hist-reset
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Show every incident
+											</button>
+										</div>
+									</div>
+								</div>
+
+								<div class="ss-hist-foot">
+									<p data-ss-hist-range aria-live="polite" class="ss-hist-range"></p>
+									<nav aria-label="Incident pages">
+										<ul data-ss-hist-pages class="pagination pagination-sm mb-0"></ul>
+									</nav>
+								</div>
+							</div>
+						</section>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- The page's dialogs and drawers follow; each opens from a button above. -->
+
+		<!-- Opens a new incident; its first update goes straight onto the board. -->
+		<div
+			id="ss-report"
+			role="dialog"
+			aria-labelledby="ss-report-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+				<form data-ss-report-form class="modal-content" novalidate>
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon basalt-dialog-head-icon-danger"
+							><i class="bi bi-megaphone"></i
+						></span>
+						<div>
+							<h2 id="ss-report-title" class="basalt-dialog-head-title">Report an incident</h2>
+							<p class="basalt-dialog-head-sub">
+								It shows on the status page straight away, so write it for shoppers.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="basalt-dialog-body ss-form">
+						<div class="mb-3">
+							<label for="ss-report-name" class="form-label">What shoppers will see as the title</label>
+							<input
+								id="ss-report-name"
+								aria-describedby="ss-report-name-err"
+								type="text"
+								name="title"
+								placeholder="Search is showing old stock levels"
+								autocomplete="off"
+								class="form-control"
+								maxlength="80"
+								required
+							/>
+							<div id="ss-report-name-err" class="invalid-feedback">Give the incident a short title.</div>
+						</div>
+						<fieldset aria-describedby="ss-report-svc-err" class="mb-3">
+							<legend class="form-label">Which services are affected</legend>
+							<div data-ss-report-svcs class="basalt-choices basalt-choices-compact ss-svc-choices"></div>
+							<div data-ss-report-svc-err id="ss-report-svc-err" class="ss-field-error" hidden>
+								Pick at least one service.
+							</div>
+						</fieldset>
+						<fieldset class="mb-3">
+							<legend class="form-label">How bad is it</legend>
+							<div class="basalt-choices">
+								<label class="basalt-choice basalt-choice-warning"
+									><input type="radio" name="impact" value="slow" checked /><i
+										aria-hidden="true"
+										class="bi bi-hourglass-split"
+									></i
+									>Slow<span class="basalt-choice-hint">Works, but badly</span></label
+								>
+								<label class="basalt-choice basalt-choice-danger"
+									><input type="radio" name="impact" value="down" /><i
+										aria-hidden="true"
+										class="bi bi-x-octagon"
+									></i
+									>Down<span class="basalt-choice-hint">Not working at all</span></label
+								>
+							</div>
+						</fieldset>
+						<div class="mb-3">
+							<label for="ss-report-msg" class="form-label">First update</label>
+							<textarea
+								id="ss-report-msg"
+								aria-describedby="ss-report-msg-help ss-report-msg-err"
+								name="message"
+								class="form-control"
+								rows="3"
+								maxlength="280"
+								required
+							>
+We're looking into it and will post again within 30 minutes.</textarea>
+							<div id="ss-report-msg-help" class="form-text">
+								Say what shoppers will notice and when you'll post next.
+							</div>
+							<div id="ss-report-msg-err" class="invalid-feedback">
+								Write a first update for shoppers.
+							</div>
+						</div>
+						<div class="form-check form-switch">
+							<input
+								id="ss-report-notify"
+								role="switch"
+								type="checkbox"
+								name="notify"
+								class="form-check-input"
+								checked
+							/>
+							<label for="ss-report-notify" class="form-check-label">Tell subscribers now</label>
+						</div>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button type="submit" class="btn btn-danger">Post incident</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Adds an update to an incident that is still open. -->
+		<div
+			id="ss-update"
+			role="dialog"
+			aria-labelledby="ss-update-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-ss-update-form class="modal-content" novalidate>
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"
+							><i class="bi bi-chat-square-text"></i
+						></span>
+						<div>
+							<h2 id="ss-update-title" class="basalt-dialog-head-title">Post an update</h2>
+							<p data-ss-update-sub class="basalt-dialog-head-sub">For the open incident.</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="basalt-dialog-body ss-form">
+						<fieldset class="mb-3">
+							<legend class="form-label">Where things stand</legend>
+							<div class="basalt-choices basalt-choices-compact ss-stage-choices">
+								<label class="basalt-choice"
+									><input type="radio" name="stage" value="investigating" /><i
+										aria-hidden="true"
+										class="bi bi-search"
+									></i
+									>Looking into it</label
+								>
+								<label class="basalt-choice"
+									><input type="radio" name="stage" value="identified" /><i
+										aria-hidden="true"
+										class="bi bi-bullseye"
+									></i
+									>Cause found</label
+								>
+								<label class="basalt-choice"
+									><input type="radio" name="stage" value="monitoring" /><i
+										aria-hidden="true"
+										class="bi bi-eye"
+									></i
+									>Fix is in</label
+								>
+							</div>
+						</fieldset>
+						<div class="mb-2">
+							<label for="ss-update-msg" class="form-label">Message</label>
+							<textarea
+								id="ss-update-msg"
+								aria-describedby="ss-update-count ss-update-err"
+								name="message"
+								class="form-control"
+								rows="4"
+								maxlength="280"
+								required
+							></textarea>
+							<div data-ss-update-count id="ss-update-count" class="ss-count">0 of 280 characters</div>
+							<div id="ss-update-err" class="invalid-feedback">Write a line or two for shoppers.</div>
+						</div>
+						<div class="form-check form-switch">
+							<input
+								id="ss-update-notify"
+								role="switch"
+								type="checkbox"
+								name="notify"
+								class="form-check-input"
+								checked
+							/>
+							<label for="ss-update-notify" class="form-check-label">Tell subscribers</label>
+						</div>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button type="submit" class="btn btn-primary">Post update</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Closing an incident takes a press and hold, so it never happens by accident. -->
+		<div
+			id="ss-resolve"
+			role="dialog"
+			aria-labelledby="ss-resolve-title"
+			aria-describedby="ss-resolve-text"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade basalt-modal-confirm"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-confirm basalt-confirm-primary">
+						<span aria-hidden="true" class="basalt-confirm-icon"><i class="bi bi-check2-circle"></i></span>
+						<h2 data-ss-resolve-title id="ss-resolve-title" class="basalt-confirm-title">
+							Mark as resolved?
+						</h2>
+						<p id="ss-resolve-text" class="basalt-confirm-text">
+							The incident moves to the history, the services go back to working, and subscribers get a
+							closing note.
+						</p>
+						<div class="basalt-confirm-actions">
+							<button
+								data-basalt-hold
+								data-hold-ms="1200"
+								data-ss-resolve-hold
+								type="button"
+								class="btn btn-primary basalt-hold"
+							>
+								<span class="basalt-hold-state basalt-hold-idle"
+									><i aria-hidden="true" class="bi bi-hand-index"></i>Hold to resolve</span
+								>
+								<span class="basalt-hold-state basalt-hold-busy">Keep holding</span>
+								<span class="basalt-hold-state basalt-hold-done"
+									><i aria-hidden="true" class="bi bi-check2"></i>Resolved</span
+								>
+							</button>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Not yet
+							</button>
+						</div>
+						<p class="basalt-confirm-hint">Hold the button, or hold Enter while it has focus.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Books new maintenance, or changes a booking when opened from its row. -->
+		<div
+			id="ss-plan"
+			role="dialog"
+			aria-labelledby="ss-plan-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer"
+		>
+			<div class="offcanvas-header">
+				<div class="basalt-drawer-heading">
+					<h2 data-ss-plan-title id="ss-plan-title" class="offcanvas-title">Plan maintenance</h2>
+					<p class="basalt-drawer-sub">Book it for a quiet hour. Shoppers see it on the status page.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<form data-ss-plan-form class="basalt-drawer-form" novalidate>
+				<div class="offcanvas-body">
+					<div class="basalt-drawer-section">
+						<label for="ss-plan-name" class="basalt-drawer-legend">What is being done</label>
+						<input
+							id="ss-plan-name"
+							aria-describedby="ss-plan-name-err"
+							type="text"
+							name="title"
+							placeholder="Payment provider update"
+							autocomplete="off"
+							class="form-control"
+							maxlength="70"
+							required
+						/>
+						<div id="ss-plan-name-err" class="invalid-feedback">Give the work a short name.</div>
+					</div>
+					<div class="basalt-drawer-section">
+						<label for="ss-plan-svc" class="basalt-drawer-legend">Service</label>
+						<select id="ss-plan-svc" name="svc" class="form-select">
+							<option data-icon="bi-shop" value="storefront">Storefront</option>
+							<option data-icon="bi-bag-check" value="checkout">Checkout</option>
+							<option data-icon="bi-credit-card" value="payments">Payments</option>
+							<option data-icon="bi-search" value="search">Search</option>
+							<option data-icon="bi-envelope" value="email">Email</option>
+							<option data-icon="bi-code-slash" value="api">API</option>
+						</select>
+					</div>
+					<div class="basalt-drawer-section ss-plan-when">
+						<div>
+							<label for="ss-plan-date" class="basalt-drawer-legend">Date</label>
+							<input
+								id="ss-plan-date"
+								aria-describedby="ss-plan-date-err"
+								type="date"
+								name="date"
+								class="form-control"
+								required
+							/>
+							<div id="ss-plan-date-err" class="invalid-feedback">Pick a date from tomorrow on.</div>
+						</div>
+						<div>
+							<label for="ss-plan-time" class="basalt-drawer-legend">Starts at</label>
+							<input
+								id="ss-plan-time"
+								aria-describedby="ss-plan-time-err"
+								type="time"
+								name="time"
+								value="02:00"
+								class="form-control"
+								required
+							/>
+							<div id="ss-plan-time-err" class="invalid-feedback">Pick a start time.</div>
+						</div>
+					</div>
+					<div class="basalt-drawer-section">
+						<label for="ss-plan-mins" class="basalt-drawer-legend">How long, in minutes</label>
+						<div data-basalt-stepper class="basalt-stepper">
+							<button
+								data-basalt-step="-1"
+								aria-label="15 minutes less"
+								type="button"
+								class="basalt-stepper-btn"
+							>
+								<i aria-hidden="true" class="bi bi-dash-lg"></i>
+							</button>
+							<input
+								id="ss-plan-mins"
+								aria-describedby="ss-plan-mins-help"
+								type="number"
+								name="mins"
+								value="30"
+								min="15"
+								max="240"
+								step="15"
+								class="basalt-stepper-input"
+								inputmode="numeric"
+							/>
+							<button
+								data-basalt-step="1"
+								aria-label="15 minutes more"
+								type="button"
+								class="basalt-stepper-btn"
+							>
+								<i aria-hidden="true" class="bi bi-plus-lg"></i>
+							</button>
+						</div>
+						<div data-ss-plan-ends id="ss-plan-mins-help" class="form-text">
+							15 to 240 minutes. Ends at 2:30 am.
+						</div>
+					</div>
+					<div class="basalt-drawer-section">
+						<label for="ss-plan-note" class="basalt-drawer-legend">What shoppers will notice</label>
+						<textarea
+							id="ss-plan-note"
+							name="note"
+							placeholder="Card payments may take a few seconds longer."
+							class="form-control"
+							rows="3"
+							maxlength="200"
+						></textarea>
+					</div>
+					<div class="basalt-drawer-section">
+						<div class="form-check form-switch">
+							<input
+								id="ss-plan-notify"
+								role="switch"
+								type="checkbox"
+								name="notify"
+								class="form-check-input"
+								checked
+							/>
+							<label for="ss-plan-notify" class="form-check-label"
+								>Remind subscribers the day before</label
+							>
+						</div>
+					</div>
+				</div>
+				<div class="basalt-drawer-foot">
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-outline-secondary">Cancel</button>
+					<button data-ss-plan-submit type="submit" class="btn btn-primary btn-loading">
+						<span data-ss-plan-submit-label class="btn-loading-state btn-loading-idle">Book it</span>
+						<span class="btn-loading-state btn-loading-busy"
+							><span aria-hidden="true" class="spinner-border spinner-border-sm"></span>Booking</span
+						>
+						<span class="btn-loading-state btn-loading-done"
+							><i aria-hidden="true" class="bi bi-check2"></i>Booked</span
+						>
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<!-- Lets a visitor choose channels and services to hear about. -->
+		<div
+			id="ss-subscribe"
+			role="dialog"
+			aria-labelledby="ss-sub-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer"
+		>
+			<div class="offcanvas-header">
+				<div class="basalt-drawer-heading">
+					<h2 id="ss-sub-title" class="offcanvas-title">Get status updates</h2>
+					<p class="basalt-drawer-sub">Hear about problems before customers email you.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<form data-ss-sub-form class="basalt-drawer-form" novalidate>
+				<div class="offcanvas-body">
+					<fieldset class="basalt-drawer-section">
+						<legend class="basalt-drawer-legend">Send them by</legend>
+						<div class="basalt-choices basalt-choices-compact ss-channels">
+							<label class="basalt-choice"
+								><input type="checkbox" name="channel" value="email" checked /><i
+									aria-hidden="true"
+									class="bi bi-envelope"
+								></i
+								>Email</label
+							>
+							<label class="basalt-choice"
+								><input type="checkbox" name="channel" value="sms" /><i
+									aria-hidden="true"
+									class="bi bi-phone"
+								></i
+								>Text</label
+							>
+							<label class="basalt-choice"
+								><input type="checkbox" name="channel" value="webhook" /><i
+									aria-hidden="true"
+									class="bi bi-broadcast"
+								></i
+								>Webhook</label
+							>
+						</div>
+						<div data-ss-sub-channel-err class="ss-field-error" hidden>
+							Pick at least one way to hear from us.
+						</div>
+					</fieldset>
+					<div data-ss-sub-for="email" class="basalt-drawer-section">
+						<label for="ss-sub-email" class="basalt-drawer-legend">Email address</label>
+						<input
+							id="ss-sub-email"
+							aria-describedby="ss-sub-email-err"
+							type="email"
+							name="email"
+							value="admin@billstack.app"
+							autocomplete="email"
+							class="form-control"
+						/>
+						<div id="ss-sub-email-err" class="invalid-feedback">
+							Enter an email address like name@shop.com.
+						</div>
+					</div>
+					<div data-ss-sub-for="sms" class="basalt-drawer-section" hidden>
+						<label for="ss-sub-phone" class="basalt-drawer-legend">Mobile number</label>
+						<input
+							id="ss-sub-phone"
+							aria-describedby="ss-sub-phone-err"
+							type="tel"
+							name="phone"
+							placeholder="+1 503 555 0188"
+							autocomplete="tel"
+							class="form-control"
+						/>
+						<div id="ss-sub-phone-err" class="invalid-feedback">
+							Enter a mobile number with its country code.
+						</div>
+					</div>
+					<div data-ss-sub-for="webhook" class="basalt-drawer-section" hidden>
+						<label for="ss-sub-hook" class="basalt-drawer-legend">Webhook address</label>
+						<div class="ss-hook">
+							<input
+								id="ss-sub-hook"
+								aria-describedby="ss-sub-hook-msg"
+								type="url"
+								name="hook"
+								placeholder="https://hooks.example.com/status"
+								autocomplete="off"
+								class="form-control"
+							/>
+							<button data-ss-hook-test type="button" class="btn btn-outline-secondary btn-loading">
+								<span class="btn-loading-state btn-loading-idle">Send test</span>
+								<span class="btn-loading-state btn-loading-busy"
+									><span aria-hidden="true" class="spinner-border spinner-border-sm"></span
+									>Sending</span
+								>
+								<span class="btn-loading-state btn-loading-done"
+									><i aria-hidden="true" class="bi bi-check2"></i>Sent</span
+								>
+								<span class="btn-loading-state btn-loading-fail"
+									><i aria-hidden="true" class="bi bi-exclamation-circle"></i>Failed</span
+								>
+							</button>
+						</div>
+						<p data-ss-hook-msg id="ss-sub-hook-msg" aria-live="polite" class="ss-hook-msg">
+							We'll send a small test message to check it answers.
+						</p>
+					</div>
+					<fieldset class="basalt-drawer-section">
+						<legend class="basalt-drawer-legend">Services to follow</legend>
+						<div class="form-check">
+							<input
+								data-ss-sub-all
+								id="ss-sub-all"
+								type="checkbox"
+								class="form-check-input"
+								checked
+							/><label for="ss-sub-all" class="form-check-label">All services</label>
+						</div>
+						<div data-ss-sub-svcs class="ss-sub-svcs"></div>
+					</fieldset>
+					<fieldset class="basalt-drawer-section">
+						<legend class="basalt-drawer-legend">Tell me about</legend>
+						<div class="form-check form-switch">
+							<input
+								id="ss-sub-inc"
+								role="switch"
+								type="checkbox"
+								name="incidents"
+								class="form-check-input"
+								checked
+							/><label for="ss-sub-inc" class="form-check-label">New incidents and their updates</label>
+						</div>
+						<div class="form-check form-switch">
+							<input
+								id="ss-sub-maint"
+								role="switch"
+								type="checkbox"
+								name="maintenance"
+								class="form-check-input"
+								checked
+							/><label for="ss-sub-maint" class="form-check-label">Planned maintenance</label>
+						</div>
+					</fieldset>
+				</div>
+				<div class="basalt-drawer-foot">
+					<button data-bs-dismiss="offcanvas" type="button" class="btn btn-outline-secondary">Cancel</button>
+					<button type="submit" class="btn btn-primary">Save</button>
+				</div>
+			</form>
+		</div>
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/vendor/chart.js/chart.umd.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/fields.js" defer></script>
+		<script src="assets/basalt/js/add-ons/tabs.js" defer></script>
+		<script src="assets/basalt/js/add-ons/paging.js" defer></script>
+		<script src="assets/basalt/js/add-ons/datepicker.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/system-status.js" defer></script>
+	</body>
+
+</html>

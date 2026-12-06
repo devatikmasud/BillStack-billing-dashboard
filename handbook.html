@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Handbook · BillStack</title>
+		<meta
+			name="description"
+			content="Fieldline's team handbook: collections in a folder tree, live search, a reader that shows owners and review dates, and a draft editor."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/empty-states.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/loaders.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/trees.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/handbook.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-hb-root class="container-fluid px-3 px-lg-4 py-4 hb-page">
+					<!-- A plain title and the one action people come back for. -->
+					<header class="basalt-pagehead">
+						<div class="basalt-pagehead-text">
+							<h1 class="basalt-pagehead-title">Handbook</h1>
+							<p class="basalt-pagehead-desc">How Fieldline works, for customers and the support team.</p>
+						</div>
+						<div class="basalt-pagehead-actions">
+							<button data-hb-new data-basalt-shortcut="n" type="button" class="btn btn-primary btn-sm">
+								<i aria-hidden="true" class="bi bi-pencil-square me-1"></i>Write an article
+								<kbd aria-hidden="true" class="hb-kbd">N</kbd>
+							</button>
+						</div>
+					</header>
+
+					<div data-hb-app class="hb-app">
+						<!-- Fixed views and the collection tree. A side column from 1200px,
+               an offcanvas drawer behind Browse on smaller screens. -->
+						<aside
+							id="hb-nav"
+							aria-labelledby="hb-nav-title"
+							tabindex="-1"
+							class="hb-nav offcanvas-xl offcanvas-start"
+						>
+							<div class="offcanvas-header">
+								<h2 id="hb-nav-title" class="offcanvas-title hb-nav-drawer-title">
+									Browse the handbook
+								</h2>
+								<button
+									data-bs-dismiss="offcanvas"
+									data-bs-target="#hb-nav"
+									aria-label="Close"
+									type="button"
+									class="btn-close"
+								></button>
+							</div>
+							<div class="hb-nav-body">
+								<!-- Counts are filled in by the script once the handbook loads. -->
+								<nav aria-label="Handbook views">
+									<ul data-hb-views class="hb-views">
+										<li>
+											<a data-hb-view-link="home" href="#home" class="hb-views-link"
+												><i aria-hidden="true" class="bi bi-house"></i><span>Home</span></a
+											>
+										</li>
+										<li>
+											<a data-hb-view-link="starred" href="#view/starred" class="hb-views-link"
+												><i aria-hidden="true" class="bi bi-star"></i><span>Starred</span
+												><span data-hb-count="starred" class="hb-views-count">0</span></a
+											>
+										</li>
+										<li>
+											<a data-hb-view-link="review" href="#view/review" class="hb-views-link"
+												><i aria-hidden="true" class="bi bi-calendar-check"></i
+												><span>Due for review</span
+												><span data-hb-count="review" class="hb-views-count">0</span></a
+											>
+										</li>
+										<li>
+											<a data-hb-view-link="drafts" href="#view/drafts" class="hb-views-link"
+												><i aria-hidden="true" class="bi bi-pencil"></i><span>Your drafts</span
+												><span data-hb-count="drafts" class="hb-views-count">0</span></a
+											>
+										</li>
+										<li>
+											<a data-hb-view-link="recent" href="#view/recent" class="hb-views-link"
+												><i aria-hidden="true" class="bi bi-clock-history"></i
+												><span>Recently updated</span></a
+											>
+										</li>
+									</ul>
+								</nav>
+								<div class="hb-nav-head">
+									<h2 id="hb-tree-label" class="hb-nav-title">Collections</h2>
+									<button
+										data-hb-new-collection
+										data-bs-title="New collection"
+										data-bs-toggle="tooltip"
+										aria-label="New collection"
+										type="button"
+										class="btn btn-sm btn-icon hb-nav-add"
+									>
+										<i aria-hidden="true" class="bi bi-folder-plus"></i>
+									</button>
+								</div>
+								<!-- Skeleton rows hold the space until the tree is drawn. -->
+								<div class="basalt-tree-panel hb-tree-panel">
+									<ul
+										data-hb-tree
+										data-basalt-tree-counts
+										role="tree"
+										aria-labelledby="hb-tree-label"
+										aria-busy="true"
+										class="basalt-tree hb-tree"
+									>
+										<li aria-hidden="true" class="hb-tree-skeleton">
+											<span class="basalt-skeleton basalt-skeleton-line"></span>
+										</li>
+										<li aria-hidden="true" class="hb-tree-skeleton">
+											<span class="basalt-skeleton basalt-skeleton-line"></span>
+										</li>
+										<li aria-hidden="true" class="hb-tree-skeleton">
+											<span class="basalt-skeleton basalt-skeleton-line"></span>
+										</li>
+										<li aria-hidden="true" class="hb-tree-skeleton">
+											<span class="basalt-skeleton basalt-skeleton-line"></span>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</aside>
+
+						<!-- The reading column: search on top, then the open view, which is
+               home, a collection, a list, search results or one article. -->
+						<section aria-label="Help articles" class="hb-main">
+							<div class="hb-bar">
+								<button
+									data-bs-toggle="offcanvas"
+									data-bs-target="#hb-nav"
+									aria-controls="hb-nav"
+									type="button"
+									class="btn btn-outline-secondary btn-sm hb-bar-browse"
+								>
+									<i aria-hidden="true" class="bi bi-list-nested me-1"></i>Browse
+								</button>
+								<div role="search" class="hb-search">
+									<i aria-hidden="true" class="bi bi-search hb-search-icon"></i>
+									<label for="hb-search" class="visually-hidden">Search the handbook</label>
+									<input
+										data-hb-search
+										id="hb-search"
+										aria-describedby="hb-search-hint"
+										type="search"
+										placeholder="Search the handbook"
+										autocomplete="off"
+										class="form-control hb-search-input"
+										spellcheck="false"
+									/>
+									<kbd aria-hidden="true" class="hb-kbd hb-search-kbd">/</kbd>
+									<span id="hb-search-hint" class="visually-hidden"
+										>Results show as you type. Press the down arrow to move into them, Escape to
+										clear.</span
+									>
+								</div>
+							</div>
+							<!-- The script swaps this skeleton for the view the address names. -->
+							<div data-hb-view class="hb-view">
+								<div
+									role="status"
+									aria-busy="true"
+									aria-label="Loading the handbook"
+									class="hb-loading"
+								>
+									<span class="basalt-skeleton basalt-skeleton-title"></span>
+									<span class="basalt-skeleton basalt-skeleton-text"></span>
+									<span class="basalt-skeleton basalt-skeleton-text"></span>
+									<span class="basalt-skeleton basalt-skeleton-block"></span>
+								</div>
+							</div>
+
+							<!-- Writing and editing share this form; it replaces the view while open. -->
+							<form data-hb-editor aria-labelledby="hb-editor-title" class="hb-editor" hidden novalidate>
+								<header class="hb-editor-head">
+									<div>
+										<h2
+											data-hb-editor-title
+											id="hb-editor-title"
+											tabindex="-1"
+											class="hb-editor-title"
+										>
+											New article
+										</h2>
+										<p data-hb-editor-desc class="hb-editor-desc">
+											Kept as a draft that only you can see until you publish it.
+										</p>
+									</div>
+									<div class="hb-editor-top">
+										<span data-hb-editor-status class="basalt-status basalt-status-dot"
+											>Not saved yet</span
+										>
+										<button
+											data-hb-ed-top-draft
+											data-bs-toggle="tooltip"
+											data-bs-title="Save draft"
+											aria-label="Save draft"
+											type="button"
+											class="btn btn-outline-secondary btn-sm hb-editor-icon"
+										>
+											<i aria-hidden="true" class="bi bi-floppy"></i>
+										</button>
+										<button data-hb-ed-top-publish type="submit" class="btn btn-primary btn-sm">
+											Publish
+										</button>
+										<button
+											data-basalt-confirm
+											data-hb-ed-discard
+											aria-label="Discard"
+											type="button"
+											class="btn btn-outline-secondary btn-sm btn-confirm hb-editor-icon"
+										>
+											<span class="btn-confirm-idle"
+												><i aria-hidden="true" class="bi bi-x-lg"></i
+											></span>
+											<span class="btn-confirm-ask">Discard?</span>
+										</button>
+									</div>
+								</header>
+
+								<!-- Title, filing details, summary, tags, then the article itself. -->
+								<div class="hb-fields">
+									<div>
+										<label for="hb-ed-title" class="form-label">Title</label>
+										<input
+											data-hb-ed="title"
+											id="hb-ed-title"
+											type="text"
+											name="title"
+											placeholder="Copying a visit to another day"
+											class="form-control"
+											required
+											maxlength="90"
+										/>
+										<div class="invalid-feedback">
+											Give the article a title, so people can find it.
+										</div>
+									</div>
+									<div class="hb-fields-row">
+										<div>
+											<label for="hb-ed-collection" class="form-label">Collection</label>
+											<select
+												data-hb-ed="collection"
+												id="hb-ed-collection"
+												name="collection"
+												class="form-select"
+											></select>
+										</div>
+										<div>
+											<label for="hb-ed-owner" class="form-label">Owner</label>
+											<select
+												data-hb-ed="owner"
+												id="hb-ed-owner"
+												aria-describedby="hb-ed-owner-help"
+												name="owner"
+												class="form-select"
+											></select>
+											<p id="hb-ed-owner-help" class="hb-help">
+												Gets the feedback and the review reminders.
+											</p>
+										</div>
+										<div>
+											<label for="hb-ed-review" class="form-label">Check it again every</label>
+											<select
+												data-hb-ed="review"
+												id="hb-ed-review"
+												name="review"
+												class="form-select"
+											>
+												<option value="3">3 months</option>
+												<option value="6" selected>6 months</option>
+												<option value="12">12 months</option>
+											</select>
+										</div>
+									</div>
+									<div>
+										<label for="hb-ed-summary" class="form-label"
+											>One-line summary <span class="hb-optional">optional</span></label
+										>
+										<input
+											data-hb-ed="summary"
+											id="hb-ed-summary"
+											aria-describedby="hb-ed-summary-count"
+											type="text"
+											name="summary"
+											placeholder="What someone gets from reading it"
+											class="form-control"
+											maxlength="140"
+										/>
+										<p data-hb-ed-count id="hb-ed-summary-count" aria-live="polite" class="hb-help">
+											140 characters left
+										</p>
+									</div>
+									<div>
+										<label for="hb-ed-tags" class="form-label"
+											>Tags <span class="hb-optional">optional</span></label
+										>
+										<div
+											data-basalt-tags
+											data-max="6"
+											data-full-placeholder="Six tags is the limit"
+											data-hb-ed-tags
+											class="basalt-tags"
+										>
+											<input
+												id="hb-ed-tags"
+												aria-describedby="hb-ed-tags-help"
+												type="text"
+												placeholder="Add a tag"
+												autocomplete="off"
+												class="basalt-tags-input"
+											/>
+										</div>
+										<div class="basalt-tags-meta">
+											<span id="hb-ed-tags-help"
+												>Enter or comma adds one. Tags are searched too.</span
+											><span data-basalt-tags-count></span>
+										</div>
+									</div>
+									<div class="hb-body-field">
+										<div class="hb-body-field-top">
+											<span id="hb-ed-body-label" class="form-label mb-0">Article</span>
+											<div
+												data-basalt-segmented
+												data-hb-ed-mode
+												role="radiogroup"
+												aria-label="Write or preview"
+												class="basalt-segmented basalt-segmented-sm"
+											>
+												<input
+													id="hb-ed-mode-write"
+													type="radio"
+													name="hb-ed-mode"
+													value="write"
+													class="btn-check"
+													checked
+												/>
+												<label for="hb-ed-mode-write" class="basalt-segmented-option"
+													>Write</label
+												>
+												<input
+													id="hb-ed-mode-preview"
+													type="radio"
+													name="hb-ed-mode"
+													value="preview"
+													class="btn-check"
+												/>
+												<label for="hb-ed-mode-preview" class="basalt-segmented-option"
+													>Preview</label
+												>
+											</div>
+										</div>
+										<div
+											data-hb-ed-toolbar
+											role="toolbar"
+											aria-label="Formatting"
+											aria-controls="hb-ed-body"
+											class="hb-toolbar"
+										>
+											<button
+												data-hb-fmt="h"
+												data-bs-title="Section heading"
+												data-bs-toggle="tooltip"
+												aria-label="Section heading"
+												type="button"
+												class="btn btn-sm hb-toolbar-btn"
+											>
+												<i aria-hidden="true" class="bi bi-type-h2"></i>
+											</button>
+											<button
+												data-hb-fmt="b"
+												data-bs-title="Bold"
+												data-bs-toggle="tooltip"
+												aria-label="Bold"
+												type="button"
+												class="btn btn-sm hb-toolbar-btn"
+											>
+												<i aria-hidden="true" class="bi bi-type-bold"></i>
+											</button>
+											<button
+												data-hb-fmt="ul"
+												data-bs-title="Bulleted list"
+												data-bs-toggle="tooltip"
+												aria-label="Bulleted list"
+												type="button"
+												class="btn btn-sm hb-toolbar-btn"
+											>
+												<i aria-hidden="true" class="bi bi-list-ul"></i>
+											</button>
+											<button
+												data-hb-fmt="ol"
+												data-bs-title="Numbered steps"
+												data-bs-toggle="tooltip"
+												aria-label="Numbered steps"
+												type="button"
+												class="btn btn-sm hb-toolbar-btn"
+											>
+												<i aria-hidden="true" class="bi bi-list-ol"></i>
+											</button>
+											<span aria-hidden="true" class="hb-toolbar-sep"></span>
+											<button
+												data-hb-fmt="tip"
+												data-bs-title="Tip box"
+												data-bs-toggle="tooltip"
+												aria-label="Tip box"
+												type="button"
+												class="btn btn-sm hb-toolbar-btn"
+											>
+												<i aria-hidden="true" class="bi bi-lightbulb"></i>
+											</button>
+											<button
+												data-hb-fmt="warning"
+												data-bs-title="Warning box"
+												data-bs-toggle="tooltip"
+												aria-label="Warning box"
+												type="button"
+												class="btn btn-sm hb-toolbar-btn"
+											>
+												<i aria-hidden="true" class="bi bi-exclamation-triangle"></i>
+											</button>
+										</div>
+										<textarea
+											data-hb-ed="body"
+											id="hb-ed-body"
+											aria-labelledby="hb-ed-body-label"
+											aria-describedby="hb-ed-body-help"
+											name="body"
+											placeholder="Write it the way you would explain it to a customer on the phone."
+											class="form-control hb-body-field-input"
+											rows="14"
+										></textarea>
+										<div
+											data-hb-ed-preview
+											role="region"
+											aria-label="Preview"
+											tabindex="0"
+											class="hb-prose hb-body-field-preview"
+											hidden
+										></div>
+										<p id="hb-ed-body-help" class="hb-help">
+											Start a line with <code>##</code> for a section, <code>-</code> for a list,
+											<code>1.</code> for steps, or <code>&gt; Tip:</code> for a tip box.
+										</p>
+									</div>
+								</div>
+
+								<!-- The same save and discard actions as the head, for long articles. -->
+								<footer class="hb-editor-foot">
+									<button
+										data-basalt-confirm
+										data-hb-ed-discard
+										type="button"
+										class="btn btn-outline-secondary btn-sm btn-confirm"
+									>
+										<span class="btn-confirm-idle">Discard</span>
+										<span class="btn-confirm-ask">Click again to discard</span>
+									</button>
+									<div class="hb-editor-save">
+										<button
+											data-hb-ed-draft
+											type="button"
+											class="btn btn-outline-secondary btn-sm btn-loading"
+										>
+											<span class="btn-loading-state btn-loading-idle">Save draft</span>
+											<span class="btn-loading-state btn-loading-busy"
+												><span
+													aria-hidden="true"
+													class="spinner-border spinner-border-sm"
+												></span
+												>Saving</span
+											>
+											<span class="btn-loading-state btn-loading-done"
+												><i aria-hidden="true" class="bi bi-check2"></i>Saved</span
+											>
+										</button>
+										<button
+											data-hb-ed-publish
+											type="submit"
+											class="btn btn-primary btn-sm btn-loading"
+										>
+											<span data-hb-ed-publish-label class="btn-loading-state btn-loading-idle"
+												>Publish</span
+											>
+											<span class="btn-loading-state btn-loading-busy"
+												><span
+													aria-hidden="true"
+													class="spinner-border spinner-border-sm"
+												></span
+												>Publishing</span
+											>
+											<span class="btn-loading-state btn-loading-done"
+												><i aria-hidden="true" class="bi bi-check2"></i>Published</span
+											>
+										</button>
+									</div>
+								</footer>
+							</form>
+						</section>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Asks before an article is removed; the toast that follows can undo it. -->
+		<div
+			id="hb-delete-modal"
+			role="dialog"
+			aria-labelledby="hb-delete-title"
+			aria-describedby="hb-delete-text"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade basalt-modal-confirm hb-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-confirm">
+						<span aria-hidden="true" class="basalt-confirm-icon"><i class="bi bi-trash3"></i></span>
+						<h2 data-hb-del-title id="hb-delete-title" class="basalt-confirm-title">
+							Delete this article?
+						</h2>
+						<p data-hb-del-text id="hb-delete-text" class="basalt-confirm-text">
+							It comes out of the handbook and out of search for everyone.
+						</p>
+						<div class="basalt-confirm-actions">
+							<button
+								data-basalt-hold
+								data-hold-ms="1200"
+								data-hb-del-hold
+								type="button"
+								class="btn btn-danger basalt-hold"
+							>
+								<i aria-hidden="true" class="bi bi-hand-index me-1"></i>Hold to delete
+							</button>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Keep it
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Refiles the open article; the script fills in one tile per collection. -->
+		<div
+			id="hb-move-modal"
+			role="dialog"
+			aria-labelledby="hb-move-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade hb-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-hb-move-form class="modal-content">
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"
+							><i class="bi bi-folder-symlink"></i
+						></span>
+						<div>
+							<h2 id="hb-move-title" class="basalt-dialog-head-title">Move to another collection</h2>
+							<p data-hb-move-sub class="basalt-dialog-head-sub">Links to it keep working.</p>
+						</div>
+						<button
+							data-bs-dismiss="modal"
+							aria-label="Close"
+							type="button"
+							class="btn-close ms-auto"
+						></button>
+					</div>
+					<div class="basalt-dialog-body">
+						<fieldset>
+							<legend class="visually-hidden">Collection</legend>
+							<div data-hb-move-choices class="basalt-choices hb-move-choices"></div>
+						</fieldset>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button type="submit" class="btn btn-primary">Move it</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Starts an empty collection with a name, a line about it and an icon. -->
+		<div
+			id="hb-collection-modal"
+			role="dialog"
+			aria-labelledby="hb-collection-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade hb-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-hb-collection-form class="modal-content" novalidate>
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"
+							><i class="bi bi-folder-plus"></i
+						></span>
+						<div>
+							<h2 id="hb-collection-title" class="basalt-dialog-head-title">New collection</h2>
+							<p class="basalt-dialog-head-sub">
+								A shelf for articles on one subject. It shows in the list straight away.
+							</p>
+						</div>
+						<button
+							data-bs-dismiss="modal"
+							aria-label="Close"
+							type="button"
+							class="btn-close ms-auto"
+						></button>
+					</div>
+					<div class="basalt-dialog-body hb-fields">
+						<div>
+							<label for="hb-col-name" class="form-label">Name</label>
+							<input
+								id="hb-col-name"
+								type="text"
+								name="name"
+								placeholder="Integrations"
+								autocomplete="off"
+								class="form-control"
+								required
+								maxlength="40"
+							/>
+							<div data-hb-col-error class="invalid-feedback">Give the collection a name.</div>
+						</div>
+						<div>
+							<label for="hb-col-desc" class="form-label"
+								>What goes in it <span class="hb-optional">optional</span></label
+							>
+							<input
+								id="hb-col-desc"
+								type="text"
+								name="desc"
+								placeholder="Accounting, payroll and calendar connections"
+								class="form-control"
+								maxlength="110"
+							/>
+						</div>
+						<fieldset>
+							<legend class="form-label">Icon</legend>
+							<div
+								data-hb-icon-choices
+								class="basalt-choices basalt-choices-compact hb-icon-choices"
+							></div>
+						</fieldset>
+					</div>
+					<div class="basalt-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button type="submit" class="btn btn-primary">Add collection</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Every saved change to the open article, newest at the top. -->
+		<div
+			id="hb-history"
+			role="dialog"
+			aria-labelledby="hb-history-title"
+			tabindex="-1"
+			class="offcanvas offcanvas-end basalt-drawer hb-dialog"
+		>
+			<div class="offcanvas-header">
+				<div>
+					<h2 id="hb-history-title" class="offcanvas-title">Changes to this article</h2>
+					<p data-hb-history-sub class="basalt-drawer-sub">Newest first.</p>
+				</div>
+				<button data-bs-dismiss="offcanvas" aria-label="Close" type="button" class="btn-close"></button>
+			</div>
+			<div class="offcanvas-body">
+				<ol data-hb-history class="hb-history"></ol>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/fields.js" defer></script>
+		<script src="assets/basalt/js/add-ons/trees.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/handbook.js" defer></script>
+	</body>
+
+</html>

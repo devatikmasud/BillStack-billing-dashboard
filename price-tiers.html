@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Price Tiers · BillStack</title>
+		<meta
+			name="description"
+			content="Set your head count, data sources and needs, and each plan shows what you would pay, with add-ons, a yearly total and a full comparison."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/price-tiers.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a aria-current="page" href="price-tiers.html" class="basalt-menu-entry active"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div class="container-fluid px-3 px-lg-4 py-4">
+					<div data-pricing class="pricing">
+						<!-- Page title, and the switch between monthly and yearly prices. -->
+						<header class="tarf-head tarf-rise">
+							<div class="tarf-head-text">
+								<h1 class="tarf-head-title">Pricing</h1>
+								<p class="tarf-head-lead">
+									Describe your team in one sentence and every plan below works out what you would
+									pay. All paid plans include the full REST API, nightly backups and a 45-day refund
+									on yearly invoices.
+								</p>
+							</div>
+							<fieldset data-tarf-period class="tarf-period">
+								<legend class="visually-hidden">Billing period</legend>
+								<label class="tarf-period-option">
+									<input
+										data-tarf-billing
+										type="radio"
+										name="pricingBilling"
+										value="monthly"
+										checked
+									/>
+									<span>Monthly</span>
+								</label>
+								<label class="tarf-period-option">
+									<input data-tarf-billing type="radio" name="pricingBilling" value="yearly" />
+									<span>Yearly <span class="tarf-period-save">2 months free</span></span>
+								</label>
+							</fieldset>
+						</header>
+
+						<!-- The team described in one sentence. A shared link fills the blanks from
+               the address bar; without one, the demo team below is used. -->
+						<section data-tarf-brief aria-labelledby="tarf-brief-title" class="tarf-brief tarf-rise">
+							<h2 id="tarf-brief-title" class="tarf-label">
+								<i aria-hidden="true" class="bi bi-pencil-square"></i>Your team, in one sentence
+							</h2>
+
+							<p class="tarf-brief-sentence">
+								We're a team of
+								<span class="tarf-stepper">
+									<button
+										data-tarf-step="seats"
+										data-tarf-by="-1"
+										aria-label="One person fewer"
+										type="button"
+										class="tarf-stepper-btn"
+									>
+										<i aria-hidden="true" class="bi bi-dash-lg"></i>
+									</button>
+									<input
+										data-tarf-input="seats"
+										id="tarf-seats"
+										aria-label="People on the team"
+										type="number"
+										min="1"
+										max="500"
+										value="24"
+										class="tarf-stepper-input"
+										inputmode="numeric"
+									/>
+									<button
+										data-tarf-step="seats"
+										data-tarf-by="1"
+										aria-label="One person more"
+										type="button"
+										class="tarf-stepper-btn"
+									>
+										<i aria-hidden="true" class="bi bi-plus-lg"></i>
+									</button>
+								</span>
+								<span data-tarf-word="seats">people</span>, pulling from
+								<span class="tarf-stepper">
+									<button
+										data-tarf-step="sources"
+										data-tarf-by="-1"
+										aria-label="One data source fewer"
+										type="button"
+										class="tarf-stepper-btn"
+									>
+										<i aria-hidden="true" class="bi bi-dash-lg"></i>
+									</button>
+									<input
+										data-tarf-input="sources"
+										id="tarf-sources"
+										aria-label="Data sources"
+										type="number"
+										min="1"
+										max="99"
+										value="4"
+										class="tarf-stepper-input"
+										inputmode="numeric"
+									/>
+									<button
+										data-tarf-step="sources"
+										data-tarf-by="1"
+										aria-label="One data source more"
+										type="button"
+										class="tarf-stepper-btn"
+									>
+										<i aria-hidden="true" class="bi bi-plus-lg"></i>
+									</button>
+								</span>
+								<span data-tarf-word="sources">data sources</span>. Our numbers need to be fresh
+								<span class="tarf-pick">
+									<select
+										data-basalt-select
+										data-tarf-input="refresh"
+										id="tarf-refresh"
+										aria-label="How fresh the numbers need to be"
+										class="tarf-pick-select"
+									>
+										<option value="1">once a day</option>
+										<option value="2" selected>every hour</option>
+										<option value="3">every 15 minutes</option>
+										<option value="4">the moment we ask</option>
+									</select>
+									<i aria-hidden="true" class="bi bi-chevron-down"></i> </span
+								>, and we can't go without:
+							</p>
+
+							<div role="group" aria-label="Things you can't go without" class="tarf-needs">
+								<label class="tarf-need">
+									<input data-tarf-need type="checkbox" value="alerts" checked />
+									<i aria-hidden="true" class="bi bi-bell"></i><span>Alert rules</span>
+								</label>
+								<label class="tarf-need">
+									<input data-tarf-need type="checkbox" value="anomaly" />
+									<i aria-hidden="true" class="bi bi-activity"></i><span>Anomaly detection</span>
+								</label>
+								<label class="tarf-need">
+									<input data-tarf-need type="checkbox" value="po" />
+									<i aria-hidden="true" class="bi bi-receipt"></i
+									><span>Paying by purchase order</span>
+								</label>
+								<label class="tarf-need">
+									<input data-tarf-need type="checkbox" value="sso" />
+									<i aria-hidden="true" class="bi bi-shield-lock"></i><span>SSO and SCIM</span>
+								</label>
+								<label class="tarf-need">
+									<input data-tarf-need type="checkbox" value="region" />
+									<i aria-hidden="true" class="bi bi-globe2"></i><span>Data kept in one region</span>
+								</label>
+							</div>
+						</section>
+
+						<!-- Four tier cards; the script lists under each how well it meets the sentence. -->
+						<section aria-label="Plans" class="tarf-plans">
+							<span data-tarf-frame aria-hidden="true" class="tarf-plans-frame"></span>
+
+							<article data-tarf-plan="free" aria-labelledby="tarf-plan-free" class="tarf-plan tarf-rise">
+								<div class="tarf-plan-head">
+									<h3 id="tarf-plan-free" class="tarf-plan-name">Free</h3>
+									<span data-tarf-badge class="tarf-plan-badge"
+										><i aria-hidden="true" class="bi bi-stars"></i>Best fit</span
+									>
+								</div>
+								<p class="tarf-plan-desc">
+									One board and three people, with no card on file. Most teams start here.
+								</p>
+								<div class="tarf-plan-price">
+									<span data-tarf-amount class="tarf-plan-amount">$0</span>
+									<span data-tarf-per class="tarf-plan-per">free, for good</span>
+								</div>
+								<p data-tarf-rate class="tarf-plan-rate">Up to 3 people</p>
+								<a
+									href="sign-up.html"
+									target="_blank"
+									class="btn btn-outline-secondary tarf-plan-cta"
+									rel="noopener"
+									>Create a workspace</a
+								>
+								<div class="tarf-plan-fit">
+									<span data-tarf-fit-title class="tarf-plan-label">Against your sentence</span>
+									<ul data-tarf-fit class="tarf-fit"></ul>
+								</div>
+								<div class="tarf-plan-also">
+									<span class="tarf-plan-label">Also included</span>
+									<ul>
+										<li>5,000 REST API calls a month</li>
+										<li>7-day restore window</li>
+										<li>Community support</li>
+									</ul>
+								</div>
+							</article>
+
+							<article
+								data-tarf-plan="basic"
+								aria-labelledby="tarf-plan-basic"
+								class="tarf-plan tarf-rise"
+							>
+								<div class="tarf-plan-head">
+									<h3 id="tarf-plan-basic" class="tarf-plan-name">Basic</h3>
+									<span data-tarf-badge class="tarf-plan-badge"
+										><i aria-hidden="true" class="bi bi-stars"></i>Best fit</span
+									>
+								</div>
+								<p class="tarf-plan-desc">
+									A handful of sources and one team reading the same boards every morning.
+								</p>
+								<div class="tarf-plan-price">
+									<span data-tarf-amount class="tarf-plan-amount">$35</span>
+									<span data-tarf-per class="tarf-plan-per">per seat a month</span>
+								</div>
+								<p data-tarf-rate class="tarf-plan-rate">Up to 15 seats</p>
+								<button
+									data-tarf-trial="basic"
+									type="button"
+									class="btn btn-outline-primary tarf-plan-cta"
+								>
+									Start a 21-day trial
+								</button>
+								<div class="tarf-plan-fit">
+									<span data-tarf-fit-title class="tarf-plan-label">Against your sentence</span>
+									<ul data-tarf-fit class="tarf-fit"></ul>
+								</div>
+								<div class="tarf-plan-also">
+									<span class="tarf-plan-label">Also included</span>
+									<ul>
+										<li>Scheduled CSV and PDF exports</li>
+										<li>30-day restore window</li>
+										<li>Email support, next business day</li>
+									</ul>
+								</div>
+							</article>
+
+							<article data-tarf-plan="pro" aria-labelledby="tarf-plan-pro" class="tarf-plan tarf-rise">
+								<div class="tarf-plan-head">
+									<h3 id="tarf-plan-pro" class="tarf-plan-name">Pro</h3>
+									<span class="tarf-plan-popular">Most popular</span>
+									<span data-tarf-badge class="tarf-plan-badge"
+										><i aria-hidden="true" class="bi bi-stars"></i>Best fit</span
+									>
+								</div>
+								<p class="tarf-plan-desc">
+									Several departments, each with its own thresholds, reading one shared model.
+								</p>
+								<div class="tarf-plan-price">
+									<span data-tarf-amount class="tarf-plan-amount">$60</span>
+									<span data-tarf-per class="tarf-plan-per">per seat a month</span>
+								</div>
+								<p data-tarf-rate class="tarf-plan-rate">Up to 75 seats</p>
+								<button
+									data-tarf-trial="pro"
+									type="button"
+									class="btn btn-outline-primary tarf-plan-cta"
+								>
+									Start a 21-day trial
+								</button>
+								<div class="tarf-plan-fit">
+									<span data-tarf-fit-title class="tarf-plan-label">Against your sentence</span>
+									<ul data-tarf-fit class="tarf-fit"></ul>
+								</div>
+								<div class="tarf-plan-also">
+									<span class="tarf-plan-label">Also included</span>
+									<ul>
+										<li>Alert cool-downs and export permissions</li>
+										<li>12-month restore window</li>
+										<li>Chat support, 4-hour target</li>
+									</ul>
+								</div>
+							</article>
+
+							<article data-tarf-plan="max" aria-labelledby="tarf-plan-max" class="tarf-plan tarf-rise">
+								<div class="tarf-plan-head">
+									<h3 id="tarf-plan-max" class="tarf-plan-name">Max</h3>
+									<span data-tarf-badge class="tarf-plan-badge"
+										><i aria-hidden="true" class="bi bi-stars"></i>Best fit</span
+									>
+								</div>
+								<p class="tarf-plan-desc">
+									Regulated groups with procurement, data residency and an SLA to answer to.
+								</p>
+								<div class="tarf-plan-price">
+									<span data-tarf-amount class="tarf-plan-amount">Quoted</span>
+									<span data-tarf-per class="tarf-plan-per">per contract</span>
+								</div>
+								<p data-tarf-rate class="tarf-plan-rate">Any number of seats</p>
+								<button
+									data-bs-toggle="modal"
+									data-bs-target="#tarf-contact-modal"
+									type="button"
+									class="btn btn-outline-primary tarf-plan-cta"
+								>
+									Talk to sales
+								</button>
+								<div class="tarf-plan-fit">
+									<span data-tarf-fit-title class="tarf-plan-label">Against your sentence</span>
+									<ul data-tarf-fit class="tarf-fit"></ul>
+								</div>
+								<div class="tarf-plan-also">
+									<span class="tarf-plan-label">Also included</span>
+									<ul>
+										<li>Private connectors built to order</li>
+										<li>99.99% uptime commitment</li>
+										<li>Named account manager, 1-hour target</li>
+									</ul>
+								</div>
+							</article>
+						</section>
+
+						<!-- Terms that hold whichever tier is chosen. -->
+						<ul aria-label="What every plan comes with" class="tarf-promises tarf-rise">
+							<li>
+								<i aria-hidden="true" class="bi bi-credit-card-2-front"></i>No card for the 21-day trial
+							</li>
+							<li>
+								<i aria-hidden="true" class="bi bi-arrow-counterclockwise"></i>45-day refund on yearly
+								invoices
+							</li>
+							<li>
+								<i aria-hidden="true" class="bi bi-box-arrow-up-right"></i>Export all your data at any
+								time
+							</li>
+							<li><i aria-hidden="true" class="bi bi-bank"></i>Card, ACH, SEPA or purchase order</li>
+						</ul>
+
+						<!-- Add-on switches beside the bill for one tier, and a year paid each way. -->
+						<section data-tarf-estimate aria-labelledby="tarf-estimate-title" class="tarf-estimate">
+							<div class="tarf-section-head">
+								<div>
+									<h2 id="tarf-estimate-title" class="tarf-section-title">What your year costs</h2>
+									<p class="tarf-section-sub">
+										Add what you need on top. Everything goes on one invoice.
+									</p>
+								</div>
+								<fieldset data-tarf-planpick class="tarf-planpick">
+									<legend class="tarf-planpick-legend">Estimate for</legend>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingEstimatePlan" value="free" /><span
+											>Free</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingEstimatePlan" value="basic" /><span
+											>Basic</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingEstimatePlan" value="pro" checked /><span
+											>Pro</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingEstimatePlan" value="max" /><span
+											>Max</span
+										></label
+									>
+								</fieldset>
+							</div>
+
+							<div class="tarf-estimate-grid">
+								<ul aria-label="Add-ons" class="tarf-addons">
+									<li data-tarf-addon="anomaly" class="tarf-addon">
+										<span data-tarf-hue="1" aria-hidden="true" class="tarf-addon-icon"
+											><i class="bi bi-activity"></i
+										></span>
+										<div class="tarf-addon-text">
+											<label for="tarf-addon-anomaly" class="tarf-addon-title"
+												>Anomaly detection</label
+											>
+											<p class="tarf-addon-desc">
+												Flags a series that leaves its own normal range, without anybody setting
+												a threshold.
+											</p>
+										</div>
+										<div class="tarf-addon-side">
+											<span data-tarf-addon-price class="tarf-addon-price"></span>
+											<span class="form-check form-switch"
+												><input
+													data-tarf-addon-toggle
+													id="tarf-addon-anomaly"
+													role="switch"
+													type="checkbox"
+													class="form-check-input"
+											/></span>
+										</div>
+									</li>
+									<li data-tarf-addon="region" class="tarf-addon">
+										<span data-tarf-hue="3" aria-hidden="true" class="tarf-addon-icon"
+											><i class="bi bi-globe2"></i
+										></span>
+										<div class="tarf-addon-text">
+											<label for="tarf-addon-region" class="tarf-addon-title"
+												>Region pinning</label
+											>
+											<p class="tarf-addon-desc">
+												Keeps every row, backup and export in one region: Duluth, Kalamazoo or
+												Flagstaff.
+											</p>
+										</div>
+										<div class="tarf-addon-side">
+											<span data-tarf-addon-price class="tarf-addon-price"></span>
+											<span class="form-check form-switch"
+												><input
+													data-tarf-addon-toggle
+													id="tarf-addon-region"
+													role="switch"
+													type="checkbox"
+													class="form-check-input"
+											/></span>
+										</div>
+									</li>
+									<li data-tarf-addon="engineer" class="tarf-addon">
+										<span data-tarf-hue="8" aria-hidden="true" class="tarf-addon-icon"
+											><i class="bi bi-headset"></i
+										></span>
+										<div class="tarf-addon-text">
+											<label for="tarf-addon-engineer" class="tarf-addon-title"
+												>Named support engineer</label
+											>
+											<p class="tarf-addon-desc">
+												One engineer who already knows your setup, in a shared Slack channel
+												with a 1-hour target.
+											</p>
+										</div>
+										<div class="tarf-addon-side">
+											<span data-tarf-addon-price class="tarf-addon-price"></span>
+											<span class="form-check form-switch"
+												><input
+													data-tarf-addon-toggle
+													id="tarf-addon-engineer"
+													role="switch"
+													type="checkbox"
+													class="form-check-input"
+											/></span>
+										</div>
+									</li>
+									<li data-tarf-addon="connector" class="tarf-addon">
+										<span data-tarf-hue="6" aria-hidden="true" class="tarf-addon-icon"
+											><i class="bi bi-plug"></i
+										></span>
+										<div class="tarf-addon-text">
+											<label for="tarf-addon-connector" class="tarf-addon-title"
+												>Private connector</label
+											>
+											<p class="tarf-addon-desc">
+												We build and maintain one connector to your warehouse, ERP or internal
+												service.
+											</p>
+										</div>
+										<div class="tarf-addon-side">
+											<span data-tarf-addon-price class="tarf-addon-price"></span>
+											<span class="form-check form-switch"
+												><input
+													data-tarf-addon-toggle
+													id="tarf-addon-connector"
+													role="switch"
+													type="checkbox"
+													class="form-check-input"
+											/></span>
+										</div>
+									</li>
+								</ul>
+
+								<div data-tarf-bill class="tarf-bill">
+									<div data-tarf-priced class="tarf-bill-priced">
+										<ul data-tarf-lines class="tarf-bill-lines"></ul>
+										<div class="tarf-bill-total">
+											<span data-tarf-total-label>A month</span>
+											<strong data-tarf-total>$1,440</strong>
+										</div>
+
+										<div
+											role="group"
+											aria-label="A year of this plan, paid two ways"
+											class="tarf-year"
+										>
+											<div data-tarf-year="monthly" class="tarf-year-row">
+												<div class="tarf-year-label">
+													<span>Paid monthly</span
+													><strong data-tarf-year-amount>$17,280</strong>
+												</div>
+												<div class="tarf-year-track">
+													<span data-tarf-year-bar class="tarf-year-bar"></span>
+												</div>
+											</div>
+											<div data-tarf-year="yearly" class="tarf-year-row">
+												<div class="tarf-year-label">
+													<span>Paid yearly</span
+													><strong data-tarf-year-amount>$13,824</strong>
+												</div>
+												<div class="tarf-year-track">
+													<span data-tarf-year-bar class="tarf-year-bar"></span>
+												</div>
+											</div>
+											<p data-tarf-year-note class="tarf-year-note"></p>
+										</div>
+									</div>
+
+									<div data-tarf-quoted class="tarf-bill-quoted" hidden>
+										<span aria-hidden="true" class="tarf-bill-quoted-icon"
+											><i class="bi bi-briefcase"></i
+										></span>
+										<p class="tarf-bill-quoted-title">Max is priced per contract</p>
+										<p class="tarf-bill-quoted-text">
+											Seats, region and support terms go into one written quote. Every add-on on
+											the left is already part of it.
+										</p>
+									</div>
+
+									<div class="tarf-bill-actions">
+										<button data-tarf-bill-cta type="button" class="btn btn-primary">
+											Start a 21-day trial
+										</button>
+										<button data-tarf-copy type="button" class="btn btn-outline-secondary">
+											<i aria-hidden="true" class="bi bi-link-45deg me-1"></i>Copy a link to this
+											estimate
+										</button>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- The full feature table; a narrow column shows two tiers at a time. -->
+						<section data-tarf-compare aria-labelledby="tarf-compare-title" class="tarf-compare">
+							<div class="tarf-section-head">
+								<div>
+									<h2 id="tarf-compare-title" class="tarf-section-title">Compare every line</h2>
+									<p class="tarf-section-sub">What changes as you move up, Free included.</p>
+								</div>
+								<div class="tarf-compare-tools">
+									<span class="form-check form-switch tarf-compare-diff">
+										<input
+											data-tarf-diff
+											id="tarf-diff-only"
+											role="switch"
+											type="checkbox"
+											class="form-check-input"
+										/>
+										<label for="tarf-diff-only" class="form-check-label">Only what differs</label>
+									</span>
+									<button
+										data-tarf-download
+										type="button"
+										class="btn btn-sm btn-outline-secondary btn-export"
+									>
+										<i aria-hidden="true" class="bi bi-download me-1"></i>Price list (CSV)
+									</button>
+								</div>
+							</div>
+
+							<div data-tarf-compare-pick class="tarf-compare-pick">
+								<fieldset class="tarf-planpick">
+									<legend class="tarf-planpick-legend">Compare</legend>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareA" value="free" /><span
+											>Free</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareA" value="basic" /><span
+											>Basic</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareA" value="pro" checked /><span
+											>Pro</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareA" value="max" /><span
+											>Max</span
+										></label
+									>
+								</fieldset>
+								<fieldset class="tarf-planpick">
+									<legend class="tarf-planpick-legend">with</legend>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareB" value="free" /><span
+											>Free</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareB" value="basic" /><span
+											>Basic</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareB" value="pro" /><span
+											>Pro</span
+										></label
+									>
+									<label class="tarf-planpick-option"
+										><input type="radio" name="pricingCompareB" value="max" checked /><span
+											>Max</span
+										></label
+									>
+								</fieldset>
+							</div>
+
+							<div class="tarf-table-wrap">
+								<table data-tarf-table class="tarf-table">
+									<caption class="visually-hidden">
+										Features of each plan
+									</caption>
+									<thead>
+										<tr>
+											<th scope="col">Feature</th>
+											<th data-plan="free" scope="col">Free</th>
+											<th data-plan="basic" scope="col">Basic</th>
+											<th data-plan="pro" scope="col">Pro</th>
+											<th data-plan="max" scope="col">Max</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr class="tarf-table-group">
+											<th scope="rowgroup" colspan="5">Workspace</th>
+										</tr>
+										<tr>
+											<th scope="row">Seats</th>
+											<td data-plan="free">Up to 3</td>
+											<td data-plan="basic">Up to 15</td>
+											<td data-plan="pro">Up to 75</td>
+											<td data-plan="max">Any number</td>
+										</tr>
+										<tr>
+											<th scope="row">Mobile app</th>
+											<td data-plan="free" data-value="yes">Yes</td>
+											<td data-plan="basic" data-value="yes">Yes</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">Price per seat, monthly</th>
+											<td data-plan="free">Free</td>
+											<td data-plan="basic">$35</td>
+											<td data-plan="pro">$60</td>
+											<td data-plan="max">Quoted</td>
+										</tr>
+										<tr>
+											<th scope="row">Two-step sign-in</th>
+											<td data-plan="free" data-value="yes">Yes</td>
+											<td data-plan="basic" data-value="yes">Yes</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">Price per seat, yearly</th>
+											<td data-plan="free">Free</td>
+											<td data-plan="basic">$28 a month</td>
+											<td data-plan="pro">$48 a month</td>
+											<td data-plan="max">Quoted</td>
+										</tr>
+										<tr>
+											<th scope="row">Boards</th>
+											<td data-plan="free">1</td>
+											<td data-plan="basic">25</td>
+											<td data-plan="pro">Unlimited</td>
+											<td data-plan="max">Unlimited</td>
+										</tr>
+										<tr>
+											<th scope="row">Storage</th>
+											<td data-plan="free">2 GB</td>
+											<td data-plan="basic">250 GB</td>
+											<td data-plan="pro">2 TB</td>
+											<td data-plan="max">Unmetered</td>
+										</tr>
+										<tr>
+											<th scope="row">Restore window</th>
+											<td data-plan="free">7 days</td>
+											<td data-plan="basic">30 days</td>
+											<td data-plan="pro">12 months</td>
+											<td data-plan="max">Any point in time</td>
+										</tr>
+										<tr class="tarf-table-group">
+											<th scope="rowgroup" colspan="5">Data sources</th>
+										</tr>
+										<tr>
+											<th scope="row">Connected sources</th>
+											<td data-plan="free">1</td>
+											<td data-plan="basic">6</td>
+											<td data-plan="pro">Unlimited</td>
+											<td data-plan="max">Unlimited</td>
+										</tr>
+										<tr>
+											<th scope="row">Refreshed</th>
+											<td data-plan="free">Daily</td>
+											<td data-plan="basic">Hourly</td>
+											<td data-plan="pro">Every 15 minutes</td>
+											<td data-plan="max">On demand, through the API</td>
+										</tr>
+										<tr>
+											<th scope="row">Upload size per file</th>
+											<td data-plan="free">10 MB</td>
+											<td data-plan="basic">200 MB</td>
+											<td data-plan="pro">200 MB</td>
+											<td data-plan="max">2 GB</td>
+										</tr>
+										<tr>
+											<th scope="row">Private connectors</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="addon">Add-on</td>
+											<td data-plan="pro" data-value="addon">Add-on</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">Data kept in one region</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="addon">Add-on</td>
+											<td data-plan="pro" data-value="addon">Add-on</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr class="tarf-table-group">
+											<th scope="rowgroup" colspan="5">Alerts</th>
+										</tr>
+										<tr>
+											<th scope="row">Alert rules</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic">25</td>
+											<td data-plan="pro">Unlimited</td>
+											<td data-plan="max">Unlimited</td>
+										</tr>
+										<tr>
+											<th scope="row">Sent to</th>
+											<td data-plan="free">&ndash;</td>
+											<td data-plan="basic">Email, Slack</td>
+											<td data-plan="pro">All five channels</td>
+											<td data-plan="max">All five channels</td>
+										</tr>
+										<tr>
+											<th scope="row">Cool-downs</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="no">No</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">Anomaly detection</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="addon">Add-on</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr class="tarf-table-group">
+											<th scope="rowgroup" colspan="5">Exports</th>
+										</tr>
+										<tr>
+											<th scope="row">Scheduled PDFs</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="yes">Yes</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">CSV row limit</th>
+											<td data-plan="free">10k</td>
+											<td data-plan="basic">250k</td>
+											<td data-plan="pro">1M</td>
+											<td data-plan="max">1M, split into parts</td>
+										</tr>
+										<tr>
+											<th scope="row">XLSX row limit</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic">50k</td>
+											<td data-plan="pro">50k</td>
+											<td data-plan="max">50k, split into parts</td>
+										</tr>
+										<tr>
+											<th scope="row">Export as a permission</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="no">No</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr class="tarf-table-group">
+											<th scope="rowgroup" colspan="5">Security, billing and support</th>
+										</tr>
+										<tr>
+											<th scope="row">Two-factor sign-in</th>
+											<td data-plan="free" data-value="yes">Yes</td>
+											<td data-plan="basic" data-value="yes">Yes</td>
+											<td data-plan="pro" data-value="yes">Yes</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">SSO and SAML</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="no">No</td>
+											<td data-plan="pro" data-value="no">No</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">SCIM provisioning</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="no">No</td>
+											<td data-plan="pro" data-value="no">No</td>
+											<td data-plan="max" data-value="yes">Yes</td>
+										</tr>
+										<tr>
+											<th scope="row">Audit log kept for</th>
+											<td data-plan="free">7 days</td>
+											<td data-plan="basic">30 days</td>
+											<td data-plan="pro">2 years</td>
+											<td data-plan="max">7 years</td>
+										</tr>
+										<tr>
+											<th scope="row">Pay by purchase order</th>
+											<td data-plan="free" data-value="no">No</td>
+											<td data-plan="basic" data-value="no">No</td>
+											<td data-plan="pro" data-value="yes">30-day terms</td>
+											<td data-plan="max" data-value="yes">30-day terms</td>
+										</tr>
+										<tr>
+											<th scope="row">Support</th>
+											<td data-plan="free">Community</td>
+											<td data-plan="basic">Email, next business day</td>
+											<td data-plan="pro">Chat, 4 hours</td>
+											<td data-plan="max">Named manager, 1 hour</td>
+										</tr>
+										<tr>
+											<th scope="row">Uptime commitment</th>
+											<td data-plan="free">&ndash;</td>
+											<td data-plan="basic">99.5%</td>
+											<td data-plan="pro">99.9%</td>
+											<td data-plan="max">99.99%</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</section>
+
+						<!-- Billing questions, and two ways to reach a person before deciding. -->
+						<section aria-labelledby="tarf-questions-title" class="tarf-decide">
+							<div class="tarf-decide-questions">
+								<h2 id="tarf-questions-title" class="tarf-section-title">Billing questions</h2>
+								<p class="tarf-section-sub">The five things finance teams ask us before they sign.</p>
+								<div id="tarf-faq" class="accordion tarf-faq">
+									<div class="accordion-item">
+										<h3 class="accordion-header">
+											<button
+												data-bs-toggle="collapse"
+												data-bs-target="#tarf-faq1"
+												aria-expanded="false"
+												aria-controls="tarf-faq1"
+												type="button"
+												class="accordion-button collapsed"
+											>
+												How are seats counted, exactly?
+											</button>
+										</h3>
+										<div
+											data-bs-parent="#tarf-faq"
+											id="tarf-faq1"
+											class="accordion-collapse collapse"
+										>
+											<div class="accordion-body">
+												By the people who actually signed in during the billing month, not by
+												the invitations you sent. If you go over your plan's seat limit for two
+												months in a row, we suggest the plan that fits and change nothing until
+												you say so.
+											</div>
+										</div>
+									</div>
+									<div class="accordion-item">
+										<h3 class="accordion-header">
+											<button
+												data-bs-toggle="collapse"
+												data-bs-target="#tarf-faq2"
+												aria-expanded="false"
+												aria-controls="tarf-faq2"
+												type="button"
+												class="accordion-button collapsed"
+											>
+												What does yearly billing save, and when does it start?
+											</button>
+										</h3>
+										<div
+											data-bs-parent="#tarf-faq"
+											id="tarf-faq2"
+											class="accordion-collapse collapse"
+										>
+											<div class="accordion-body">
+												Twenty percent off every paid plan and every add-on. If you switch
+												partway through a month, the unused days are credited against the yearly
+												invoice rather than refunded, so the saving starts right away.
+											</div>
+										</div>
+									</div>
+									<div class="accordion-item">
+										<h3 class="accordion-header">
+											<button
+												data-bs-toggle="collapse"
+												data-bs-target="#tarf-faq3"
+												aria-expanded="false"
+												aria-controls="tarf-faq3"
+												type="button"
+												class="accordion-button collapsed"
+											>
+												Is there a trial, and what happens when it ends?
+											</button>
+										</h3>
+										<div
+											data-bs-parent="#tarf-faq"
+											id="tarf-faq3"
+											class="accordion-collapse collapse"
+										>
+											<div class="accordion-body">
+												Basic and Pro both come with a 21-day trial and no card on file. When it
+												ends you either add a card or move to Free. Your data stays either way,
+												capped at the Free limits and read-only above them.
+											</div>
+										</div>
+									</div>
+									<div class="accordion-item">
+										<h3 class="accordion-header">
+											<button
+												data-bs-toggle="collapse"
+												data-bs-target="#tarf-faq4"
+												aria-expanded="false"
+												aria-controls="tarf-faq4"
+												type="button"
+												class="accordion-button collapsed"
+											>
+												Can we change plans later?
+											</button>
+										</h3>
+										<div
+											data-bs-parent="#tarf-faq"
+											id="tarf-faq4"
+											class="accordion-collapse collapse"
+										>
+											<div class="accordion-body">
+												Yes, in either direction. Moving up takes effect right away and the
+												difference is prorated to the day. Moving down takes effect at the end
+												of the period you have paid for, so nobody loses access mid-month.
+											</div>
+										</div>
+									</div>
+									<div class="accordion-item">
+										<h3 class="accordion-header">
+											<button
+												data-bs-toggle="collapse"
+												data-bs-target="#tarf-faq5"
+												aria-expanded="false"
+												aria-controls="tarf-faq5"
+												type="button"
+												class="accordion-button collapsed"
+											>
+												How can we pay, and on what terms?
+											</button>
+										</h3>
+										<div
+											data-bs-parent="#tarf-faq"
+											id="tarf-faq5"
+											class="accordion-collapse collapse"
+										>
+											<div class="accordion-body">
+												Card, ACH and wire transfer on every paid plan, billed in USD. Pro and
+												Max can be invoiced against a purchase order on 30-day terms, and a
+												two-year commitment takes a further 10% off the yearly price.
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<section aria-labelledby="tarf-people-title" class="tarf-people">
+								<h2 id="tarf-people-title" class="tarf-people-title">Still between two plans?</h2>
+								<p class="tarf-people-text">
+									Send us one board you would want on day one. Fifteen minutes with a solutions
+									engineer usually settles it, and we will tell you when the cheaper plan is enough.
+								</p>
+								<button
+									data-bs-toggle="modal"
+									data-bs-target="#tarf-demo-modal"
+									type="button"
+									class="tarf-person"
+								>
+									<span aria-hidden="true" class="tarf-person-icon"
+										><i class="bi bi-camera-video"></i
+									></span>
+									<span class="tarf-person-text"
+										><strong>Schedule a live demo</strong
+										><span>45 minutes, run on your own data</span></span
+									>
+									<i aria-hidden="true" class="bi bi-arrow-right tarf-person-go"></i>
+								</button>
+								<button
+									data-bs-toggle="modal"
+									data-bs-target="#tarf-contact-modal"
+									type="button"
+									class="tarf-person"
+								>
+									<span aria-hidden="true" class="tarf-person-icon"
+										><i class="bi bi-briefcase"></i
+									></span>
+									<span class="tarf-person-text"
+										><strong>Talk to sales</strong
+										><span>A written quote within one business day</span></span
+									>
+									<i aria-hidden="true" class="bi bi-arrow-right tarf-person-go"></i>
+								</button>
+							</section>
+						</section>
+
+						<!-- Pinned to the bottom once the sentence scrolls away: the answer and its button. -->
+						<div data-tarf-dock class="tarf-dock" inert>
+							<div class="tarf-dock-text">
+								<strong data-tarf-dock-plan>Pro</strong>
+								<span data-tarf-dock-detail>24 seats, $1,440 a month</span>
+							</div>
+							<div class="tarf-dock-actions">
+								<button data-tarf-edit type="button" class="btn btn-sm btn-outline-secondary">
+									Change your team
+								</button>
+								<button data-tarf-dock-cta type="button" class="btn btn-sm btn-primary">
+									Start a trial
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Trial sign-up: tier, email, workspace and seats, with the dates it runs to. -->
+		<div
+			data-tarf-dialog="trial"
+			id="tarf-trial-modal"
+			role="dialog"
+			aria-labelledby="tarf-trial-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade tarf-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+				<div class="modal-content">
+					<form data-tarf-trial-form class="tarf-dialog-form" novalidate>
+						<div class="tarf-dialog-head">
+							<span aria-hidden="true" class="tarf-dialog-icon"
+								><i class="bi bi-rocket-takeoff"></i
+							></span>
+							<div class="tarf-dialog-heading">
+								<h2 id="tarf-trial-title" class="tarf-dialog-title">Start a 21-day trial</h2>
+								<p class="tarf-dialog-sub">
+									No card now. Pick a plan, name the workspace, and we'll email you a sign-in link.
+								</p>
+							</div>
+							<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+						</div>
+
+						<div data-tarf-step-form class="modal-body tarf-dialog-body">
+							<div class="tarf-dialog-fields">
+								<fieldset class="tarf-dialog-set">
+									<legend class="tarf-dialog-label">Plan</legend>
+									<div class="basalt-choices tarf-tiles tarf-tiles-2">
+										<label class="basalt-choice">
+											<input type="radio" name="trialPlan" value="basic" />
+											<span aria-hidden="true" class="tarf-tile-icon"
+												><i class="bi bi-easel"></i
+											></span>
+											<span>Basic</span>
+											<span class="basalt-choice-hint">Up to 15 seats</span>
+										</label>
+										<label class="basalt-choice">
+											<input type="radio" name="trialPlan" value="pro" checked />
+											<span aria-hidden="true" class="tarf-tile-icon"
+												><i class="bi bi-diagram-3"></i
+											></span>
+											<span>Pro</span>
+											<span class="basalt-choice-hint">Up to 75 seats</span>
+										</label>
+									</div>
+								</fieldset>
+
+								<div class="row g-3">
+									<div class="col-12">
+										<label for="trial-email" class="tarf-dialog-label">Work email</label>
+										<input
+											id="trial-email"
+											type="email"
+											name="email"
+											placeholder="you@yourteam.com"
+											autocomplete="email"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">
+											We send the sign-in link here, so it needs to be a real address.
+										</div>
+									</div>
+									<div class="col-12 col-sm-8">
+										<label for="trial-workspace" class="tarf-dialog-label"
+											>Name your workspace</label
+										>
+										<input
+											data-tarf-trial-workspace
+											id="trial-workspace"
+											type="text"
+											name="workspace"
+											placeholder="Halvard Analytics"
+											autocomplete="organization"
+											class="form-control"
+											maxlength="40"
+											required
+										/>
+										<div class="invalid-feedback">Give it a name. You can change it later.</div>
+									</div>
+									<div class="col-12 col-sm-4">
+										<label for="trial-seats" class="tarf-dialog-label">Seats</label>
+										<input
+											data-tarf-trial-seats
+											id="trial-seats"
+											type="number"
+											name="seats"
+											min="1"
+											max="75"
+											class="form-control"
+											required
+										/>
+										<div data-tarf-trial-seats-error class="invalid-feedback">
+											Between 1 and 75.
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<aside aria-label="What happens next" aria-live="polite" class="tarf-dialog-preview">
+								<span class="tarf-dialog-label">What happens next</span>
+								<ol class="tarf-steps">
+									<li>
+										<strong>Today</strong
+										><span data-tarf-trial-today>Your workspace opens with everything in Pro.</span>
+									</li>
+									<li>
+										<strong data-tarf-trial-end-date>Oct 17</strong
+										><span>We ask whether to keep going. Nothing is charged on its own.</span>
+									</li>
+									<li>
+										<strong>If you stay</strong
+										><span data-tarf-trial-after>Pro for 24 seats is $1,440 a month.</span>
+									</li>
+								</ol>
+								<p class="tarf-dialog-fine">Or move to Free and keep your data.</p>
+							</aside>
+						</div>
+
+						<div data-tarf-step-done class="modal-body tarf-dialog-done" hidden>
+							<span aria-hidden="true" class="tarf-dialog-done-icon"
+								><i class="bi bi-envelope-check"></i
+							></span>
+							<h3 class="tarf-dialog-done-title">Check your inbox</h3>
+							<p data-tarf-done-text class="tarf-dialog-done-text">We sent a sign-in link.</p>
+						</div>
+
+						<div data-tarf-foot-form class="tarf-dialog-foot">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button type="submit" class="btn btn-primary">
+								<i aria-hidden="true" class="bi bi-rocket-takeoff me-1"></i>Start the trial
+							</button>
+						</div>
+						<div data-tarf-foot-done class="tarf-dialog-foot" hidden>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Done</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Sales request: seat band and contract terms, previewed as the quote Reid would send. -->
+		<div
+			data-tarf-dialog="contact"
+			id="tarf-contact-modal"
+			role="dialog"
+			aria-labelledby="tarf-contact-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade tarf-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+				<div class="modal-content">
+					<form data-tarf-contact-form class="tarf-dialog-form" novalidate>
+						<div class="tarf-dialog-head">
+							<span aria-hidden="true" class="tarf-dialog-icon"><i class="bi bi-briefcase"></i></span>
+							<div class="tarf-dialog-heading">
+								<h2 id="tarf-contact-title" class="tarf-dialog-title">Talk to sales</h2>
+								<p class="tarf-dialog-sub">
+									Tell us what the contract has to cover. Reid Hollis replies within one business day
+									with a written quote.
+								</p>
+							</div>
+							<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+						</div>
+
+						<div data-tarf-step-form class="modal-body tarf-dialog-body">
+							<div class="tarf-dialog-fields">
+								<fieldset class="tarf-dialog-set">
+									<legend class="tarf-dialog-label">How many seats?</legend>
+									<div data-tarf-contact-seats class="basalt-choices tarf-tiles tarf-tiles-4">
+										<label class="basalt-choice tarf-choice-slim"
+											><input type="radio" name="contactSeats" value="15" required /><span
+												>Under 15</span
+											></label
+										>
+										<label class="basalt-choice tarf-choice-slim"
+											><input type="radio" name="contactSeats" value="75" /><span
+												>15 to 75</span
+											></label
+										>
+										<label class="basalt-choice tarf-choice-slim"
+											><input type="radio" name="contactSeats" value="250" /><span
+												>75 to 250</span
+											></label
+										>
+										<label class="basalt-choice tarf-choice-slim"
+											><input type="radio" name="contactSeats" value="251" /><span
+												>Over 250</span
+											></label
+										>
+									</div>
+									<p data-tarf-error="contactSeats" class="tarf-dialog-error" hidden>
+										Pick the closest range.
+									</p>
+								</fieldset>
+
+								<fieldset class="tarf-dialog-set">
+									<legend class="tarf-dialog-label">
+										What has to be in the contract?
+										<span class="tarf-dialog-optional">Pick any</span>
+									</legend>
+									<div class="basalt-choices tarf-tiles tarf-tiles-3">
+										<label class="basalt-choice"
+											><input type="checkbox" name="contactNeed" value="sso" /><span
+												aria-hidden="true"
+												class="tarf-tile-icon"
+												><i class="bi bi-shield-lock"></i></span
+											><span>SSO and SCIM</span></label
+										>
+										<label class="basalt-choice"
+											><input type="checkbox" name="contactNeed" value="region" /><span
+												aria-hidden="true"
+												class="tarf-tile-icon"
+												><i class="bi bi-globe2"></i></span
+											><span>Data in one region</span></label
+										>
+										<label class="basalt-choice"
+											><input type="checkbox" name="contactNeed" value="po" /><span
+												aria-hidden="true"
+												class="tarf-tile-icon"
+												><i class="bi bi-receipt"></i></span
+											><span>Purchase order</span></label
+										>
+										<label class="basalt-choice"
+											><input type="checkbox" name="contactNeed" value="sla" /><span
+												aria-hidden="true"
+												class="tarf-tile-icon"
+												><i class="bi bi-ui-radios-grid"></i></span
+											><span>Uptime SLA</span></label
+										>
+										<label class="basalt-choice"
+											><input type="checkbox" name="contactNeed" value="connector" /><span
+												aria-hidden="true"
+												class="tarf-tile-icon"
+												><i class="bi bi-plug"></i></span
+											><span>Private connector</span></label
+										>
+										<label class="basalt-choice"
+											><input type="checkbox" name="contactNeed" value="term" /><span
+												aria-hidden="true"
+												class="tarf-tile-icon"
+												><i class="bi bi-calendar2-range"></i></span
+											><span>Two-year term</span></label
+										>
+									</div>
+								</fieldset>
+
+								<div class="row g-3">
+									<div class="col-12 col-sm-6">
+										<label for="contact-name" class="tarf-dialog-label">Your name</label>
+										<input
+											data-tarf-contact-name
+											id="contact-name"
+											type="text"
+											name="name"
+											autocomplete="name"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">So Reid knows who to write to.</div>
+									</div>
+									<div class="col-12 col-sm-6">
+										<label for="contact-email" class="tarf-dialog-label">Work email</label>
+										<input
+											id="contact-email"
+											type="email"
+											name="email"
+											autocomplete="email"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">
+											The quote goes here, so it needs to be a real address.
+										</div>
+									</div>
+									<div class="col-12">
+										<label for="contact-company" class="tarf-dialog-label">Company</label>
+										<input
+											data-tarf-contact-company
+											id="contact-company"
+											type="text"
+											name="company"
+											autocomplete="organization"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">Please add your company.</div>
+									</div>
+									<div class="col-12">
+										<label for="contact-msg" class="tarf-dialog-label"
+											>What are you using today?
+											<span class="tarf-dialog-optional">Optional</span></label
+										>
+										<textarea
+											id="contact-msg"
+											name="message"
+											placeholder="Spreadsheets and a nightly SQL export, mostly"
+											class="form-control"
+											rows="2"
+										></textarea>
+									</div>
+								</div>
+							</div>
+
+							<aside aria-label="What Reid will quote" aria-live="polite" class="tarf-dialog-preview">
+								<span class="tarf-dialog-label">Reid will quote</span>
+								<div class="tarf-quote">
+									<span aria-hidden="true" class="tarf-quote-avatar">RH</span>
+									<div>
+										<strong data-tarf-quote-plan class="tarf-quote-plan">Max</strong>
+										<span data-tarf-quote-seats class="tarf-quote-seats">for 75 to 250 seats</span>
+									</div>
+								</div>
+								<ul data-tarf-quote-list class="tarf-quote-list"></ul>
+								<p data-tarf-quote-for class="tarf-dialog-fine">
+									Reply by the end of the next business day.
+								</p>
+							</aside>
+						</div>
+
+						<div data-tarf-step-done class="modal-body tarf-dialog-done" hidden>
+							<span aria-hidden="true" class="tarf-dialog-done-icon"
+								><i class="bi bi-send-check"></i
+							></span>
+							<h3 class="tarf-dialog-done-title">Sent to Reid</h3>
+							<p data-tarf-done-text class="tarf-dialog-done-text">A written quote is on its way.</p>
+						</div>
+
+						<div data-tarf-foot-form class="tarf-dialog-foot">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button type="submit" class="btn btn-primary">
+								<i aria-hidden="true" class="bi bi-send me-1"></i>Ask for a quote
+							</button>
+						</div>
+						<div data-tarf-foot-done class="tarf-dialog-foot" hidden>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Done</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Demo booking: a day and a time slot, previewed as a calendar leaf. -->
+		<div
+			data-tarf-dialog="demo"
+			id="tarf-demo-modal"
+			role="dialog"
+			aria-labelledby="tarf-demo-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade tarf-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+				<div class="modal-content">
+					<form data-tarf-demo-form class="tarf-dialog-form" novalidate>
+						<div class="tarf-dialog-head">
+							<span aria-hidden="true" class="tarf-dialog-icon"><i class="bi bi-camera-video"></i></span>
+							<div class="tarf-dialog-heading">
+								<h2 id="tarf-demo-title" class="tarf-dialog-title">Schedule a live demo</h2>
+								<p class="tarf-dialog-sub">
+									45 minutes with a solutions engineer, run on your own CSV export instead of sample
+									data.
+								</p>
+							</div>
+							<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+						</div>
+
+						<div data-tarf-step-form class="modal-body tarf-dialog-body">
+							<div class="tarf-dialog-fields">
+								<fieldset class="tarf-dialog-set">
+									<legend class="tarf-dialog-label">Day</legend>
+									<div data-tarf-demo-days class="basalt-choices tarf-tiles tarf-tiles-5"></div>
+									<p data-tarf-error="demoDay" class="tarf-dialog-error" hidden>Pick a day.</p>
+								</fieldset>
+
+								<fieldset class="tarf-dialog-set">
+									<legend class="tarf-dialog-label">
+										Time
+										<span class="tarf-dialog-optional">In UTC, with your own time below</span>
+									</legend>
+									<div data-tarf-demo-times class="basalt-choices tarf-tiles tarf-tiles-5"></div>
+									<p data-tarf-error="demoTime" class="tarf-dialog-error" hidden>Pick a time.</p>
+								</fieldset>
+
+								<div class="row g-3">
+									<div class="col-12 col-sm-6">
+										<label for="demo-name" class="tarf-dialog-label">Your name</label>
+										<input
+											id="demo-name"
+											type="text"
+											name="name"
+											autocomplete="name"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">So the engineer knows who to expect.</div>
+									</div>
+									<div class="col-12 col-sm-6">
+										<label for="demo-email" class="tarf-dialog-label">Work email</label>
+										<input
+											data-tarf-demo-email
+											id="demo-email"
+											type="email"
+											name="email"
+											autocomplete="email"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">The calendar invite goes here.</div>
+									</div>
+									<div class="col-12">
+										<div class="form-check">
+											<input
+												data-tarf-demo-csv
+												id="demo-csv"
+												type="checkbox"
+												name="csv"
+												class="form-check-input"
+												checked
+											/>
+											<label for="demo-csv" class="form-check-label"
+												>Send me a CSV template so we can load our own orders during the
+												call</label
+											>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<aside aria-label="Your slot" aria-live="polite" class="tarf-dialog-preview">
+								<span class="tarf-dialog-label">Your slot</span>
+								<div class="tarf-slot">
+									<span data-tarf-slot-month class="tarf-slot-month">Sep</span>
+									<span data-tarf-slot-day class="tarf-slot-day">29</span>
+								</div>
+								<p data-tarf-slot-when class="tarf-slot-when">Pick a day and a time.</p>
+								<ul data-tarf-slot-list class="tarf-quote-list"></ul>
+							</aside>
+						</div>
+
+						<div data-tarf-step-done class="modal-body tarf-dialog-done" hidden>
+							<span aria-hidden="true" class="tarf-dialog-done-icon"
+								><i class="bi bi-calendar2-check"></i
+							></span>
+							<h3 class="tarf-dialog-done-title">Slot booked</h3>
+							<p data-tarf-done-text class="tarf-dialog-done-text">A calendar invite is on its way.</p>
+						</div>
+
+						<div data-tarf-foot-form class="tarf-dialog-foot">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button type="submit" class="btn btn-primary">
+								<i aria-hidden="true" class="bi bi-calendar2-plus me-1"></i>Book this slot
+							</button>
+						</div>
+						<div data-tarf-foot-done class="tarf-dialog-foot" hidden>
+							<button data-bs-dismiss="modal" type="button" class="btn btn-primary">Done</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/price-tiers.js" defer></script>
+	</body>
+
+</html>

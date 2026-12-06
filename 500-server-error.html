@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>500 Server Error · BillStack</title>
+		<meta name="description" content="Something went wrong on our side. Everything else in the app still works." />
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/status-screens.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc stp-body">
+		<div aria-hidden="true" class="stp-ambient">
+			<span class="stp-ambient-blob stp-ambient-blob-a"></span>
+			<span class="stp-ambient-blob stp-ambient-blob-b"></span>
+		</div>
+
+		<div class="stp-shell">
+			<header class="stp-topbar">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="stp-brand">
+					<span aria-hidden="true" class="stp-brand-logo">
+						<svg role="img" aria-label="BillStack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+							<defs>
+								<linearGradient id="status-brand500" x1="0" y1="0" x2="1" y2="1">
+									<stop class="basalt-logo-fade-a" offset="0%" />
+									<stop class="basalt-logo-fade-b" offset="100%" />
+								</linearGradient>
+							</defs>
+							<path
+								d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+								fill="url(#status-brand500)"
+								class="basalt-logo-glyph"
+							/>
+						</svg>
+					</span>
+					<span class="stp-brand-text">BillStack</span>
+					</a
+				>
+				<div class="stp-topbar-actions">
+					<button data-basalt-chrome="mode" aria-label="Toggle theme" type="button" class="stp-theme-toggle">
+						<i class="bi bi-moon"></i>
+						<i class="bi bi-brightness-high"></i>
+					</button>
+				</div>
+			</header>
+
+			<main data-stp-500 class="stp-500">
+				<!-- Request map: your browser reaches the app, but the app cannot reach the reports service. -->
+				<div aria-hidden="true" class="stp-500-map">
+					<div class="stp-500-node is-ok">
+						<span class="stp-500-node-icon"><i class="bi bi-laptop"></i></span>
+						<span class="stp-500-node-name">You</span>
+						<span class="stp-500-node-state">Connected</span>
+					</div>
+					<div class="stp-500-link">
+						<span class="stp-500-packet"></span>
+					</div>
+					<div class="stp-500-node is-ok">
+						<span class="stp-500-node-icon"><i class="bi bi-hdd-stack"></i></span>
+						<span class="stp-500-node-name">BillStack</span>
+						<span class="stp-500-node-state">Working</span>
+					</div>
+					<div class="stp-500-link stp-500-link-broken">
+						<span class="stp-500-packet stp-500-packet-bounce"></span>
+						<span class="stp-500-spark"><i class="bi bi-lightning-charge-fill"></i></span>
+					</div>
+					<div class="stp-500-node is-down">
+						<span class="stp-500-node-icon"><i class="bi bi-bar-chart-line"></i></span>
+						<span class="stp-500-node-name">Reports</span>
+						<span class="stp-500-node-state">Not responding</span>
+					</div>
+				</div>
+
+				<!-- The apology and next steps beside a live status card. -->
+				<div class="stp-500-body">
+					<div class="stp-500-intro">
+						<span class="stp-eyebrow stp-eyebrow-danger"
+							><i class="bi bi-exclamation-octagon"></i> Error 500 · Server error</span
+						>
+						<h1 class="stp-title">Something broke on our end</h1>
+						<p class="stp-lead">
+							It's not you. The reports service stopped responding, so this page couldn't load. Our team
+							has been alerted and is already on it, and everything else in BillStack still works.
+						</p>
+						<div class="stp-cta-row">
+							<button data-stp-retry type="button" class="btn stp-btn-primary">
+								<i class="bi bi-arrow-clockwise me-1"></i> Reload page
+							</button>
+							<button data-stp-500-back type="button" class="btn stp-btn-ghost">
+								<i class="bi bi-arrow-left me-1"></i> Go back
+							</button>
+							<a href="#" class="btn stp-btn-ghost">
+								<i class="bi bi-headset me-1"></i> Contact the help desk
+							</a>
+						</div>
+						<div class="stp-500-meanwhile">
+							<span>These still work:</span>
+							<a href="index.html">Dashboard</a>
+							<a href="#">Orders</a>
+							<a href="invoices.html">Invoices</a>
+							<a href="#">Companies</a>
+						</div>
+					</div>
+
+					<section aria-labelledby="status500-status-title" class="stp-500-status">
+						<h2 id="status500-status-title" class="stp-500-status-title">System status</h2>
+						<ul class="stp-500-checks">
+							<li class="is-ok">
+								<i class="bi bi-check-circle-fill"></i> Your connection <span>Working</span>
+							</li>
+							<li class="is-ok">
+								<i class="bi bi-check-circle-fill"></i> Sign-in and accounts <span>Working</span>
+							</li>
+							<li class="is-ok">
+								<i class="bi bi-check-circle-fill"></i> Orders and invoices <span>Working</span>
+							</li>
+							<li class="is-down">
+								<i class="bi bi-x-circle-fill"></i> Reports and exports <span>Not responding</span>
+							</li>
+						</ul>
+						<div aria-live="polite" class="stp-500-checked">
+							<span aria-hidden="true" class="stp-500-checked-dot"></span>
+							<span data-stp-500-checked>Checked just now</span>
+						</div>
+						<div class="stp-500-ref">
+							<span>Reference <code data-stp-incident-id>ERR-500-0000</code></span>
+							<button data-stp-500-copy aria-label="Copy reference" type="button" class="stp-500-copy">
+								<i class="bi bi-copy"></i> Copy
+							</button>
+						</div>
+						<p class="stp-500-ref-note">
+							Mention this if you contact the help desk. It helps us find your request.
+						</p>
+					</section>
+				</div>
+			</main>
+
+			<footer class="stp-footer">
+				&copy; 2026 Atik Masud. Every incident gets a written follow-up.
+			</footer>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/status-screens.js" defer></script>
+	</body>
+
+</html>

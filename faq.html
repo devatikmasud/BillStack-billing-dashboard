@@ -1,0 +1,2837 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>FAQ · BillStack</title>
+		<meta
+			name="description"
+			content="Short, checked replies to what BillStack customers ask most, with a search that marks matches, topic links and a way to reach the team."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/faq.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-qa-page class="container-fluid px-3 px-lg-4 py-4 faq">
+					<!-- The desk: eyebrow, title, lead and the search box the whole page answers to. -->
+					<section class="qa-desk">
+						<div class="qa-desk-ask">
+							<span class="qa-eyebrow"
+								><i aria-hidden="true" class="bi bi-patch-question"></i> Answered by the BillStack
+								team</span
+							>
+							<h1 class="qa-desk-title">Frequently asked questions</h1>
+							<p class="qa-desk-lead">
+								26 short answers, each checked against the current release. Type it the way you would
+								ask a colleague.
+							</p>
+							<div role="search" class="qa-ask">
+								<i aria-hidden="true" class="bi bi-search qa-ask-icon"></i>
+								<label for="faq-query" class="visually-hidden">Search the answers</label>
+								<input
+									data-qa-query
+									id="faq-query"
+									aria-describedby="faq-status"
+									type="search"
+									placeholder="Search 26 answers"
+									autocomplete="off"
+									class="qa-ask-input"
+									spellcheck="false"
+								/>
+								<kbd aria-hidden="true" class="qa-ask-key">/</kbd>
+							</div>
+							<!-- Result counts for screen readers; kept off screen. -->
+							<p data-qa-status id="faq-status" aria-live="polite" class="visually-hidden">
+								26 answers in 7 topics
+							</p>
+						</div>
+					</section>
+
+					<div class="qa-layout">
+						<!-- Topic rail with the two ways out: ask the team or open the Help Desk. -->
+						<div class="qa-rail">
+							<nav aria-label="Topics" class="qa-topics">
+								<h2 class="qa-label">Topics</h2>
+								<ul class="qa-topics-list">
+									<li>
+										<a
+											data-qa-topic-link="getting-started"
+											data-qa-hue="1"
+											href="#topic-getting-started"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-rocket-takeoff"></i></span
+											><span class="qa-topics-name">Getting started</span
+											><span data-qa-topic-count class="qa-topics-count">4</span></a
+										>
+									</li>
+									<li>
+										<a
+											data-qa-topic-link="billing"
+											data-qa-hue="3"
+											href="#topic-billing"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-credit-card"></i></span
+											><span class="qa-topics-name">Billing</span
+											><span data-qa-topic-count class="qa-topics-count">5</span></a
+										>
+									</li>
+									<li>
+										<a
+											data-qa-topic-link="access"
+											data-qa-hue="6"
+											href="#topic-access"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-person-badge"></i></span
+											><span class="qa-topics-name">Access and roles</span
+											><span data-qa-topic-count class="qa-topics-count">4</span></a
+										>
+									</li>
+									<li>
+										<a
+											data-qa-topic-link="data"
+											data-qa-hue="2"
+											href="#topic-data"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-database"></i></span
+											><span class="qa-topics-name">Data sources</span
+											><span data-qa-topic-count class="qa-topics-count">4</span></a
+										>
+									</li>
+									<li>
+										<a
+											data-qa-topic-link="alerts"
+											data-qa-hue="5"
+											href="#topic-alerts"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-bell"></i></span
+											><span class="qa-topics-name">Alerts</span
+											><span data-qa-topic-count class="qa-topics-count">3</span></a
+										>
+									</li>
+									<li>
+										<a
+											data-qa-topic-link="exports"
+											data-qa-hue="8"
+											href="#topic-exports"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-file-earmark-arrow-down"></i></span
+											><span class="qa-topics-name">Exports</span
+											><span data-qa-topic-count class="qa-topics-count">3</span></a
+										>
+									</li>
+									<li>
+										<a
+											data-qa-topic-link="mobile"
+											data-qa-hue="4"
+											href="#topic-mobile"
+											class="qa-topics-link"
+											><span class="qa-topics-icon"
+												><i aria-hidden="true" class="bi bi-phone"></i></span
+											><span class="qa-topics-name">Mobile</span
+											><span data-qa-topic-count class="qa-topics-count">3</span></a
+										>
+									</li>
+								</ul>
+								<div class="qa-help">
+									<button data-qa-ask type="button" class="btn btn-primary">
+										<i aria-hidden="true" class="bi bi-chat-square-text me-2"></i>Ask the team
+									</button>
+									<a href="#" class="btn btn-outline-secondary"
+										><i aria-hidden="true" class="bi bi-life-preserver me-2"></i>Help Desk</a
+									>
+								</div>
+							</nav>
+						</div>
+
+						<!-- The answers, one section per topic; faq.js filters, marks and unfolds them. -->
+						<div data-qa-answers class="qa-answers">
+							<!-- Getting started: the first connection, setup time, copying a workspace and who owns it. -->
+							<section
+								data-qa-topic="getting-started"
+								data-qa-hue="1"
+								id="topic-getting-started"
+								aria-labelledby="topic-getting-started-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"
+										><i class="bi bi-rocket-takeoff"></i
+									></span>
+									<h2 id="topic-getting-started-title" class="qa-topic-title">Getting started</h2>
+									<span data-qa-topic-shown class="qa-topic-count">4 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="setup set up start begin first connect"
+										id="first-board"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="first-board-q"
+												aria-expanded="false"
+												aria-controls="first-board-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>What has to be connected before a board is useful?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="first-board-a"
+											role="region"
+											aria-labelledby="first-board-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">One data source and one member.</p>
+												<p data-qa-text class="qa-q-detail">
+													The source can be a CSV, a read-only warehouse role or the REST API.
+													Alert rules, scheduled exports and the rest of the team can all wait
+													until something is on screen.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-08">Sep 8, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="64" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>64 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="time onboarding days hours quick"
+										id="setup-time"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="setup-time-q"
+												aria-expanded="false"
+												aria-controls="setup-time-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>How long does a workspace take to set up?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="setup-time-a"
+											role="region"
+											aria-labelledby="setup-time-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Most teams are reading a live board the same afternoon.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													The slow part is agreeing what a customer means in your own data,
+													and that is a conversation, not a setting.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-21">Aug 21, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="51" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>51 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="clone duplicate template region copy"
+										id="duplicate"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="duplicate-q"
+												aria-expanded="false"
+												aria-controls="duplicate-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Can I copy a workspace that already works?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="duplicate-a"
+											role="region"
+											aria-labelledby="duplicate-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes, from Settings → Workspace → Duplicate.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													It copies boards, alert rules and role definitions and deliberately
+													copies no data, so a second region starts set up and empty.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-07-30">Jul 30, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="29" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>29 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="owner admin transfer leaver handover"
+										id="owner"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="owner-q"
+												aria-expanded="false"
+												aria-controls="owner-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Who should own the workspace on day one?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div id="owner-a" role="region" aria-labelledby="owner-q" class="qa-q-panel">
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Someone who will still be here in a year.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Ownership can be handed over at any time, but a workspace owned by
+													an account that has already been deleted needs a support ticket to
+													fix.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-06-17">Jun 17, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="22" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>22 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Billing: yearly savings, leaving early, seats, purchase orders and the row limit. -->
+							<section
+								data-qa-topic="billing"
+								data-qa-hue="3"
+								id="topic-billing"
+								aria-labelledby="topic-billing-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"
+										><i class="bi bi-credit-card"></i
+									></span>
+									<h2 id="topic-billing-title" class="qa-topic-title">Billing</h2>
+									<span data-qa-topic-shown class="qa-topic-count">5 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="annual discount price cost save yearly monthly"
+										id="yearly"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="yearly-q"
+												aria-expanded="false"
+												aria-controls="yearly-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>What does yearly billing save?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div id="yearly-a" role="region" aria-labelledby="yearly-q" class="qa-q-panel">
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">18 percent off every paid plan.</p>
+												<p data-qa-text class="qa-q-detail">
+													Switching partway through a month credits the unused days against
+													the annual invoice instead of refunding them separately.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-15">Sep 15, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="112" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>112 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="cancel refund money back quit contract leave"
+										id="refund"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="refund-q"
+												aria-expanded="false"
+												aria-controls="refund-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>We paid for a year and want out in month three. What happens?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div id="refund-a" role="region" aria-labelledby="refund-q" class="qa-q-panel">
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Within 45 days of the invoice, we refund it in full.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													After that, the workspace keeps the plan you bought until the twelve
+													months are up, then moves to Free, the free plan. Your data stays
+													where it is.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-02">Sep 2, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="87" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>87 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="users members licenses license seat price per user charge"
+										id="seats"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="seats-q"
+												aria-expanded="false"
+												aria-controls="seats-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>How exactly are seats counted?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div id="seats-a" role="region" aria-labelledby="seats-q" class="qa-q-panel">
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													By the people who signed in during the billing month.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Invitations don’t count. A member who never logs in is never charged
+													for, so inviting people generously costs nothing.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-15">Sep 15, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="96" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>96 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="po purchase order invoice terms net procurement pay"
+										id="purchase-order"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="purchase-order-q"
+												aria-expanded="false"
+												aria-controls="purchase-order-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Can we be invoiced against a purchase order?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="purchase-order-a"
+											role="region"
+											aria-labelledby="purchase-order-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes, on Pro and Max, with 30-day terms.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Send the PO number before the first invoice and it is printed on
+													every line from then on, which keeps payments from sitting
+													unmatched.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-11">Aug 11, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="33" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>33 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="limit overage rows quota exceed over"
+										id="row-limit"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="row-limit-q"
+												aria-expanded="false"
+												aria-controls="row-limit-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>What happens when we go past the row limit?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="row-limit-a"
+											role="region"
+											aria-labelledby="row-limit-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Nothing breaks. The extra rows show up as one line on the next
+													invoice.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Data keeps coming in, and the workspace owner gets an email on the
+													day it starts, not at the end of the month.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-07-24">Jul 24, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="41" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>41 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Access and roles: single-board viewers, SCIM, export rights and the change record. -->
+							<section
+								data-qa-topic="access"
+								data-qa-hue="6"
+								id="topic-access"
+								aria-labelledby="topic-access-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"
+										><i class="bi bi-person-badge"></i
+									></span>
+									<h2 id="topic-access-title" class="qa-topic-title">Access and roles</h2>
+									<span data-qa-topic-shown class="qa-topic-count">4 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="share guest client viewer read only restrict permission"
+										id="one-board"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="one-board-q"
+												aria-expanded="false"
+												aria-controls="one-board-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Can someone see one board and nothing else?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="one-board-a"
+											role="region"
+											aria-labelledby="one-board-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes. Share that one board with them as a Viewer.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													They see that board and its data, with no way to browse to anything
+													next to it and no workspace-wide search.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-28">Aug 28, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="58" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>58 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="sso okta azure entra identity provisioning deprovisioning directory"
+										id="scim"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="scim-q"
+												aria-expanded="false"
+												aria-controls="scim-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Do you support SCIM provisioning?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div id="scim-a" role="region" aria-labelledby="scim-q" class="qa-q-panel">
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes, on Max, for adding and removing people.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													A new hire gets a seat on the next sync, and someone who leaves
+													loses access in the same sync that marks them gone, so nobody has to
+													remember to do it by hand.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-10">Sep 10, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="74" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>74 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="download permission role restrict contractor external"
+										id="contractor"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="contractor-q"
+												aria-expanded="false"
+												aria-controls="contractor-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>How do I stop a contractor from exporting data?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="contractor-a"
+											role="region"
+											aria-labelledby="contractor-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Turn off the Export permission for their role.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Exporting is a permission, not a plan feature. With it off, the
+													download buttons disappear instead of showing up and then failing.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-06">Aug 6, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="37" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>37 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="audit history log changes compliance record"
+										id="audit-log"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="audit-log-q"
+												aria-expanded="false"
+												aria-controls="audit-log-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Is there a record of who changed what?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="audit-log-a"
+											role="region"
+											aria-labelledby="audit-log-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes. Every change to settings, roles and thresholds goes into the
+													audit log.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Each entry shows who made the change, the old value and the new one.
+													Max keeps the log for seven years; other plans keep two.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-06-30">Jun 30, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="45" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>45 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Data sources: warehouses, upload size, refresh timing and vanished columns. -->
+							<section
+								data-qa-topic="data"
+								data-qa-hue="2"
+								id="topic-data"
+								aria-labelledby="topic-data-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"><i class="bi bi-database"></i></span>
+									<h2 id="topic-data-title" class="qa-topic-title">Data sources</h2>
+									<span data-qa-topic-shown class="qa-topic-count">4 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="database connect postgres mysql bigquery snowflake redshift sql"
+										id="warehouses"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="warehouses-q"
+												aria-expanded="false"
+												aria-controls="warehouses-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Which warehouses can BillStack read directly?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="warehouses-a"
+											role="region"
+											aria-labelledby="warehouses-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Postgres, MySQL, BigQuery, Snowflake and Redshift.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Each connection uses a read-only role that you create, and BillStack
+													never writes anything to a connected warehouse.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-18">Sep 18, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="69" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>69 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="csv upload file size limit megabytes import excel"
+										id="upload-size"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="upload-size-q"
+												aria-expanded="false"
+												aria-controls="upload-size-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>How big can an uploaded file be?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="upload-size-a"
+											role="region"
+											aria-labelledby="upload-size-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">200 MB per file.</p>
+												<p data-qa-text class="qa-q-detail">
+													Match the columns once and BillStack reuses that on every later upload.
+													The first fifty rows are previewed, so a bad date format is caught
+													before anything is saved.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-03">Sep 3, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="81" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>81 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="sync update schedule frequency refresh stale old"
+										id="refresh"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="refresh-q"
+												aria-expanded="false"
+												aria-controls="refresh-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>How often does a connected source refresh?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="refresh-a"
+											role="region"
+											aria-labelledby="refresh-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Every hour on Basic and every fifteen minutes on Pro.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Max can also refresh on demand through the API, which is how most
+													teams tie a refresh to the end of their own nightly job.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-19">Aug 19, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="53" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>53 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="broken error column schema missing zero renamed"
+										id="missing-column"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="missing-column-q"
+												aria-expanded="false"
+												aria-controls="missing-column-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>What happens if a source column disappears?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="missing-column-a"
+											role="region"
+											aria-labelledby="missing-column-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													The board keeps its last good version and shows a banner naming the
+													missing column.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													It won’t quietly plot zeros, because a chart that silently reads
+													zero is worse than one that stops.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-07-14">Jul 14, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="26" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>26 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Alerts: per-team thresholds, where they go and why one fired twice. -->
+							<section
+								data-qa-topic="alerts"
+								data-qa-hue="5"
+								id="topic-alerts"
+								aria-labelledby="topic-alerts-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"><i class="bi bi-bell"></i></span>
+									<h2 id="topic-alerts-title" class="qa-topic-title">Alerts</h2>
+									<span data-qa-topic-shown class="qa-topic-count">3 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="threshold team department rule scope different"
+										id="per-team"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="per-team-q"
+												aria-expanded="false"
+												aria-controls="per-team-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Can a threshold be different for each team?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="per-team-a"
+											role="region"
+											aria-labelledby="per-team-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes. When two rules could fire, the narrower one wins.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													A rule can cover one board, one segment or the whole workspace. That
+													is how one workspace serves two departments with nothing in common.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-25">Aug 25, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="31" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>31 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="notification notify slack teams pagerduty webhook email channel"
+										id="channels"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="channels-q"
+												aria-expanded="false"
+												aria-controls="channels-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text">Where can an alert be sent?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="channels-a"
+											role="region"
+											aria-labelledby="channels-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Email, Slack, Microsoft Teams, PagerDuty or a webhook, and several
+													at once.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													If a delivery fails, it is retried for an hour and then written to
+													the rule’s own log.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-12">Sep 12, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="77" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>77 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="duplicate twice repeat noisy spam cooldown cool-down"
+										id="fired-twice"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="fired-twice-q"
+												aria-expanded="false"
+												aria-controls="fired-twice-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Why did the same alert fire twice?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="fired-twice-a"
+											role="region"
+											aria-labelledby="fired-twice-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													The number crossed the threshold, came back, then crossed again.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													That counts as two events, which is correct but noisy on a jumpy
+													metric. Set a cool-down on the rule and only the first of a run is
+													sent.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-01">Sep 1, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="48" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>48 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Exports: scheduled PDFs, their time zone and the size limit. -->
+							<section
+								data-qa-topic="exports"
+								data-qa-hue="8"
+								id="topic-exports"
+								aria-labelledby="topic-exports-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"
+										><i class="bi bi-file-earmark-arrow-down"></i
+									></span>
+									<h2 id="topic-exports-title" class="qa-topic-title">Exports</h2>
+									<span data-qa-topic-shown class="qa-topic-count">3 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="pdf report email schedule weekly monthly send"
+										id="scheduled-pdf"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="scheduled-pdf-q"
+												aria-expanded="false"
+												aria-controls="scheduled-pdf-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Can a board be emailed as a PDF on a schedule?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="scheduled-pdf-a"
+											role="region"
+											aria-labelledby="scheduled-pdf-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Yes, weekly or monthly, to people who don’t need a BillStack login.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													The PDF uses the filters the board had when you scheduled it, not
+													whatever filters it happens to have when it runs.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-07">Aug 7, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="44" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>44 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="timezone time zone schedule hour daylight"
+										id="time-zone"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="time-zone-q"
+												aria-expanded="false"
+												aria-controls="time-zone-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Which time zone does a scheduled export use?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="time-zone-a"
+											role="region"
+											aria-labelledby="time-zone-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Each recipient’s own, if they have a BillStack profile, and the
+													workspace’s otherwise.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													That is why one schedule can arrive an hour apart for two people on
+													the same list, and why it shifts with daylight saving time.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Basic</span
+														><span class="qa-plan">Pro</span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-06-24">Jun 24, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="19" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>19 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="export csv xlsx excel rows limit large big"
+										id="export-size"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="export-size-q"
+												aria-expanded="false"
+												aria-controls="export-size-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Is there a size limit on an export?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="export-size-a"
+											role="region"
+											aria-labelledby="export-size-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													A million rows for CSV and 50,000 for Excel.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Past either limit, the export is split into numbered parts that are
+													sent together, instead of failing at the end of a long run.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-07-08">Jul 8, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="35" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>35 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Mobile: the app, working offline and sign-outs on a network change. -->
+							<section
+								data-qa-topic="mobile"
+								data-qa-hue="4"
+								id="topic-mobile"
+								aria-labelledby="topic-mobile-title"
+								class="qa-topic"
+							>
+								<header class="qa-topic-head">
+									<span aria-hidden="true" class="qa-topic-icon"><i class="bi bi-phone"></i></span>
+									<h2 id="topic-mobile-title" class="qa-topic-title">Mobile</h2>
+									<span data-qa-topic-shown class="qa-topic-count">3 questions</span>
+								</header>
+								<div class="qa-topic-list">
+									<article
+										data-qa-q
+										data-qa-keywords="iphone android app install ios phone tablet store"
+										id="app"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="app-q"
+												aria-expanded="false"
+												aria-controls="app-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text">Is there an app to install?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div id="app-a" role="region" aria-labelledby="app-q" class="qa-q-panel">
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													No. BillStack runs in your phone’s browser and can be added to the home
+													screen.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													It works on screens as narrow as 360 pixels on iOS and Android,
+													which is one less thing for your IT team to roll out and keep
+													updated.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-05">Sep 5, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="62" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>62 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="offline airplane no signal internet connection"
+										id="offline"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="offline-q"
+												aria-expanded="false"
+												aria-controls="offline-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Does anything work without a connection?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="offline-a"
+											role="region"
+											aria-labelledby="offline-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Boards you opened in the last day stay readable for about four
+													hours.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Anything you acknowledge while offline is saved and sent as soon as
+													you are back online.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">All plans</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-08-15">Aug 15, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="28" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>28 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+									<article
+										data-qa-q
+										data-qa-keywords="logout logged out signed out session wifi network ip"
+										id="signed-out"
+										class="qa-q"
+									>
+										<h3 class="qa-q-head">
+											<button
+												id="signed-out-q"
+												aria-expanded="false"
+												aria-controls="signed-out-a"
+												type="button"
+												class="qa-q-toggle"
+											>
+												<span data-qa-text class="qa-q-text"
+													>Why am I signed out when my phone changes network?</span
+												><i aria-hidden="true" class="bi bi-chevron-down qa-q-chevron"></i>
+											</button>
+										</h3>
+										<div
+											id="signed-out-a"
+											role="region"
+											aria-labelledby="signed-out-q"
+											class="qa-q-panel"
+										>
+											<div class="qa-q-inner">
+												<p data-qa-text class="qa-q-short">
+													Max workspaces tie each session to an IP address by default.
+												</p>
+												<p data-qa-text class="qa-q-detail">
+													Switching from mobile data to office Wi-Fi ends the session. An
+													admin can turn this off for staff who move between networks all day.
+												</p>
+												<div class="qa-q-meta">
+													<span class="qa-q-plans"
+														><span class="visually-hidden">Applies to: </span
+														><span class="qa-plan">Max</span></span
+													>
+													<span class="qa-q-checked"
+														><i aria-hidden="true" class="bi bi-patch-check"></i> Checked
+														<time datetime="2026-09-20">Sep 20, 2026</time></span
+													>
+												</div>
+												<div data-qa-vote data-qa-helpful="39" class="qa-vote">
+													<span class="qa-vote-ask">Did this answer it?</span>
+													<button
+														data-qa-vote-yes
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-up"></i> Yes
+													</button>
+													<button
+														data-qa-vote-no
+														aria-pressed="false"
+														type="button"
+														class="qa-vote-btn"
+													>
+														<i aria-hidden="true" class="bi bi-hand-thumbs-down"></i> No
+													</button>
+													<span data-qa-vote-count class="qa-vote-count"
+														>39 people found this useful</span
+													>
+													<button data-qa-copy type="button" class="qa-vote-copy">
+														<i aria-hidden="true" class="bi bi-link-45deg"></i> Copy link
+													</button>
+												</div>
+											</div>
+										</div>
+									</article>
+								</div>
+							</section>
+
+							<!-- Takes the place of the answers when a search finds nothing. -->
+							<div data-qa-none class="qa-none" hidden>
+								<span aria-hidden="true" class="qa-none-icon"
+									><i class="bi bi-chat-square-dots"></i
+								></span>
+								<h2 class="qa-none-title">
+									Nobody has asked &ldquo;<span data-qa-none-term></span>&rdquo; yet
+								</h2>
+								<p class="qa-none-text">
+									Send it to the team. We read every question sent from this page, and the common ones
+									end up here.
+								</p>
+								<div class="qa-none-actions">
+									<button data-qa-ask data-qa-ask-from-search type="button" class="btn btn-primary">
+										<i aria-hidden="true" class="bi bi-send me-2"></i>Ask the team
+									</button>
+									<button data-qa-clear type="button" class="btn btn-outline-secondary">
+										Clear search
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Ask the team dialog. faq.js picks the topic, counts characters and
+       writes the reply estimate from the desk hours. -->
+		<div
+			id="faq-ask-modal"
+			role="dialog"
+			aria-labelledby="faq-ask-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade qa-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+				<div class="modal-content">
+					<form data-qa-ask-form id="faq-ask-form" class="qa-dialog-form" novalidate>
+						<div class="qa-dialog-head">
+							<span aria-hidden="true" class="qa-dialog-icon"
+								><i class="bi bi-chat-square-text"></i
+							></span>
+							<div>
+								<h2 id="faq-ask-title" class="qa-dialog-title">Ask the team</h2>
+								<p class="qa-dialog-sub">
+									Your question goes straight to the engineers on duty, and the answers on this page
+									are checked first.
+								</p>
+							</div>
+							<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+						</div>
+
+						<div class="qa-dialog-body">
+							<div class="qa-dialog-fields">
+								<fieldset class="qa-dialog-set">
+									<legend class="qa-dialog-label">What is it about?</legend>
+									<div class="basalt-choices qa-dialog-topics">
+										<label data-qa-hue="1" class="basalt-choice"
+											><input type="radio" name="topic" value="getting-started" /><i
+												aria-hidden="true"
+												class="bi bi-rocket-takeoff"
+											></i
+											><span>Getting started</span></label
+										>
+										<label data-qa-hue="3" class="basalt-choice"
+											><input type="radio" name="topic" value="billing" /><i
+												aria-hidden="true"
+												class="bi bi-credit-card"
+											></i
+											><span>Billing</span></label
+										>
+										<label data-qa-hue="6" class="basalt-choice"
+											><input type="radio" name="topic" value="access" /><i
+												aria-hidden="true"
+												class="bi bi-person-badge"
+											></i
+											><span>Access and roles</span></label
+										>
+										<label data-qa-hue="2" class="basalt-choice"
+											><input type="radio" name="topic" value="data" /><i
+												aria-hidden="true"
+												class="bi bi-database"
+											></i
+											><span>Data sources</span></label
+										>
+										<label data-qa-hue="5" class="basalt-choice"
+											><input type="radio" name="topic" value="alerts" /><i
+												aria-hidden="true"
+												class="bi bi-bell"
+											></i
+											><span>Alerts</span></label
+										>
+										<label data-qa-hue="8" class="basalt-choice"
+											><input type="radio" name="topic" value="exports" /><i
+												aria-hidden="true"
+												class="bi bi-file-earmark-arrow-down"
+											></i
+											><span>Exports</span></label
+										>
+										<label data-qa-hue="4" class="basalt-choice"
+											><input type="radio" name="topic" value="mobile" /><i
+												aria-hidden="true"
+												class="bi bi-phone"
+											></i
+											><span>Mobile</span></label
+										>
+										<label data-qa-hue="7" class="basalt-choice"
+											><input type="radio" name="topic" value="other" checked /><i
+												aria-hidden="true"
+												class="bi bi-three-dots"
+											></i
+											><span>Something else</span></label
+										>
+									</div>
+								</fieldset>
+
+								<div class="qa-dialog-set">
+									<label for="faq-ask-question" class="qa-dialog-label">Your question</label>
+									<textarea
+										data-qa-ask-question
+										id="faq-ask-question"
+										name="question"
+										placeholder="What are you trying to do, and what happened?"
+										class="form-control"
+										rows="3"
+										minlength="12"
+										maxlength="600"
+										required
+									></textarea>
+									<div class="qa-dialog-hint">
+										<span data-qa-ask-invalid class="invalid-feedback" hidden
+											>Add a few more words so the team can answer without asking back.</span
+										><span data-qa-ask-chars class="qa-dialog-chars">0 / 600</span>
+									</div>
+								</div>
+
+								<fieldset class="qa-dialog-set">
+									<legend class="qa-dialog-label">How much is it holding you up?</legend>
+									<div class="basalt-choices qa-dialog-urgency">
+										<label class="basalt-choice basalt-choice-success qa-choice"
+											><input type="radio" name="urgency" value="curious" /><i
+												aria-hidden="true"
+												class="bi bi-question-circle"
+											></i
+											><span>Just curious</span
+											><span class="basalt-choice-hint">No rush</span></label
+										>
+										<label class="basalt-choice basalt-choice-warning qa-choice"
+											><input type="radio" name="urgency" value="slowing" checked /><i
+												aria-hidden="true"
+												class="bi bi-hourglass-split"
+											></i
+											><span>Slowing me down</span
+											><span class="basalt-choice-hint">Today would help</span></label
+										>
+										<label class="basalt-choice basalt-choice-danger qa-choice"
+											><input type="radio" name="urgency" value="blocked" /><i
+												aria-hidden="true"
+												class="bi bi-sign-stop"
+											></i
+											><span>Blocking my work</span
+											><span class="basalt-choice-hint">I’m stuck</span></label
+										>
+									</div>
+								</fieldset>
+
+								<fieldset class="qa-dialog-set mb-0">
+									<legend class="qa-dialog-label">Where should we reply?</legend>
+									<div class="basalt-choices qa-dialog-reply">
+										<label class="basalt-choice qa-choice"
+											><input type="radio" name="reply" value="email" checked /><i
+												aria-hidden="true"
+												class="bi bi-envelope"
+											></i
+											><span>Email</span></label
+										>
+										<label data-qa-chat-choice class="basalt-choice qa-choice"
+											><input type="radio" name="reply" value="chat" /><i
+												aria-hidden="true"
+												class="bi bi-chat-dots"
+											></i
+											><span>Live chat</span
+											><span data-qa-chat-note class="basalt-choice-hint"
+												>While the team is in</span
+											></label
+										>
+									</div>
+									<div data-qa-ask-email-row class="qa-dialog-email">
+										<label for="faq-ask-email" class="visually-hidden">Email address</label>
+										<input
+											id="faq-ask-email"
+											type="email"
+											name="email"
+											value="admin@billstack.app"
+											autocomplete="email"
+											class="form-control"
+											required
+										/>
+										<div class="invalid-feedback">Enter an email address we can reply to.</div>
+									</div>
+								</fieldset>
+							</div>
+						</div>
+
+						<div class="qa-dialog-foot">
+							<p data-qa-eta aria-live="polite" class="qa-dialog-eta">
+								<i aria-hidden="true" class="bi bi-clock"></i>
+								<span>Expect a reply within about 2 hours</span>
+							</p>
+							<div class="qa-dialog-buttons">
+								<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+									Cancel
+								</button>
+								<button type="submit" class="btn btn-primary">
+									<i aria-hidden="true" class="bi bi-send me-2"></i>Send question
+								</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/faq.js" defer></script>
+	</body>
+
+</html>

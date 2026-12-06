@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Terms of Service · BillStack</title>
+		<meta name="description" content="The agreement between your company and Fieldline." />
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/alerts.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/datepicker.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/legal.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-legal-root class="container-fluid px-3 px-lg-4 py-4 legal-page">
+					<header data-basalt-hero-spot class="basalt-hero basalt-hero-spot basalt-hero-compact mb-4">
+						<div class="basalt-hero-body">
+							<span aria-hidden="true" class="basalt-hero-icon"
+								><i class="bi bi-file-earmark-text"></i
+							></span>
+							<h1 class="basalt-hero-title">Terms of Service</h1>
+							<p class="basalt-hero-desc">The agreement between your company and Fieldline.</p>
+						</div>
+						<div class="basalt-hero-actions">
+							<button data-legal-print type="button" class="btn btn-outline-secondary btn-sm">
+								<i aria-hidden="true" class="bi bi-printer me-1"></i>Print
+							</button>
+							<button data-legal-edit type="button" class="btn btn-primary btn-sm">
+								<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit
+							</button>
+							<button data-legal-cancel type="button" class="btn btn-outline-secondary btn-sm" hidden>
+								Cancel
+							</button>
+							<button data-legal-publish type="button" class="btn btn-primary btn-sm" hidden>
+								Publish
+							</button>
+						</div>
+						<dl class="basalt-hero-figures">
+							<div class="basalt-hero-figure">
+								<dt class="basalt-hero-label">last updated</dt>
+								<dd data-legal-updated class="basalt-hero-value">
+									<time datetime="2026-09-14">Sep 14, 2026</time>
+								</dd>
+							</div>
+							<div class="basalt-hero-figure">
+								<dt class="basalt-hero-label">takes effect</dt>
+								<dd data-legal-effect class="basalt-hero-value">
+									<time datetime="2026-10-01">Oct 1, 2026</time>
+								</dd>
+							</div>
+							<div class="basalt-hero-figure">
+								<dt class="basalt-hero-label">reading time</dt>
+								<dd data-legal-read class="basalt-hero-value">10 min</dd>
+							</div>
+						</dl>
+					</header>
+
+					<div role="note" class="alert alert-warning basalt-alert legal-sample">
+						<span aria-hidden="true" class="basalt-alert-icon"><i class="bi bi-pencil-square"></i></span>
+						<div class="basalt-alert-body">
+							<p class="basalt-alert-title">Sample text</p>
+							<p class="basalt-alert-text">
+								These terms are placeholder copy for the Fieldline demo. Replace them with your own, and
+								have a lawyer read them before you publish.
+							</p>
+						</div>
+					</div>
+
+					<div class="legal-layout">
+						<nav aria-labelledby="legal-toc-title" class="card basalt-box legal-toc">
+							<div class="card-body">
+								<h2 id="legal-toc-title" class="legal-toc-title">On this page</h2>
+								<ol data-legal-toc class="legal-toc-list">
+									<li><a href="#agreeing">Agreeing to these terms</a></li>
+									<li><a href="#your-account">Your account</a></li>
+									<li><a href="#plans-and-billing">Plans and billing</a></li>
+									<li><a href="#free-and-trials">Free plan and trials</a></li>
+									<li><a href="#fair-use">Using Fieldline fairly</a></li>
+									<li><a href="#your-content">Your content</a></li>
+									<li><a href="#our-service">Our service</a></li>
+									<li><a href="#other-services">Other services</a></li>
+									<li><a href="#canceling">Canceling</a></li>
+									<li><a href="#warranties">Warranties</a></li>
+									<li><a href="#liability">Limits on liability</a></li>
+									<li><a href="#disputes">Disputes</a></li>
+									<li><a href="#changes">Changes to these terms</a></li>
+									<li><a href="#contact">Contact us</a></li>
+								</ol>
+							</div>
+						</nav>
+
+						<article aria-label="Terms of Service" class="card basalt-box legal-doc">
+							<div
+								data-legal-toolbar
+								role="toolbar"
+								aria-label="Formatting"
+								aria-controls="legal-prose"
+								class="legal-toolbar"
+								hidden
+							>
+								<button
+									data-legal-cmd="bold"
+									aria-pressed="false"
+									aria-label="Bold"
+									type="button"
+									class="legal-tool"
+									title="Bold"
+								>
+									<i aria-hidden="true" class="bi bi-type-bold"></i>
+								</button>
+								<button
+									data-legal-cmd="italic"
+									aria-pressed="false"
+									aria-label="Italic"
+									type="button"
+									class="legal-tool"
+									title="Italic"
+								>
+									<i aria-hidden="true" class="bi bi-type-italic"></i>
+								</button>
+								<button
+									data-legal-cmd="insertUnorderedList"
+									aria-pressed="false"
+									aria-label="Bulleted list"
+									type="button"
+									class="legal-tool"
+									title="Bulleted list"
+								>
+									<i aria-hidden="true" class="bi bi-list-ul"></i>
+								</button>
+								<span aria-hidden="true" class="legal-toolbar-sep"></span>
+								<button
+									data-legal-cmd="undo"
+									aria-label="Undo"
+									type="button"
+									class="legal-tool"
+									title="Undo"
+								>
+									<i aria-hidden="true" class="bi bi-arrow-counterclockwise"></i>
+								</button>
+								<button
+									data-legal-cmd="redo"
+									aria-label="Redo"
+									type="button"
+									class="legal-tool"
+									title="Redo"
+								>
+									<i aria-hidden="true" class="bi bi-arrow-clockwise"></i>
+								</button>
+								<span aria-hidden="true" class="legal-toolbar-spacer"></span>
+								<button data-legal-add type="button" class="legal-tool legal-tool-text">
+									<i aria-hidden="true" class="bi bi-plus-lg"></i>Add section
+								</button>
+							</div>
+							<div class="card-body">
+								<div data-legal-prose id="legal-prose" class="legal-prose">
+									<p class="legal-lede">
+										These terms cover your use of Fieldline, the scheduling software for teams that
+										work on site. We have kept them as short and plain as we can. Please read them
+										before you sign up, and ask us if anything is unclear.
+									</p>
+
+									<section id="agreeing" aria-labelledby="agreeing-h">
+										<h2 id="agreeing-h">1. Agreeing to these terms</h2>
+										<p>
+											"Fieldline", "we" and "us" mean Fieldline, Inc. of Boulder, Colorado. "You"
+											means the company that signs up, and the person signing up on its behalf,
+											who confirms they are allowed to do so.
+										</p>
+										<p>
+											By creating an account or using Fieldline, you agree to these terms and to
+											our <a href="privacy-policy.html">Privacy Policy</a>. If your company has
+											signed a separate order form with us, the order form wins where the two
+											disagree.
+										</p>
+									</section>
+
+									<section id="your-account" aria-labelledby="your-account-h">
+										<h2 id="your-account-h">2. Your account</h2>
+										<p>
+											You need to be at least 18 to open an account. Give us true details and keep
+											them up to date, especially the email we send bills and notices to.
+										</p>
+										<p>
+											You are responsible for everyone you invite to your account and for what
+											they do in it. Keep passwords private, turn on two-step sign-in, and tell us
+											right away if you think someone has gotten in who shouldn't have.
+										</p>
+									</section>
+
+									<section id="plans-and-billing" aria-labelledby="plans-and-billing-h">
+										<h2 id="plans-and-billing-h">3. Plans and billing</h2>
+										<p>
+											Fieldline comes in four plans: Free, Basic, Pro and Max. Paid plans are
+											charged per person on your team, each month or each year. A yearly plan
+											costs the same as ten months.
+										</p>
+										<ul>
+											<li>
+												We charge your card at the start of each billing period, and plans renew
+												on their own until you cancel.
+											</li>
+											<li>
+												When you add people partway through a period, we charge for the days
+												left. When you remove people, the lower price starts at your next bill.
+											</li>
+											<li>
+												Prices don't include sales tax, which we add where the law requires it.
+											</li>
+											<li>
+												If a payment fails, we try again over 14 days and email you each time.
+												After that we may pause the account until the bill is paid. Your data
+												stays safe while it is paused.
+											</li>
+										</ul>
+										<p>
+											We may change our prices. If we do, we tell you at least 30 days before your
+											next bill, and the new price only applies from then on.
+										</p>
+									</section>
+
+									<section id="free-and-trials" aria-labelledby="free-and-trials-h">
+										<h2 id="free-and-trials-h">4. Free plan and trials</h2>
+										<p>
+											The Free plan is for up to 3 people and 100 visits a month, without add-ons.
+											It has no end date, but we may change its limits with 30 days' notice.
+										</p>
+										<p>
+											Paid plans come with a 14-day trial. We don't ask for a card to start one.
+											When the trial ends, your account moves to the Free plan unless you choose a
+											paid plan.
+										</p>
+									</section>
+
+									<section id="fair-use" aria-labelledby="fair-use-h">
+										<h2 id="fair-use-h">5. Using Fieldline fairly</h2>
+										<p>Please don't use Fieldline to:</p>
+										<ul>
+											<li>break the law, or help someone else break it;</li>
+											<li>
+												send text messages or emails to people who haven't agreed to hear from
+												you;
+											</li>
+											<li>
+												upload anything harmful, such as viruses, or anything you don't have the
+												right to share;
+											</li>
+											<li>try to get into accounts or parts of the system that aren't yours;</li>
+											<li>copy Fieldline, resell it, or overload it on purpose.</li>
+										</ul>
+										<p>
+											If an account breaks these rules, we may pause it. Unless the problem is
+											urgent, we will contact you first and give you a chance to fix it.
+										</p>
+									</section>
+
+									<section id="your-content" aria-labelledby="your-content-h">
+										<h2 id="your-content-h">6. Your content</h2>
+										<p>
+											Everything you and your team put into Fieldline, such as schedules, customer
+											details, notes and photos, stays yours. You give us permission to store it,
+											show it to the people you choose and process it as needed to run the
+											service, and for no other reason.
+										</p>
+										<p>
+											You can export your data at any time from the app, as a spreadsheet or a
+											full archive.
+										</p>
+									</section>
+
+									<section id="our-service" aria-labelledby="our-service-h">
+										<h2 id="our-service-h">7. Our service</h2>
+										<p>
+											Fieldline, its name, logo and software belong to us. We give you the right
+											to use it while your account is open and you follow these terms.
+										</p>
+										<p>
+											We are always improving Fieldline, so features will change. We won't remove
+											a main feature of a paid plan during a period you have already paid for. We
+											aim to keep Fieldline up 99.9% of the time each month, and Max plans get
+											service credits if we fall short. Planned maintenance happens at night, US
+											time, and is announced on our status page.
+										</p>
+									</section>
+
+									<section id="other-services" aria-labelledby="other-services-h">
+										<h2 id="other-services-h">8. Other services</h2>
+										<p>
+											You can connect Fieldline to other tools, like your calendar or accounting
+											software. Those tools have their own terms, and we are not responsible for
+											how they work. When you connect one, you allow us to send it the data needed
+											for the connection.
+										</p>
+									</section>
+
+									<section id="canceling" aria-labelledby="canceling-h">
+										<h2 id="canceling-h">9. Canceling</h2>
+										<p>
+											You can cancel at any time under My Account. Your plan stays active until
+											the end of the period you paid for, and we don't charge again. We don't
+											refund partial months, except where the law says we must.
+										</p>
+										<p>
+											After an account closes, you have 30 days to export your data. Then we
+											delete it, as our Privacy Policy explains.
+										</p>
+										<p>
+											We can close an account with 30 days' notice, or right away if it seriously
+											breaks these terms. If we close an account for any other reason, we refund
+											the unused part of a paid period.
+										</p>
+									</section>
+
+									<section id="warranties" aria-labelledby="warranties-h">
+										<h2 id="warranties-h">10. Warranties</h2>
+										<p>
+											We work hard to make Fieldline reliable, but we provide it "as is". To the
+											extent the law allows, we don't promise that it will never have errors or
+											interruptions, or that it suits every business need.
+										</p>
+									</section>
+
+									<section id="liability" aria-labelledby="liability-h">
+										<h2 id="liability-h">11. Limits on liability</h2>
+										<p>
+											To the extent the law allows, neither of us is responsible to the other for
+											indirect losses, such as lost profits or lost business. Our total
+											responsibility for any claim is limited to what you paid us in the 12 months
+											before the claim arose.
+										</p>
+										<p>
+											These limits don't apply to the things the law won't let anyone limit, such
+											as fraud.
+										</p>
+									</section>
+
+									<section id="disputes" aria-labelledby="disputes-h">
+										<h2 id="disputes-h">12. Disputes</h2>
+										<p>
+											If you have a problem with us, please talk to us first; most things can be
+											worked out by email. If we can't agree within 60 days, either of us may take
+											the dispute to the state or federal courts in Boulder, Colorado. These terms
+											follow the laws of Colorado.
+										</p>
+									</section>
+
+									<section id="changes" aria-labelledby="changes-h">
+										<h2 id="changes-h">13. Changes to these terms</h2>
+										<p>
+											We may update these terms as Fieldline and the law change. When we do, we
+											update the date at the top of the page. For important changes, we email
+											account owners at least 30 days before they take effect. If you keep using
+											Fieldline after that, the new terms apply.
+										</p>
+									</section>
+
+									<section id="contact" aria-labelledby="contact-h">
+										<h2 id="contact-h">14. Contact us</h2>
+										<p>Questions about these terms go to:</p>
+										<address class="legal-address">
+											Fieldline, Inc., Attn: Legal<br />
+											1600 Larimer Street, Suite 300<br />
+											Boulder, CO 80202, United States<br />
+											<a href="mailto:legal@fieldline.app">legal@fieldline.app</a>
+										</address>
+									</section>
+
+									<p class="legal-top" contenteditable="false">
+										<a data-legal-top href="#basalt-stage"
+											><i aria-hidden="true" class="bi bi-arrow-up me-1"></i>Back to top</a
+										>
+									</p>
+								</div>
+							</div>
+						</article>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Publish -->
+		<div
+			id="legal-publish"
+			role="dialog"
+			aria-labelledby="legal-publish-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade legal-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-legal-publish-form class="modal-content" novalidate>
+					<div class="modal-header">
+						<div>
+							<h2 id="legal-publish-title" class="modal-title legal-dialog-title">
+								Publish the new terms
+							</h2>
+							<p class="legal-dialog-sub">
+								The new text goes live now. The old one applies until the day it takes effect.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="modal-body legal-dialog-body">
+						<div>
+							<label for="legal-effect" class="form-label">Takes effect</label>
+							<div
+								data-basalt-datepicker
+								data-min="2026-10-09"
+								data-today="2026-10-09"
+								data-legal-effect-pick
+								class="basalt-datepicker"
+							>
+								<div class="input-group">
+									<input
+										id="legal-effect"
+										aria-describedby="legal-effect-hint"
+										type="text"
+										placeholder="Pick a day"
+										autocomplete="off"
+										class="form-control"
+									/>
+									<button
+										aria-label="Open calendar"
+										type="button"
+										class="btn btn-outline-secondary basalt-datepicker-btn"
+									>
+										<i aria-hidden="true" class="bi bi-calendar3"></i>
+									</button>
+								</div>
+								<input type="hidden" name="effect" value="2026-11-08" />
+							</div>
+							<p id="legal-effect-hint" class="form-text mb-0">
+								For a change that matters, give people at least 30 days.
+							</p>
+						</div>
+						<div class="form-check form-switch">
+							<input
+								data-legal-notify
+								id="legal-notify"
+								role="switch"
+								type="checkbox"
+								class="form-check-input"
+								checked
+							/>
+							<label for="legal-notify" class="form-check-label"
+								>Email account owners about the change</label
+							>
+						</div>
+						<div data-legal-note-wrap>
+							<label for="legal-note" class="form-label"
+								>What changed <span class="legal-dialog-optional">(optional)</span></label
+							>
+							<textarea
+								data-legal-note
+								id="legal-note"
+								placeholder="e.g. We added a section on how long we keep sign-in records."
+								class="form-control"
+								rows="3"
+							></textarea>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+							Keep editing
+						</button>
+						<button type="submit" class="btn btn-primary">Publish</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/datepicker.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/legal.js" defer></script>
+	</body>
+
+</html>

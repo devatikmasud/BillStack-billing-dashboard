@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>2FA · BillStack</title>
+		<meta name="description" content="Type the six digits from an authenticator app to finish logging in." />
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/sign-in.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc signin-body signin-body-daylight">
+		<div class="signin-page">
+			<div data-signin-sky class="signin-sky">
+				<div aria-hidden="true" class="signin-sky-art">
+					<i class="signin-sky-stars"></i>
+					<i class="signin-sky-stars signin-sky-stars-b"></i>
+					<i class="signin-sky-sun"></i>
+					<i class="signin-sky-clouds"></i>
+					<svg aria-hidden="true" class="signin-sky-hills" viewBox="0 0 1440 230" preserveAspectRatio="none">
+						<path
+							d="M0 120 C160 60 300 90 440 70 S720 20 880 60 S1180 110 1300 70 S1420 60 1440 70 V230 H0Z"
+							class="signin-hill-back"
+						/>
+						<path
+							d="M0 160 C180 120 320 150 520 125 S820 100 980 135 S1260 170 1440 130 V230 H0Z"
+							class="signin-hill-mid"
+						/>
+						<path
+							d="M0 200 C240 170 480 190 720 182 S1200 170 1440 196 V230 H0Z"
+							class="signin-hill-front"
+						/>
+					</svg>
+				</div>
+				<header class="signin-top">
+					<a aria-label="Go to the BillStack dashboard" href="index.html" class="signin-brand"
+						><svg aria-hidden="true" viewBox="0 0 32 32">
+							<path
+								d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+							/></svg
+						><span>BillStack</span
+						></a
+					>
+					<button
+						data-basalt-chrome="mode"
+						aria-label="Toggle theme"
+						type="button"
+						class="signin-theme-toggle"
+					>
+						<i class="bi bi-moon"></i>
+						<i class="bi bi-brightness-high"></i>
+					</button>
+				</header>
+				<section aria-label="About this step" class="signin-intro">
+					<p data-signin-clock class="signin-eyebrow">Two-factor code</p>
+					<h1 class="signin-title">Enter your code.</h1>
+					<p class="signin-lead">
+						Open your authenticator app and type the six digits it shows for
+						<span class="signin-address">admin@billstack.app</span>
+					</p>
+				</section>
+			</div>
+
+			<main class="signin-main signin-main-narrow">
+				<div class="signin-stack">
+					<!-- Six boxes for the authenticator code beside the verify button. -->
+					<div data-signin-code-part class="signin-row signin-row-otp">
+						<div
+							data-signin-otp
+							data-signin-otp-submit="#two-fa-verify"
+							data-signin-otp-redirect="index.html"
+							role="group"
+							aria-label="Six-digit code from your authenticator app"
+							class="signin-otp"
+						>
+							<input aria-label="Number 1 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 2 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 3 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 4 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 5 of 6" type="text" class="signin-otp-input" />
+							<input aria-label="Number 6 of 6" type="text" class="signin-otp-input" />
+						</div>
+						<div class="signin-row-go">
+							<button
+								data-busy-label="Checking the code…"
+								id="two-fa-verify"
+								type="button"
+								class="signin-btn"
+								disabled
+							>
+								<span>Verify</span><i class="bi bi-arrow-right"></i>
+							</button>
+						</div>
+					</div>
+					<!-- A one-time backup code instead, for when the app is out of reach. -->
+					<form data-signin-backup data-signin-otp-redirect="index.html" class="signin-row" novalidate hidden>
+						<div class="signin-field">
+							<div class="signin-label"><label for="two-fa-backup">Backup code</label></div>
+							<div class="signin-box">
+								<input
+									id="two-fa-backup"
+									type="text"
+									name="backup"
+									placeholder="XXXX-XXXX"
+									maxlength="9"
+									autocomplete="one-time-code"
+									spellcheck="false"
+									class="form-control"
+									required
+								/>
+							</div>
+							<div class="invalid-feedback">
+								Backup codes are eight letters and digits, like 7KQ2-M9XD.
+							</div>
+						</div>
+						<div class="signin-row-go">
+							<button type="submit" class="signin-btn">
+								<span>Verify</span><i aria-hidden="true" class="bi bi-arrow-right"></i>
+							</button>
+						</div>
+					</form>
+					<!-- A fresh code after the countdown, or a backup code instead. -->
+					<div class="signin-links">
+						<span class="signin-resend"
+							><span data-signin-resend-timer-target>Another code in 45s</span> &middot;
+							<button
+								data-signin-resend="45"
+								data-signin-resend-timer="[data-signin-resend-timer-target]"
+								type="button"
+								disabled
+							>
+								Send a new code
+							</button></span
+						>
+						<button data-signin-backup-toggle aria-expanded="false" type="button">
+							<i aria-hidden="true" class="bi bi-key"></i><span>Use a backup code</span>
+						</button>
+					</div>
+				</div>
+			</main>
+
+			<footer class="signin-foot">
+				<a href="sign-in.html">Back to sign in</a><span class="signin-foot-sep">&middot;</span>Demo: any six
+				digits except a repeat or a run, like 111111 or 123456
+			</footer>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/sign-in.js" defer></script>
+	</body>
+
+</html>

@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>My Profile · BillStack</title>
+		<meta name="description" content="How people at Fieldline see you, and when they can reach you." />
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/profile-page.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-mine-page class="container-fluid px-3 px-lg-4 py-4 mine-shell">
+					<!-- The title, who can see this page, and a button that copies its link. -->
+					<div class="mine-head">
+						<div>
+							<h1 class="h3 mb-1">My profile</h1>
+							<p class="text-body-secondary mb-0">
+								How people at Fieldline see you, and when they can reach you.
+							</p>
+						</div>
+						<div class="mine-head-actions">
+							<span class="mine-head-visibility"
+								><i aria-hidden="true" class="bi bi-eye"></i>Visible to all 38 staff</span
+							>
+							<button data-mine-share type="button" class="btn btn-sm btn-outline-secondary text-nowrap">
+								<i aria-hidden="true" class="bi bi-link-45deg me-1"></i>Copy link
+							</button>
+						</div>
+					</div>
+
+					<!-- The hero card: avatar, name, role and a few facts. Edit swaps them
+             for the form below it. -->
+					<section data-mine-section="identity" aria-labelledby="mine-name" class="mine-hero">
+						<div aria-hidden="true" class="mine-hero-band"></div>
+						<div class="mine-hero-main">
+							<div data-mine-avatar class="mine-avatar is-brand">
+								<div class="mine-avatar-face">
+									<img
+										data-mine-photo
+										src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+										alt=""
+										hidden
+									/>
+									<span data-mine-initials>AM</span>
+								</div>
+								<span data-mine-status-dot class="mine-avatar-dot"></span>
+							</div>
+
+							<div data-mine-view="identity" class="mine-hero-who">
+								<h2 id="mine-name" class="mine-hero-name">
+									<span data-mine-field="name">Atik Masud</span
+									><span data-mine-field="pronouns" class="mine-hero-pronouns">he/him</span>
+								</h2>
+								<p class="mine-hero-role">
+									<span data-mine-field="title">Administrator</span
+									><span aria-hidden="true" class="mine-hero-sep">&middot;</span
+									><span data-mine-field="team">Engineering</span
+									><span class="mine-hero-access"
+										><i aria-hidden="true" class="bi bi-shield-check"></i>Administrator</span
+									>
+								</p>
+								<ul class="mine-hero-facts">
+									<li>
+										<i aria-hidden="true" class="bi bi-geo-alt"></i
+										><span data-mine-field="location">Eugene, Oregon</span>
+									</li>
+									<li>
+										<i aria-hidden="true" class="bi bi-clock"></i
+										><span data-mine-localtime>Pacific Time</span>
+									</li>
+									<li>
+										<i aria-hidden="true" class="bi bi-calendar-check"></i>At Fieldline since Feb
+										2018
+									</li>
+									<li><i aria-hidden="true" class="bi bi-people"></i>Leads 14 people</li>
+								</ul>
+							</div>
+							<div data-mine-view="identity" class="mine-hero-actions">
+								<button
+									data-mine-edit="identity"
+									aria-expanded="false"
+									aria-controls="mine-identity-form"
+									type="button"
+									class="btn btn-sm btn-outline-secondary text-nowrap"
+								>
+									<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit profile
+								</button>
+							</div>
+
+							<form
+								data-mine-form="identity"
+								id="mine-identity-form"
+								aria-label="Edit profile"
+								class="mine-form mine-hero-form"
+								novalidate
+								hidden
+							>
+								<div class="mine-photo">
+									<div class="mine-photo-actions">
+										<button
+											data-mine-photo-pick
+											type="button"
+											class="btn btn-sm btn-outline-secondary text-nowrap"
+										>
+											<i aria-hidden="true" class="bi bi-upload me-1"></i>Upload photo
+										</button>
+										<button
+											data-mine-photo-remove
+											type="button"
+											class="btn btn-sm btn-outline-secondary text-nowrap"
+											hidden
+										>
+											Remove
+										</button>
+										<input
+											data-mine-photo-input
+											aria-hidden="true"
+											type="file"
+											accept="image/*"
+											tabindex="-1"
+											class="d-none"
+										/>
+									</div>
+									<fieldset class="mine-photo-colors">
+										<legend class="mine-form-label">Initials color</legend>
+										<div class="mine-swatches">
+											<label class="mine-swatch is-brand is-tone-primary"
+												><input
+													aria-label="Brand"
+													type="radio"
+													name="color"
+													value="brand"
+												/><span data-mine-swatch>AM</span></label
+											>
+											<label class="mine-swatch is-tone-accent"
+												><input
+													aria-label="Accent"
+													type="radio"
+													name="color"
+													value="accent"
+												/><span data-mine-swatch>AM</span></label
+											>
+											<label class="mine-swatch is-tone-success"
+												><input
+													aria-label="Green"
+													type="radio"
+													name="color"
+													value="success"
+												/><span data-mine-swatch>AM</span></label
+											>
+											<label class="mine-swatch is-tone-warning"
+												><input
+													aria-label="Amber"
+													type="radio"
+													name="color"
+													value="warning"
+												/><span data-mine-swatch>AM</span></label
+											>
+											<label class="mine-swatch is-tone-danger"
+												><input
+													aria-label="Red"
+													type="radio"
+													name="color"
+													value="danger"
+												/><span data-mine-swatch>AM</span></label
+											>
+										</div>
+									</fieldset>
+								</div>
+								<div class="mine-form-grid">
+									<div class="mine-field">
+										<label for="mine-edit-name" class="mine-form-label">Name</label>
+										<input
+											data-dm-required="People need a name to find you by."
+											id="mine-edit-name"
+											type="text"
+											name="name"
+											autocomplete="name"
+											class="form-control"
+											maxlength="40"
+											required
+										/>
+										<div
+											data-feedback-for="name"
+											id="mine-edit-name-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-pronouns" class="mine-form-label"
+											>Pronouns <span class="mine-form-optional">Optional</span></label
+										>
+										<input
+											id="mine-edit-pronouns"
+											type="text"
+											name="pronouns"
+											placeholder="she/her"
+											autocomplete="off"
+											class="form-control"
+											maxlength="16"
+											list="mine-pronoun-list"
+										/>
+										<datalist id="mine-pronoun-list">
+											<option value="she/her"></option>
+											<option value="he/him"></option>
+											<option value="they/them"></option>
+										</datalist>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-title" class="mine-form-label">Job title</label>
+										<input
+											data-dm-required="Add the title people know you by."
+											id="mine-edit-title"
+											type="text"
+											name="title"
+											autocomplete="organization-title"
+											class="form-control"
+											maxlength="48"
+											required
+										/>
+										<div
+											data-feedback-for="title"
+											id="mine-edit-title-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-team" class="mine-form-label">Team</label>
+										<select id="mine-edit-team" name="team" class="form-select">
+											<option>Engineering</option>
+											<option>Product</option>
+											<option>Scheduling</option>
+											<option>Operations</option>
+											<option>Customer Success</option>
+											<option>Finance</option>
+										</select>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-location" class="mine-form-label"
+											>Location <span class="mine-form-optional">Optional</span></label
+										>
+										<input
+											id="mine-edit-location"
+											type="text"
+											name="location"
+											placeholder="City, state or country"
+											class="form-control"
+											maxlength="40"
+										/>
+									</div>
+								</div>
+								<div class="mine-form-foot">
+									<button
+										data-mine-cancel
+										type="button"
+										class="btn btn-sm btn-outline-secondary text-nowrap"
+									>
+										Cancel
+									</button>
+									<button type="submit" class="btn btn-sm btn-primary text-nowrap">
+										<i aria-hidden="true" class="bi bi-check2 me-1"></i>Save profile
+									</button>
+								</div>
+							</form>
+						</div>
+
+						<!-- The status line, or a prompt to set one when none is set, and its form. -->
+						<div data-mine-section="status" class="mine-hero-status">
+							<button
+								data-mine-view="status"
+								data-mine-edit="status"
+								data-mine-status
+								aria-expanded="false"
+								aria-controls="mine-status-form"
+								type="button"
+								class="mine-status is-tone-primary"
+							>
+								<span aria-hidden="true" class="mine-status-icon"
+									><i data-mine-status-icon class="bi bi-headphones"></i
+								></span>
+								<span class="mine-status-text">
+									<strong data-mine-status-label>Focusing</strong>
+									<span data-mine-status-message
+										>Heads down on the schedule board release until Friday. Chat reaches me
+										fastest.</span
+									>
+								</span>
+								<span class="mine-status-edit"
+									><i aria-hidden="true" class="bi bi-pencil"></i
+									><span>Change<span class="visually-hidden"> status</span></span></span
+								>
+							</button>
+							<button
+								data-mine-view="status"
+								data-mine-edit="status"
+								data-mine-status-add
+								aria-expanded="false"
+								aria-controls="mine-status-form"
+								type="button"
+								class="mine-status-add"
+								hidden
+							>
+								<i aria-hidden="true" class="bi bi-plus-circle"></i>Set a status
+							</button>
+
+							<form
+								data-mine-form="status"
+								id="mine-status-form"
+								aria-label="Set your status"
+								class="mine-form mine-status-form"
+								novalidate
+								hidden
+							>
+								<fieldset class="mine-field">
+									<legend class="mine-form-label">Right now I am</legend>
+									<div data-mine-status-kinds class="basalt-choices mine-choices"></div>
+								</fieldset>
+								<div class="mine-field">
+									<label for="mine-status-message" class="mine-form-label"
+										>Note <span class="mine-form-optional">Optional</span></label
+									>
+									<input
+										id="mine-status-message"
+										aria-describedby="mine-status-count"
+										type="text"
+										name="message"
+										autocomplete="off"
+										class="form-control"
+										maxlength="80"
+									/>
+									<div class="mine-form-hint">
+										<span>Say when you will reply, or who to ask instead.</span
+										><span data-mine-status-count id="mine-status-count">0 / 80</span>
+									</div>
+								</div>
+								<fieldset class="mine-field">
+									<legend class="mine-form-label">Clear it</legend>
+									<div
+										data-mine-status-clear
+										class="basalt-choices basalt-choices-compact mine-choices"
+									></div>
+								</fieldset>
+								<div class="mine-form-foot">
+									<button
+										data-mine-status-reset
+										type="button"
+										class="btn btn-sm btn-outline-secondary text-nowrap me-auto"
+									>
+										Clear status
+									</button>
+									<button
+										data-mine-cancel
+										type="button"
+										class="btn btn-sm btn-outline-secondary text-nowrap"
+									>
+										Cancel
+									</button>
+									<button type="submit" class="btn btn-sm btn-primary text-nowrap">
+										<i aria-hidden="true" class="bi bi-check2 me-1"></i>Set status
+									</button>
+								</div>
+							</form>
+						</div>
+					</section>
+
+					<!-- Three boxes that each turn into a form where they stand. -->
+					<div class="row g-4 mine-trio">
+						<!-- A short bio and the topics people can ask about. -->
+						<div class="col-12 col-xxl-4">
+							<section data-mine-section="about" aria-labelledby="mine-about-title" class="mine-box">
+								<header class="mine-box-head">
+									<h2 id="mine-about-title" class="mine-box-title">About</h2>
+									<button
+										data-mine-edit="about"
+										aria-expanded="false"
+										aria-controls="mine-about-form"
+										type="button"
+										class="btn btn-sm btn-outline-secondary text-nowrap"
+									>
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit<span
+											class="visually-hidden"
+										>
+											about</span
+										>
+									</button>
+								</header>
+								<div data-mine-view="about" class="mine-box-body">
+									<p data-mine-field="bio" class="mine-about-bio">
+										I look after engineering at Fieldline: the scheduling engine, the schedule board
+										and the mobile app our customers use on site. Ask me about anything that touches
+										the schedule.
+									</p>
+									<ul data-mine-skills aria-label="Topics" class="mine-skills">
+										<li class="mine-skill">Scheduling engine</li>
+										<li class="mine-skill">Travel planning</li>
+										<li class="mine-skill">Mobile app</li>
+										<li class="mine-skill">Incident response</li>
+										<li class="mine-skill">Hiring</li>
+									</ul>
+								</div>
+								<form
+									data-mine-form="about"
+									id="mine-about-form"
+									aria-label="Edit about"
+									class="mine-form mine-box-body"
+									novalidate
+									hidden
+								>
+									<div class="mine-field">
+										<label for="mine-edit-bio" class="mine-form-label">About you</label>
+										<textarea
+											data-dm-required="Write a line or two so people know what to ask you about."
+											id="mine-edit-bio"
+											aria-describedby="mine-bio-count"
+											name="bio"
+											placeholder="What you look after, and what people should come to you for"
+											class="form-control"
+											rows="4"
+											maxlength="320"
+											required
+										></textarea>
+										<div
+											data-feedback-for="bio"
+											id="mine-edit-bio-error"
+											class="invalid-feedback"
+										></div>
+										<div class="mine-form-hint">
+											<span>Two short sentences read best.</span
+											><span data-mine-bio-count id="mine-bio-count">0 / 320</span>
+										</div>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-skill" class="mine-form-label">Topics</label>
+										<div
+											data-basalt-tags
+											data-max="8"
+											data-full-placeholder="That is the limit"
+											data-mine-chip-input
+											class="basalt-tags mine-tags"
+										>
+											<input
+												id="mine-edit-skill"
+												type="text"
+												placeholder="Add a topic and press Enter"
+												autocomplete="off"
+												class="basalt-tags-input"
+												maxlength="28"
+											/>
+										</div>
+										<div class="mine-form-hint">
+											<span>Up to 8 topics.</span><span data-basalt-tags-count></span>
+										</div>
+									</div>
+									<div class="mine-form-foot">
+										<button
+											data-mine-cancel
+											type="button"
+											class="btn btn-sm btn-outline-secondary text-nowrap"
+										>
+											Cancel
+										</button>
+										<button type="submit" class="btn btn-sm btn-primary text-nowrap">
+											<i aria-hidden="true" class="bi bi-check2 me-1"></i>Save
+										</button>
+									</div>
+								</form>
+							</section>
+						</div>
+
+						<!-- Ways to reach the person; mine-page.js draws the rows. -->
+						<div class="col-12 col-lg-6 col-xxl-4">
+							<section data-mine-section="contact" aria-labelledby="mine-contact-title" class="mine-box">
+								<header class="mine-box-head">
+									<h2 id="mine-contact-title" class="mine-box-title">Contact details</h2>
+									<button
+										data-mine-edit="contact"
+										aria-expanded="false"
+										aria-controls="mine-contact-form"
+										type="button"
+										class="btn btn-sm btn-outline-secondary text-nowrap"
+									>
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit<span
+											class="visually-hidden"
+										>
+											contact details</span
+										>
+									</button>
+								</header>
+								<ul data-mine-view="contact" data-mine-contact class="mine-box-body mine-contact"></ul>
+								<form
+									data-mine-form="contact"
+									id="mine-contact-form"
+									aria-label="Edit contact details"
+									class="mine-form mine-box-body"
+									novalidate
+									hidden
+								>
+									<div class="mine-field">
+										<label for="mine-edit-chat" class="mine-form-label">Chat handle</label>
+										<input
+											data-dm-required="Add the handle people mention you by."
+											data-dm-format="Use letters, numbers, dots or dashes, like @john.armstrong."
+											id="mine-edit-chat"
+											type="text"
+											name="chat"
+											pattern="@?[A-Za-z0-9._\-]{2,30}"
+											autocomplete="off"
+											class="form-control"
+											maxlength="31"
+											required
+										/>
+										<div
+											data-feedback-for="chat"
+											id="mine-edit-chat-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-email" class="mine-form-label">Work email</label>
+										<input
+											data-dm-required="Add the email people can write to."
+											data-dm-format="That doesn't look like an email address."
+											id="mine-edit-email"
+											type="email"
+											name="email"
+											autocomplete="email"
+											class="form-control"
+											maxlength="60"
+											required
+										/>
+										<div
+											data-feedback-for="email"
+											id="mine-edit-email-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-phone" class="mine-form-label"
+											>Phone <span class="mine-form-optional">Optional</span></label
+										>
+										<input
+											data-dm-format="Use digits, spaces and dashes, like +1 (503) 555-0142."
+											id="mine-edit-phone"
+											type="tel"
+											name="phone"
+											pattern="\+?[0-9 \(\)\-]{7,20}"
+											autocomplete="tel"
+											class="form-control"
+											maxlength="20"
+										/>
+										<div
+											data-feedback-for="phone"
+											id="mine-edit-phone-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-field">
+										<label for="mine-edit-preferred" class="mine-form-label"
+											>Reach me first by</label
+										>
+										<select
+											id="mine-edit-preferred"
+											name="preferred"
+											class="form-select mine-form-short"
+										>
+											<option value="chat">Chat</option>
+											<option value="email">Email</option>
+											<option value="phone">Phone</option>
+										</select>
+										<div
+											data-feedback-for="preferred"
+											id="mine-edit-preferred-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-form-foot">
+										<button
+											data-mine-cancel
+											type="button"
+											class="btn btn-sm btn-outline-secondary text-nowrap"
+										>
+											Cancel
+										</button>
+										<button type="submit" class="btn btn-sm btn-primary text-nowrap">
+											<i aria-hidden="true" class="bi bi-check2 me-1"></i>Save
+										</button>
+									</div>
+								</form>
+							</section>
+						</div>
+
+						<!-- Working hours. The script fills in the live state and the week. -->
+						<div class="col-12 col-lg-6 col-xxl-4">
+							<section data-mine-section="hours" aria-labelledby="mine-avail-title" class="mine-box">
+								<header class="mine-box-head">
+									<h2 id="mine-avail-title" class="mine-box-title">Availability</h2>
+									<button
+										data-mine-edit="hours"
+										aria-expanded="false"
+										aria-controls="mine-hours-form"
+										type="button"
+										class="btn btn-sm btn-outline-secondary text-nowrap"
+									>
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit<span
+											class="visually-hidden"
+										>
+											availability</span
+										>
+									</button>
+								</header>
+								<div data-mine-view="hours" class="mine-box-body mine-avail">
+									<p data-mine-now class="mine-avail-now is-tone-muted">
+										<span aria-hidden="true" class="mine-avail-dot"></span
+										><span><strong>Working hours are 8:00 AM to 5:00 PM</strong></span>
+									</p>
+									<p data-mine-time class="mine-avail-time">Pacific Time</p>
+									<ol data-mine-week aria-label="Working hours by day" class="mine-week"></ol>
+									<ul data-mine-extras class="mine-avail-extras"></ul>
+								</div>
+								<form
+									data-mine-form="hours"
+									id="mine-hours-form"
+									aria-label="Edit availability"
+									class="mine-form mine-box-body"
+									novalidate
+									hidden
+								>
+									<div class="mine-field">
+										<label for="mine-hours-zone" class="mine-form-label">Time zone</label>
+										<select
+											data-mine-zones
+											id="mine-hours-zone"
+											name="zone"
+											class="form-select"
+										></select>
+									</div>
+									<fieldset class="mine-field">
+										<legend class="mine-form-label">Working days</legend>
+										<div
+											data-mine-days
+											class="basalt-choices basalt-choices-compact mine-days"
+										></div>
+										<div
+											data-feedback-for="days"
+											id="mine-days-error"
+											class="invalid-feedback"
+										></div>
+									</fieldset>
+									<div class="mine-field">
+										<span class="mine-form-label">Working hours</span>
+										<div class="mine-form-pair">
+											<div>
+												<label for="mine-work-start" class="form-label small mb-1">From</label
+												><select
+													data-mine-times
+													id="mine-work-start"
+													name="workStart"
+													class="form-select form-select-sm"
+												></select>
+											</div>
+											<div>
+												<label for="mine-work-end" class="form-label small mb-1">To</label
+												><select
+													data-mine-times
+													id="mine-work-end"
+													name="workEnd"
+													class="form-select form-select-sm"
+												></select>
+											</div>
+										</div>
+										<div
+											data-feedback-for="workEnd"
+											id="mine-work-end-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div data-mine-block class="mine-field">
+										<div class="form-check form-switch mine-form-switch">
+											<input
+												id="mine-focus-on"
+												role="switch"
+												type="checkbox"
+												name="focusOn"
+												class="form-check-input"
+											/>
+											<label for="mine-focus-on" class="form-check-label"
+												>Focus time on working days</label
+											>
+										</div>
+										<div data-mine-block-times class="mine-form-pair">
+											<div>
+												<label for="mine-focus-start" class="form-label small mb-1">From</label
+												><select
+													data-mine-times
+													id="mine-focus-start"
+													name="focusStart"
+													class="form-select form-select-sm"
+												></select>
+											</div>
+											<div>
+												<label for="mine-focus-end" class="form-label small mb-1">To</label
+												><select
+													data-mine-times
+													id="mine-focus-end"
+													name="focusEnd"
+													class="form-select form-select-sm"
+												></select>
+											</div>
+										</div>
+										<div
+											data-feedback-for="focusEnd"
+											id="mine-focus-end-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div data-mine-block class="mine-field">
+										<div class="form-check form-switch mine-form-switch">
+											<input
+												id="mine-office-on"
+												role="switch"
+												type="checkbox"
+												name="officeOn"
+												class="form-check-input"
+											/>
+											<label for="mine-office-on" class="form-check-label"
+												>Open office hours</label
+											>
+										</div>
+										<div data-mine-block-times>
+											<div class="mb-2">
+												<label for="mine-office-day" class="form-label small mb-1">Day</label
+												><select
+													data-mine-office-day
+													id="mine-office-day"
+													name="officeDay"
+													class="form-select form-select-sm"
+												></select>
+											</div>
+											<div class="mine-form-pair">
+												<div>
+													<label for="mine-office-start" class="form-label small mb-1"
+														>From</label
+													><select
+														data-mine-times
+														id="mine-office-start"
+														name="officeStart"
+														class="form-select form-select-sm"
+													></select>
+												</div>
+												<div>
+													<label for="mine-office-end" class="form-label small mb-1">To</label
+													><select
+														data-mine-times
+														id="mine-office-end"
+														name="officeEnd"
+														class="form-select form-select-sm"
+													></select>
+												</div>
+											</div>
+										</div>
+										<div
+											data-feedback-for="officeEnd"
+											id="mine-office-error"
+											class="invalid-feedback"
+										></div>
+									</div>
+									<div class="mine-form-foot">
+										<button
+											data-mine-cancel
+											type="button"
+											class="btn btn-sm btn-outline-secondary text-nowrap"
+										>
+											Cancel
+										</button>
+										<button type="submit" class="btn btn-sm btn-primary text-nowrap">
+											<i aria-hidden="true" class="bi bi-check2 me-1"></i>Save
+										</button>
+									</div>
+								</form>
+							</section>
+						</div>
+					</div>
+
+					<!-- Projects this person owns, reviews or sponsors. -->
+					<section aria-labelledby="mine-work-title" class="mine-section">
+						<div class="mine-section-head">
+							<div>
+								<h2 id="mine-work-title" class="mine-section-title">Working on</h2>
+								<p class="mine-section-sub">
+									Projects you own, review or sponsor, soonest deadline first.
+								</p>
+							</div>
+							<a href="#" class="btn btn-sm btn-outline-secondary text-nowrap"
+								><i aria-hidden="true" class="bi bi-kanban me-1"></i>All projects</a
+							>
+						</div>
+						<ol class="mine-work mine-panel">
+							<li class="mine-work-row is-tone-warning">
+								<span class="mine-icon"><i class="bi bi-database"></i></span>
+								<div class="mine-work-main">
+									<a href="#" class="mine-work-title">Reporting Store reindex</a>
+									<p class="mine-work-desc">
+										Nine weeks of booking history rebuilt onto a partitioned index, so month-end
+										exports stop timing out.
+									</p>
+								</div>
+								<div class="mine-work-meta">
+									<span class="mine-work-role">Owner<small>4 engineers</small></span>
+									<span class="mine-state">At risk</span>
+									<div class="mine-work-progress">
+										<div
+											role="progressbar"
+											aria-label="Reporting Store reindex progress"
+											aria-valuenow="61"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="mine-work-bar"
+										>
+											<span class="w-61"></span>
+										</div>
+										<span class="mine-work-pct">61%</span>
+									</div>
+									<span class="mine-work-date"><strong>Oct 5</strong>Cutover</span>
+								</div>
+							</li>
+							<li class="mine-work-row is-tone-info">
+								<span class="mine-icon"><i class="bi bi-ui-radios-grid"></i></span>
+								<div class="mine-work-main">
+									<a href="#" class="mine-work-title">Error Budget Policy</a>
+									<p class="mine-work-desc">
+										One severity ladder, one page, and a written rule for when feature work stops
+										and reliability work starts.
+									</p>
+								</div>
+								<div class="mine-work-meta">
+									<span class="mine-work-role">Owner<small>3 engineers</small></span>
+									<span class="mine-state">In review</span>
+									<div class="mine-work-progress">
+										<div
+											role="progressbar"
+											aria-label="Error Budget Policy progress"
+											aria-valuenow="80"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="mine-work-bar"
+										>
+											<span class="w-80"></span>
+										</div>
+										<span class="mine-work-pct">80%</span>
+									</div>
+									<span class="mine-work-date"><strong>Oct 9</strong>Review closes</span>
+								</div>
+							</li>
+							<li class="mine-work-row is-tone-accent">
+								<span class="mine-icon"><i class="bi bi-person-plus"></i></span>
+								<div class="mine-work-main">
+									<a href="#" class="mine-work-title">Platform Hiring Loop</a>
+									<p class="mine-work-desc">
+										A written interview loop with two paid exercises and one scorecard, in place of
+										the ad hoc panel.
+									</p>
+								</div>
+								<div class="mine-work-meta">
+									<span class="mine-work-role">Sponsor<small>2 engineers</small></span>
+									<span class="mine-state">Planning</span>
+									<div class="mine-work-progress">
+										<div
+											role="progressbar"
+											aria-label="Platform Hiring Loop progress"
+											aria-valuenow="15"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="mine-work-bar"
+										>
+											<span class="w-15"></span>
+										</div>
+										<span class="mine-work-pct">15%</span>
+									</div>
+									<span class="mine-work-date"><strong>Oct 12</strong>Kickoff</span>
+								</div>
+							</li>
+							<li class="mine-work-row is-tone-primary">
+								<span class="mine-icon"><i class="bi bi-plug"></i></span>
+								<div class="mine-work-main">
+									<a href="#" class="mine-work-title">Reseller Order API</a>
+									<p class="mine-work-desc">
+										An ordering endpoint for the twelve reseller partners that place standing orders
+										from their own systems.
+									</p>
+								</div>
+								<div class="mine-work-meta">
+									<span class="mine-work-role">Reviewer<small>5 engineers</small></span>
+									<span class="mine-state">On track</span>
+									<div class="mine-work-progress">
+										<div
+											role="progressbar"
+											aria-label="Reseller Order API progress"
+											aria-valuenow="44"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="mine-work-bar"
+										>
+											<span class="w-44"></span>
+										</div>
+										<span class="mine-work-pct">44%</span>
+									</div>
+									<span class="mine-work-date"><strong>Nov 16</strong>Beta</span>
+								</div>
+							</li>
+							<li class="mine-work-row is-tone-success">
+								<span class="mine-icon"><i class="bi bi-diagram-2"></i></span>
+								<div class="mine-work-main">
+									<a href="#" class="mine-work-title">Booking Service Split</a>
+									<p class="mine-work-desc">
+										Visit search and booking writes moved onto their own service. Search went from
+										2.4 seconds to 310 ms.
+									</p>
+								</div>
+								<div class="mine-work-meta">
+									<span class="mine-work-role">Owner<small>6 engineers</small></span>
+									<span class="mine-state">Shipped</span>
+									<div class="mine-work-progress">
+										<div
+											role="progressbar"
+											aria-label="Booking Service Split progress"
+											aria-valuenow="100"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="mine-work-bar"
+										>
+											<span class="w-100"></span>
+										</div>
+										<span class="mine-work-pct">100%</span>
+									</div>
+									<span class="mine-work-date"><strong>Jul 28</strong>Shipped</span>
+								</div>
+							</li>
+						</ol>
+					</section>
+
+					<div class="row g-4 mb-2">
+						<!-- Recent activity, grouped by day. -->
+						<section aria-labelledby="mine-week-title" class="col-12 col-xl-7 mine-col">
+							<div class="mine-section-head">
+								<div>
+									<h2 id="mine-week-title" class="mine-section-title">This week</h2>
+									<p class="mine-section-sub">What you approved, closed and reviewed since Monday.</p>
+								</div>
+							</div>
+							<div class="mine-panel">
+								<div class="mine-feed">
+									<h3 class="mine-feed-day">Today</h3>
+									<ul>
+										<li class="mine-feed-item">
+											<span class="mine-icon mine-icon-sm is-tone-success"
+												><i class="bi bi-check2-circle"></i
+											></span>
+											<p class="mine-feed-text">Approved the booking search RFC</p>
+											<span class="mine-feed-time">11:20 AM</span>
+										</li>
+									</ul>
+									<h3 class="mine-feed-day">Yesterday</h3>
+									<ul>
+										<li class="mine-feed-item">
+											<span class="mine-icon mine-icon-sm is-tone-danger"
+												><i class="bi bi-shield-check"></i
+											></span>
+											<p class="mine-feed-text">
+												Closed <strong>INC-2026-40182</strong>, postmortem filed
+											</p>
+											<span class="mine-feed-time">4:05 PM</span>
+										</li>
+										<li class="mine-feed-item">
+											<span class="mine-icon mine-icon-sm is-tone-warning"
+												><i class="bi bi-eye"></i
+											></span>
+											<p class="mine-feed-text">
+												Reviewed partitioning for
+												<a href="#">Reporting Store reindex</a>
+											</p>
+											<span class="mine-feed-time">10:48 AM</span>
+										</li>
+									</ul>
+									<h3 class="mine-feed-day">Earlier this week</h3>
+									<ul>
+										<li class="mine-feed-item">
+											<span class="mine-icon mine-icon-sm is-tone-info"
+												><i class="bi bi-graph-down"></i
+											></span>
+											<p class="mine-feed-text">
+												Went over the Q3 error budget with <strong>Derek Haas</strong>
+											</p>
+											<span class="mine-feed-time">Tue</span>
+										</li>
+										<li class="mine-feed-item">
+											<span class="mine-icon mine-icon-sm is-tone-primary"
+												><i class="bi bi-sliders"></i
+											></span>
+											<p class="mine-feed-text">
+												Signed off rate limits for
+												<a href="#">Reseller Order API</a>
+											</p>
+											<span class="mine-feed-time">Mon</span>
+										</li>
+										<li class="mine-feed-item">
+											<span class="mine-icon mine-icon-sm is-tone-accent"
+												><i class="bi bi-archive"></i
+											></span>
+											<p class="mine-feed-text">
+												Retired the last two services on the old schema
+											</p>
+											<span class="mine-feed-time">Mon</span>
+										</li>
+									</ul>
+								</div>
+								<div class="mine-panel-foot">
+									<a href="#" class="btn btn-sm btn-outline-secondary"
+										><i class="bi bi-activity me-1"></i>All activity</a
+									>
+								</div>
+							</div>
+						</section>
+
+						<!-- The colleagues they work with most, each with a message link. -->
+						<section aria-labelledby="mine-people-title" class="col-12 col-xl-5 mine-col">
+							<div class="mine-section-head">
+								<div>
+									<h2 id="mine-people-title" class="mine-section-title">Works most with</h2>
+									<p class="mine-section-sub">And what you usually talk about.</p>
+								</div>
+							</div>
+							<div class="mine-panel">
+								<ul class="mine-people">
+									<li class="mine-person is-tone-primary">
+										<span class="mine-person-initials">MH</span>
+										<div>
+											<p class="mine-person-name">Martin Hull</p>
+											<p class="mine-person-about">
+												<span>VP Engineering</span><span>delivery and staffing</span>
+											</p>
+										</div>
+										<a aria-label="Message Martin Hull" href="#" class="btn btn-icon"
+											><i class="bi bi-chat-dots"></i
+										></a>
+									</li>
+									<li class="mine-person is-tone-danger">
+										<span class="mine-person-initials">DH</span>
+										<div>
+											<p class="mine-person-name">Derek Haas</p>
+											<p class="mine-person-about">
+												<span>Site Reliability</span><span>on-call and error budgets</span>
+											</p>
+										</div>
+										<a aria-label="Message Derek Haas" href="#" class="btn btn-icon"
+											><i class="bi bi-chat-dots"></i
+										></a>
+									</li>
+									<li class="mine-person is-tone-accent">
+										<span class="mine-person-initials">JN</span>
+										<div>
+											<p class="mine-person-name">Janice Noble</p>
+											<p class="mine-person-about">
+												<span>Data Platform</span><span>the reporting store</span>
+											</p>
+										</div>
+										<a aria-label="Message Janice Noble" href="#" class="btn btn-icon"
+											><i class="bi bi-chat-dots"></i
+										></a>
+									</li>
+									<li class="mine-person is-tone-success">
+										<span class="mine-person-initials">PD</span>
+										<div>
+											<p class="mine-person-name">Paige Drake</p>
+											<p class="mine-person-about">
+												<span>Director of Product</span><span>roadmap trade-offs</span>
+											</p>
+										</div>
+										<a aria-label="Message Paige Drake" href="#" class="btn btn-icon"
+											><i class="bi bi-chat-dots"></i
+										></a>
+									</li>
+									<li class="mine-person is-tone-warning">
+										<span class="mine-person-initials">CB</span>
+										<div>
+											<p class="mine-person-name">Carla Blair</p>
+											<p class="mine-person-about">
+												<span>People Operations</span><span>hiring loops</span>
+											</p>
+										</div>
+										<a aria-label="Message Carla Blair" href="#" class="btn btn-icon"
+											><i class="bi bi-chat-dots"></i
+										></a>
+									</li>
+								</ul>
+								<div class="mine-panel-foot">
+									<a href="#" class="btn btn-sm btn-outline-secondary text-nowrap"
+										><i aria-hidden="true" class="bi bi-people me-1"></i>Your team</a
+									>
+								</div>
+							</div>
+						</section>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/fields.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/profile-page.js" defer></script>
+	</body>
+
+</html>

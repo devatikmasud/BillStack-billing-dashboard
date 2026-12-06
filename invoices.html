@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Invoices · BillStack</title>
+		<meta
+			name="description"
+			content="Every invoice sent to customers: what is still owed, what is overdue, and the reminders that chase it."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/cards.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/empty-states.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/invoices.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a aria-current="page" href="invoices.html" class="basalt-menu-entry active"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-ivs-root class="container-fluid px-3 px-lg-4 py-4 ivs-page">
+					<header class="basalt-pagehead">
+						<div class="basalt-pagehead-text">
+							<h1 class="basalt-pagehead-title">Invoices</h1>
+							<p class="basalt-pagehead-desc">
+								Bill customers, see who has paid and chase the invoices that are late.
+							</p>
+						</div>
+						<div class="basalt-pagehead-actions">
+							<a href="new-invoice.html" class="btn btn-primary btn-sm"
+								><i aria-hidden="true" class="bi bi-plus-lg me-1"></i>New invoice</a
+							>
+						</div>
+					</header>
+
+					<!-- Money owed, by due date: invoices.js fills the totals and draws one
+             column per band, and pressing a column narrows the list below. -->
+					<section aria-labelledby="ivs-owed-title" class="card basalt-box ivs-card ivs-owed">
+						<div class="card-body">
+							<header class="ivs-card-head">
+								<hgroup>
+									<h2 id="ivs-owed-title" class="ivs-card-title">Money owed</h2>
+									<p class="ivs-card-desc">By due date, from the most overdue to the furthest off.</p>
+								</hgroup>
+								<button data-ivs-remind-all type="button" class="btn btn-outline-secondary btn-sm">
+									<i aria-hidden="true" class="bi bi-bell me-1"></i>Remind overdue
+								</button>
+							</header>
+							<div class="ivs-owed-body">
+								<dl class="ivs-owed-sum">
+									<div class="ivs-owed-total">
+										<dt>Still to collect</dt>
+										<dd data-ivs-fig="open">$0</dd>
+									</div>
+									<div class="ivs-owed-line ivs-owed-line-late">
+										<dt>Overdue</dt>
+										<dd>
+											<span data-ivs-fig="late" class="ivs-owed-amt">$0</span
+											><span data-ivs-fig="late-n" class="ivs-owed-n"></span>
+										</dd>
+									</div>
+									<div class="ivs-owed-line ivs-owed-line-due">
+										<dt>Not due yet</dt>
+										<dd>
+											<span data-ivs-fig="due" class="ivs-owed-amt">$0</span
+											><span data-ivs-fig="due-n" class="ivs-owed-n"></span>
+										</dd>
+									</div>
+									<div class="ivs-owed-line ivs-owed-line-paid">
+										<dt>Paid, last 30 days</dt>
+										<dd>
+											<span data-ivs-fig="paid" class="ivs-owed-amt">$0</span
+											><span data-ivs-fig="paid-n" class="ivs-owed-n"></span>
+										</dd>
+									</div>
+								</dl>
+								<div class="ivs-aging-wrap">
+									<div
+										data-ivs-aging
+										role="group"
+										aria-label="Show the invoices in one band"
+										class="ivs-aging"
+									></div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<!-- Every invoice in one list, a tab per status; invoices.js draws the
+             rows from the shared billing book. -->
+					<section aria-labelledby="ivs-list-title" class="card basalt-box ivs-card">
+						<div class="card-body">
+							<header class="ivs-card-head">
+								<hgroup>
+									<h2 id="ivs-list-title" class="ivs-card-title">All invoices</h2>
+									<p data-ivs-sum class="ivs-card-desc">Every invoice sent to customers.</p>
+								</hgroup>
+							</header>
+
+							<div data-basalt-tabs class="basalt-tabs basalt-tabs-scroll ivs-tabs">
+								<button
+									aria-hidden="true"
+									type="button"
+									tabindex="-1"
+									class="basalt-tabs-arrow basalt-tabs-arrow-prev"
+									title="Scroll left"
+								>
+									<i class="bi bi-chevron-left"></i>
+								</button>
+								<div class="basalt-tabs-viewport">
+									<div role="tablist" aria-label="Invoices by status" class="nav basalt-tabs-list">
+										<button
+											data-ivs-tab="all"
+											data-bs-toggle="tab"
+											data-bs-target="#ivs-panel"
+											id="ivs-tab-all"
+											role="tab"
+											aria-controls="ivs-panel"
+											aria-selected="true"
+											type="button"
+											class="nav-link active"
+										>
+											All <span data-ivs-count="all" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ivs-tab="overdue"
+											data-bs-toggle="tab"
+											data-bs-target="#ivs-panel"
+											id="ivs-tab-overdue"
+											role="tab"
+											aria-controls="ivs-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Overdue
+											<span data-ivs-count="overdue" class="basalt-tabs-count ivs-count-late"
+												>0</span
+											>
+										</button>
+										<button
+											data-ivs-tab="sent"
+											data-bs-toggle="tab"
+											data-bs-target="#ivs-panel"
+											id="ivs-tab-sent"
+											role="tab"
+											aria-controls="ivs-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Sent <span data-ivs-count="sent" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ivs-tab="draft"
+											data-bs-toggle="tab"
+											data-bs-target="#ivs-panel"
+											id="ivs-tab-draft"
+											role="tab"
+											aria-controls="ivs-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Drafts <span data-ivs-count="draft" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ivs-tab="paid"
+											data-bs-toggle="tab"
+											data-bs-target="#ivs-panel"
+											id="ivs-tab-paid"
+											role="tab"
+											aria-controls="ivs-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Paid <span data-ivs-count="paid" class="basalt-tabs-count">0</span>
+										</button>
+										<button
+											data-ivs-tab="void"
+											data-bs-toggle="tab"
+											data-bs-target="#ivs-panel"
+											id="ivs-tab-void"
+											role="tab"
+											aria-controls="ivs-panel"
+											aria-selected="false"
+											type="button"
+											tabindex="-1"
+											class="nav-link"
+										>
+											Void <span data-ivs-count="void" class="basalt-tabs-count">0</span>
+										</button>
+									</div>
+								</div>
+								<button
+									aria-hidden="true"
+									type="button"
+									tabindex="-1"
+									class="basalt-tabs-arrow basalt-tabs-arrow-next"
+									title="Scroll right"
+								>
+									<i class="bi bi-chevron-right"></i>
+								</button>
+							</div>
+
+							<div class="tab-content">
+								<div
+									id="ivs-panel"
+									role="tabpanel"
+									aria-labelledby="ivs-tab-all"
+									class="tab-pane active show"
+								>
+									<!-- Search, order, the band in use and how many invoices match. -->
+									<div class="ivs-toolbar">
+										<div role="search" aria-label="Find invoices" class="ivs-search">
+											<i aria-hidden="true" class="bi bi-search"></i>
+											<input
+												data-ivs-search
+												aria-label="Search invoices"
+												type="search"
+												placeholder="Customer, invoice or item"
+												autocomplete="off"
+												class="form-control"
+											/>
+										</div>
+										<select
+											data-ivs-sort
+											aria-label="Order of the list"
+											class="form-select ivs-sort"
+										>
+											<option value="attention" selected>Needs action first</option>
+											<option value="newest">Newest first</option>
+											<option value="due">Due soonest</option>
+											<option value="amount">Largest amount</option>
+										</select>
+										<button data-ivs-band-clear type="button" class="ivs-chip" hidden>
+											<span data-ivs-band-label></span
+											><i aria-hidden="true" class="bi bi-x-lg"></i
+											><span class="visually-hidden">, show every band</span>
+										</button>
+										<p data-ivs-total aria-live="polite" class="ivs-count"></p>
+									</div>
+
+									<div data-ivs-table-wrap class="ivs-table-wrap">
+										<table class="table align-middle ivs-table">
+											<caption class="visually-hidden">
+												Invoices sent to customers. Each customer name opens the invoice.
+											</caption>
+											<thead>
+												<tr>
+													<th class="ivs-col-who" scope="col">Customer</th>
+													<th class="ivs-col-issued" scope="col">Issued</th>
+													<th class="ivs-col-due" scope="col">Due</th>
+													<th class="ivs-col-status" scope="col">Status</th>
+													<th class="ivs-col-amt" scope="col">Amount</th>
+													<th class="ivs-col-act" scope="col">
+														<span class="visually-hidden">Actions</span>
+													</th>
+												</tr>
+											</thead>
+											<tbody data-ivs-body></tbody>
+										</table>
+									</div>
+
+									<!-- Takes the table's place when nothing matches the tab, band or search. -->
+									<div data-ivs-empty class="basalt-empty basalt-empty-compact ivs-empty" hidden>
+										<span aria-hidden="true" class="basalt-empty-badge"
+											><i class="bi bi-receipt"></i
+										></span>
+										<h3 data-ivs-empty-title class="basalt-empty-title">No invoice matches</h3>
+										<p data-ivs-empty-text class="basalt-empty-text"></p>
+										<div class="basalt-empty-actions">
+											<button
+												data-ivs-clear
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												<i aria-hidden="true" class="bi bi-x-lg me-1"></i>Clear search
+											</button>
+										</div>
+									</div>
+
+									<div data-ivs-more-wrap class="ivs-more" hidden>
+										<button data-ivs-more type="button" class="btn btn-outline-secondary">
+											<i aria-hidden="true" class="bi bi-arrow-down me-1"></i
+											><span data-ivs-more-label>Show more</span>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Writes one reminder email about one open invoice, in a chosen tone. -->
+		<div
+			id="ivs-remind"
+			role="dialog"
+			aria-labelledby="ivs-remind-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade ivs-modal"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<div class="modal-content">
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"><i class="bi bi-bell"></i></span>
+						<div>
+							<h2 id="ivs-remind-title" class="basalt-dialog-head-title">Send a reminder</h2>
+							<p data-ivs-r="sub" class="basalt-dialog-head-sub">About an invoice that is still open.</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<form data-ivs-remind-form novalidate>
+						<div class="basalt-dialog-body">
+							<p data-ivs-r="lead" class="ivs-r-lead"></p>
+							<div class="ivs-form-row">
+								<label for="ivs-remind-to" class="form-label">Send to</label>
+								<input
+									data-ivs-r="to"
+									id="ivs-remind-to"
+									aria-describedby="ivs-remind-to-error"
+									type="email"
+									autocomplete="off"
+									class="form-control ivs-email"
+								/>
+								<div id="ivs-remind-to-error" class="invalid-feedback">
+									Enter an email address, such as name@company.com.
+								</div>
+							</div>
+							<fieldset class="basalt-choice-set ivs-form-row">
+								<legend class="form-label">Tone</legend>
+								<div class="basalt-choice-grid ivs-tiles">
+									<label class="basalt-choice-card ivs-tile">
+										<input
+											type="radio"
+											name="ivsTone"
+											value="friendly"
+											class="basalt-choice-card-input"
+											checked
+										/>
+										<span aria-hidden="true" class="basalt-choice-card-icon"
+											><i class="bi bi-emoji-smile"></i
+										></span>
+										<span class="basalt-choice-card-title">Friendly</span>
+									</label>
+									<label class="basalt-choice-card ivs-tile">
+										<input
+											type="radio"
+											name="ivsTone"
+											value="firm"
+											class="basalt-choice-card-input"
+										/>
+										<span aria-hidden="true" class="basalt-choice-card-icon"
+											><i class="bi bi-chat-square-text"></i
+										></span>
+										<span class="basalt-choice-card-title">Firm</span>
+									</label>
+									<label class="basalt-choice-card ivs-tile">
+										<input
+											type="radio"
+											name="ivsTone"
+											value="final"
+											class="basalt-choice-card-input"
+										/>
+										<span aria-hidden="true" class="basalt-choice-card-icon"
+											><i class="bi bi-exclamation-octagon"></i
+										></span>
+										<span class="basalt-choice-card-title">Final notice</span>
+									</label>
+								</div>
+								<p data-ivs-r="tone-hint" class="ivs-help"></p>
+							</fieldset>
+							<div class="ivs-form-row">
+								<label for="ivs-remind-msg" class="form-label">Message</label>
+								<textarea
+									data-ivs-r="msg"
+									id="ivs-remind-msg"
+									aria-describedby="ivs-remind-msg-error"
+									class="form-control"
+									rows="7"
+									maxlength="1200"
+								></textarea>
+								<div id="ivs-remind-msg-error" class="invalid-feedback">
+									Write a short message to go with the invoice.
+								</div>
+							</div>
+							<div class="ivs-form-row ivs-switches">
+								<div class="form-check form-switch">
+									<input
+										id="ivs-remind-pdf"
+										role="switch"
+										type="checkbox"
+										class="form-check-input"
+										checked
+									/>
+									<label for="ivs-remind-pdf" class="form-check-label"
+										>Attach the invoice as a PDF</label
+									>
+								</div>
+								<div class="form-check form-switch">
+									<input
+										id="ivs-remind-link"
+										role="switch"
+										type="checkbox"
+										class="form-check-input"
+										checked
+									/>
+									<label for="ivs-remind-link" class="form-check-label"
+										>Add a link to pay by card or bank transfer</label
+									>
+								</div>
+							</div>
+						</div>
+						<div class="basalt-dialog-foot">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button type="submit" class="btn btn-primary">
+								<i aria-hidden="true" class="bi bi-send me-1"></i>Send reminder
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Sends reminders to every overdue invoice ticked in its list. -->
+		<div
+			id="ivs-remind-all"
+			role="dialog"
+			aria-labelledby="ivs-remind-all-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade ivs-modal"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"><i class="bi bi-bell"></i></span>
+						<div>
+							<h2 id="ivs-remind-all-title" class="basalt-dialog-head-title">Remind overdue customers</h2>
+							<p class="basalt-dialog-head-sub">Each email fits how late the invoice is.</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<form data-ivs-all-form novalidate>
+						<div class="basalt-dialog-body">
+							<fieldset class="ivs-form-row">
+								<legend data-ivs-all="legend" class="form-label">Overdue invoices</legend>
+								<ul data-ivs-all="list" class="ivs-picks"></ul>
+								<div data-ivs-all="error" class="invalid-feedback ivs-picks-error">
+									Check at least one invoice to remind.
+								</div>
+							</fieldset>
+							<p class="ivs-help ivs-help-block">
+								Friendly when it is under a week late, firm after that and a final notice after three
+								weeks. Each email carries the invoice as a PDF and a link to pay.
+							</p>
+						</div>
+						<div class="basalt-dialog-foot">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button type="submit" class="btn btn-primary">
+								<i aria-hidden="true" class="bi bi-send me-1"></i>Send reminders
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<!-- Starts an invoice for one customer, to send now or keep as a draft. -->
+		<div
+			id="ivs-new"
+			role="dialog"
+			aria-labelledby="ivs-new-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade ivs-modal"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="basalt-dialog-head">
+						<span aria-hidden="true" class="basalt-dialog-head-icon"><i class="bi bi-receipt"></i></span>
+						<div>
+							<h2 id="ivs-new-title" class="basalt-dialog-head-title">New invoice</h2>
+							<p class="basalt-dialog-head-sub">Add more lines on the invoice itself.</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<form data-ivs-new-form novalidate>
+						<div class="basalt-dialog-body">
+							<div class="ivs-form-row">
+								<label for="ivs-new-customer" class="form-label">Customer</label>
+								<select
+									data-basalt-select="search"
+									data-ivs-n="customer"
+									id="ivs-new-customer"
+									aria-describedby="ivs-new-customer-hint ivs-new-customer-error"
+									class="form-select ivs-customer-select"
+								></select>
+								<div id="ivs-new-customer-error" class="invalid-feedback">
+									Choose who the invoice is for.
+								</div>
+								<p data-ivs-n="contact" id="ivs-new-customer-hint" class="ivs-help"></p>
+							</div>
+							<div class="ivs-form-row">
+								<label for="ivs-new-item" class="form-label">What for</label>
+								<select data-ivs-n="item" id="ivs-new-item" class="form-select ivs-item-select">
+									<option value="Basic plan, added seats">Basic plan, added seats</option>
+									<option value="Pro plan, added seats" selected>Pro plan, added seats</option>
+									<option value="Max plan, added seats">Max plan, added seats</option>
+									<option value="Travel Planner, added seats">Travel Planner, added seats</option>
+									<option value="Customer Portal, added seats">Customer Portal, added seats</option>
+									<option data-price="250" value="SMS Credits ×10">SMS Credits ×10</option>
+									<option data-price="1250" value="Onboarding">Onboarding</option>
+									<option data-price="350" value="Live Training">Live Training</option>
+								</select>
+							</div>
+							<div class="ivs-form-row">
+								<label for="ivs-new-amount" class="form-label">Amount</label>
+								<div class="input-group ivs-amount">
+									<span class="input-group-text">$</span>
+									<input
+										data-ivs-n="amount"
+										id="ivs-new-amount"
+										aria-describedby="ivs-new-amount-error"
+										type="text"
+										class="form-control"
+										inputmode="decimal"
+									/>
+								</div>
+								<div id="ivs-new-amount-error" class="invalid-feedback">
+									Enter an amount above zero.
+								</div>
+							</div>
+							<fieldset class="ivs-form-row">
+								<legend class="form-label">Payment terms</legend>
+								<div
+									data-basalt-segmented
+									role="radiogroup"
+									aria-label="Payment terms"
+									class="basalt-segmented"
+								>
+									<input
+										id="ivs-terms30"
+										type="radio"
+										name="ivsTerms"
+										value="30"
+										class="btn-check"
+										checked
+									/>
+									<label for="ivs-terms30" class="basalt-segmented-option">Net 30</label>
+									<input id="ivs-terms15" type="radio" name="ivsTerms" value="15" class="btn-check" />
+									<label for="ivs-terms15" class="basalt-segmented-option">Net 15</label>
+									<input id="ivs-terms0" type="radio" name="ivsTerms" value="0" class="btn-check" />
+									<label for="ivs-terms0" class="basalt-segmented-option">On receipt</label>
+								</div>
+								<p data-ivs-n="due" class="ivs-help"></p>
+							</fieldset>
+						</div>
+						<div class="basalt-dialog-foot">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button data-ivs-n-mode="draft" type="submit" class="btn btn-outline-secondary">
+								Save draft
+							</button>
+							<button data-ivs-n-mode="send" type="submit" class="btn btn-primary">
+								<i aria-hidden="true" class="bi bi-send me-1"></i>Save and send
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/tabs.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/accounts.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/billing.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/invoices.js" defer></script>
+	</body>
+
+</html>

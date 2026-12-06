@@ -1,0 +1,3109 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>My Account · BillStack</title>
+		<meta name="description" content="Your details, how you sign in, what reaches you, and the plan you pay for." />
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/fields.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/my-account.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a href="invoice-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div data-account-root class="container-fluid px-3 px-lg-4 py-4 account-page">
+					<div class="account-head">
+						<div class="account-head-text">
+							<h1 class="h3 mb-1">Account settings</h1>
+							<p class="account-head-lede">
+								Your details, how you sign in, what reaches you, and the plan you pay for. Nothing
+								changes until you press Save.
+							</p>
+						</div>
+					</div>
+
+					<!-- Security checkup: five demo checks as of Sep 26, 2026, recounted
+             whenever two-factor, the password or a device changes. -->
+					<section
+						data-account-checkup
+						aria-labelledby="account-checkup-title"
+						class="account-checkup"
+						hidden
+					>
+						<button
+							data-account-checkup-close
+							aria-label="Hide the security checkup"
+							type="button"
+							class="account-checkup-close"
+						>
+							<i aria-hidden="true" class="bi bi-x-lg"></i>
+						</button>
+						<div class="account-checkup-summary">
+							<div
+								data-account-ring
+								role="img"
+								aria-label="3 of 5 security checks passed"
+								class="account-ring"
+							>
+								<svg aria-hidden="true" viewBox="0 0 120 120">
+									<g class="account-ring-track">
+										<circle data-seg="0" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="1" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="2" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="3" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="4" cx="60" cy="60" r="52"></circle>
+									</g>
+									<g class="account-ring-fill">
+										<circle data-seg="0" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="1" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="2" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="3" cx="60" cy="60" r="52"></circle>
+										<circle data-seg="4" cx="60" cy="60" r="52"></circle>
+									</g>
+								</svg>
+								<div class="account-ring-center">
+									<span class="account-ring-count"
+										><b data-account-ring-count>3</b><small>/5</small></span
+									>
+									<span class="account-ring-label">passed</span>
+								</div>
+							</div>
+							<div class="account-checkup-copy">
+								<p class="account-checkup-eyebrow">
+									<i class="bi bi-shield-check"></i>Security checkup
+								</p>
+								<h2 data-account-checkup-title id="account-checkup-title" class="account-checkup-title">
+									Two things to look at
+								</h2>
+								<p data-account-checkup-text class="account-checkup-text">
+									Your password is 7 months old and a sign-in from Akron has not been confirmed. Each
+									takes a minute.
+								</p>
+							</div>
+						</div>
+
+						<ul data-account-checks class="account-checks">
+							<li data-account-check="password" data-state="warn" class="account-check">
+								<span aria-hidden="true" class="account-check-icon"><i class="bi"></i></span>
+								<div class="account-check-body">
+									<p class="account-check-title">Password changed recently</p>
+									<p data-account-check-meta class="account-check-meta">
+										Last changed Feb 24, 7 months ago
+									</p>
+								</div>
+								<button
+									data-account-fix="password"
+									type="button"
+									class="btn btn-sm btn-outline-secondary account-check-fix"
+								>
+									Change it
+								</button>
+								<span class="account-check-ok">Done</span>
+							</li>
+							<li data-account-check="twofa" data-state="ok" class="account-check">
+								<span aria-hidden="true" class="account-check-icon"><i class="bi"></i></span>
+								<div class="account-check-body">
+									<p class="account-check-title">Two-factor sign-in</p>
+									<p data-account-check-meta class="account-check-meta">
+										Authenticator app, on since Jun 4
+									</p>
+								</div>
+								<button
+									data-account-fix="twofa"
+									type="button"
+									class="btn btn-sm btn-outline-secondary account-check-fix"
+								>
+									Turn on
+								</button>
+								<span class="account-check-ok">Done</span>
+							</li>
+							<li data-account-check="codes" data-state="ok" class="account-check">
+								<span aria-hidden="true" class="account-check-icon"><i class="bi"></i></span>
+								<div class="account-check-body">
+									<p class="account-check-title">Backup codes to spare</p>
+									<p data-account-check-meta class="account-check-meta">5 of 8 still unused</p>
+								</div>
+								<button
+									data-account-fix="codes"
+									type="button"
+									class="btn btn-sm btn-outline-secondary account-check-fix"
+								>
+									Make new
+								</button>
+								<span class="account-check-ok">Done</span>
+							</li>
+							<li data-account-check="phone" data-state="ok" class="account-check">
+								<span aria-hidden="true" class="account-check-icon"><i class="bi"></i></span>
+								<div class="account-check-body">
+									<p class="account-check-title">Recovery phone</p>
+									<p data-account-check-meta class="account-check-meta">Verified, ending 0125</p>
+								</div>
+								<button
+									data-account-fix="phone"
+									type="button"
+									class="btn btn-sm btn-outline-secondary account-check-fix"
+								>
+									Add one
+								</button>
+								<span class="account-check-ok">Done</span>
+							</li>
+							<li data-account-check="devices" data-state="warn" class="account-check">
+								<span aria-hidden="true" class="account-check-icon"><i class="bi"></i></span>
+								<div class="account-check-body">
+									<p class="account-check-title">Every sign-in is yours</p>
+									<p data-account-check-meta class="account-check-meta">
+										Windows PC in Akron, 12 days ago
+									</p>
+								</div>
+								<button
+									data-account-fix="devices"
+									type="button"
+									class="btn btn-sm btn-outline-secondary account-check-fix"
+								>
+									Review
+								</button>
+								<span class="account-check-ok">Done</span>
+							</li>
+						</ul>
+					</section>
+					<!-- The folded checkup: its score in one line, and Show for the full card.
+             A check that starts failing opens the card by itself. -->
+					<div data-account-checkup-bar class="account-checkup-bar">
+						<i aria-hidden="true" class="bi bi-shield-check account-checkup-bar-icon"></i>
+						<p class="account-checkup-bar-text">
+							<b>Security checkup</b><span data-account-checkup-bar-text>3 of 5 passed</span>
+						</p>
+						<button data-account-checkup-open type="button" class="btn btn-sm btn-outline-secondary">
+							Show
+						</button>
+					</div>
+
+					<!-- Tabs for the six sections, next to the count of unsaved rows. -->
+					<div class="account-bar">
+						<div class="account-bar-inner">
+							<div role="tablist" aria-label="Account settings tabs" class="account-tabs">
+								<button
+									data-account-tab="profile"
+									data-bs-toggle="tab"
+									data-bs-target="#account-profile"
+									id="account-tab-profile"
+									role="tab"
+									aria-controls="account-profile"
+									aria-selected="true"
+									type="button"
+									class="account-tab active"
+								>
+									<i class="bi bi-person"></i><span>Profile</span
+									><em data-account-tab-dot class="account-tab-dot" hidden></em>
+								</button>
+								<button
+									data-account-tab="security"
+									data-bs-toggle="tab"
+									data-bs-target="#account-security"
+									id="account-tab-security"
+									role="tab"
+									aria-controls="account-security"
+									aria-selected="false"
+									type="button"
+									class="account-tab"
+								>
+									<i class="bi bi-shield-lock"></i><span>Security</span
+									><b data-account-tab-warn class="account-tab-count">2</b
+									><em data-account-tab-dot class="account-tab-dot" hidden></em>
+								</button>
+								<button
+									data-account-tab="notifications"
+									data-bs-toggle="tab"
+									data-bs-target="#account-notifications"
+									id="account-tab-notifications"
+									role="tab"
+									aria-controls="account-notifications"
+									aria-selected="false"
+									type="button"
+									class="account-tab"
+								>
+									<i class="bi bi-bell"></i><span>Notifications</span
+									><em data-account-tab-dot class="account-tab-dot" hidden></em>
+								</button>
+								<button
+									data-account-tab="billing"
+									data-bs-toggle="tab"
+									data-bs-target="#account-billing"
+									id="account-tab-billing"
+									role="tab"
+									aria-controls="account-billing"
+									aria-selected="false"
+									type="button"
+									class="account-tab"
+								>
+									<i class="bi bi-credit-card"></i><span>Billing</span
+									><b data-account-tab-billing class="account-tab-count account-tab-count-danger">1</b
+									><em data-account-tab-dot class="account-tab-dot" hidden></em>
+								</button>
+								<button
+									data-account-tab="team"
+									data-bs-toggle="tab"
+									data-bs-target="#account-team"
+									id="account-tab-team"
+									role="tab"
+									aria-controls="account-team"
+									aria-selected="false"
+									type="button"
+									class="account-tab"
+								>
+									<i class="bi bi-people"></i><span>Team</span
+									><em data-account-tab-dot class="account-tab-dot" hidden></em>
+								</button>
+								<button
+									data-account-tab="data"
+									data-bs-toggle="tab"
+									data-bs-target="#account-data"
+									id="account-tab-data"
+									role="tab"
+									aria-controls="account-data"
+									aria-selected="false"
+									type="button"
+									class="account-tab"
+								>
+									<i class="bi bi-box-seam"></i><span>Your data</span
+									><em data-account-tab-dot class="account-tab-dot" hidden></em>
+								</button>
+							</div>
+							<button data-account-savestate aria-live="polite" type="button" class="account-savestate">
+								<i class="bi bi-check2-circle"></i
+								><span data-account-savestate-text class="account-savestate-long"
+									>All changes saved</span
+								><span data-account-savestate-short class="account-savestate-short">Saved</span>
+							</button>
+						</div>
+					</div>
+
+					<div class="tab-content account-panes">
+						<!-- Profile: Edit opens a whole card, Save checks and sends only the
+               changed rows, and Esc or Cancel restores the card. -->
+						<div
+							id="account-profile"
+							role="tabpanel"
+							aria-labelledby="account-tab-profile"
+							tabindex="0"
+							class="tab-pane fade active show"
+						>
+							<!-- Name, job title, bio and photo. -->
+							<section
+								data-account-section="about"
+								aria-labelledby="account-about-title"
+								class="account-card"
+							>
+								<header class="account-card-head account-card-head-edit">
+									<div>
+										<h2 id="account-about-title" class="account-card-title">About you</h2>
+										<p class="account-card-desc">
+											Shown on your profile card, in mentions and next to anything you sign off.
+										</p>
+									</div>
+									<button
+										data-account-section-edit
+										aria-expanded="false"
+										aria-controls="account-about-form"
+										type="button"
+										class="btn btn-sm btn-outline-secondary account-card-edit"
+									>
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit<span
+											class="visually-hidden"
+										>
+											about you</span
+										>
+									</button>
+								</header>
+								<form data-account-section-form id="account-about-form" novalidate>
+									<div data-account-row="photo" class="account-row account-row-photo">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Photo<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div class="account-row-value">
+												<div data-account-avatar class="account-avatar">
+													<span class="account-avatar-initials">AM</span>
+												</div>
+												<span data-account-photo-hint class="account-row-muted account-row-hint"
+													>Square PNG or JPG, at least 400 × 400 px and under 2 MB.</span
+												>
+											</div>
+											<div data-account-photo-tools class="account-row-tools" hidden>
+												<button
+													data-account-photo-pick
+													type="button"
+													class="btn btn-sm btn-outline-secondary"
+												>
+													<i aria-hidden="true" class="bi bi-upload me-1"></i>Upload
+												</button>
+												<button
+													data-account-photo-remove
+													type="button"
+													class="btn btn-sm btn-outline-secondary"
+													hidden
+												>
+													Remove
+												</button>
+												<input
+													data-account-photo-input
+													aria-hidden="true"
+													type="file"
+													accept="image/*"
+													tabindex="-1"
+													class="d-none"
+												/>
+											</div>
+										</div>
+									</div>
+
+									<div data-account-row="name" class="account-row account-row-group">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Name<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div data-account-value class="account-row-value">Atik Masud</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields account-fields-2">
+												<div>
+													<label for="account-first-name" class="form-label"
+														>First name</label
+													>
+													<input
+														id="account-first-name"
+														type="text"
+														name="first"
+														value="John"
+														autocomplete="given-name"
+														class="form-control"
+														required
+													/>
+													<div id="account-first-name-error" class="invalid-feedback">
+														Add your first name.
+													</div>
+												</div>
+												<div>
+													<label for="account-last-name" class="form-label">Last name</label>
+													<input
+														id="account-last-name"
+														type="text"
+														name="last"
+														value="Armstrong"
+														autocomplete="family-name"
+														class="form-control"
+														required
+													/>
+													<div id="account-last-name-error" class="invalid-feedback">
+														Add your last name.
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div data-account-row="title" class="account-row">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Job title<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div data-account-value class="account-row-value">
+												IT and systems manager
+											</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields">
+												<div>
+													<label for="account-job-title" class="form-label visually-hidden"
+														>Job title</label
+													>
+													<input
+														id="account-job-title"
+														type="text"
+														name="title"
+														value="IT and systems manager"
+														autocomplete="organization-title"
+														class="form-control"
+														required
+													/>
+													<div id="account-job-title-error" class="invalid-feedback">
+														Add a job title, even a short one.
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div data-account-row="bio" class="account-row">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Bio<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div data-account-value class="account-row-value account-row-value-text">
+												I look after IT and systems at Fieldline: sign-in for every team, the
+												laptops and phones people work on, and the tools the whole company runs
+												on. Here since March 2021.
+											</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields">
+												<div>
+													<label for="account-bio" class="form-label visually-hidden"
+														>Bio</label
+													>
+													<textarea
+														data-account-count="account-bio-count"
+														id="account-bio"
+														aria-describedby="account-bio-count"
+														name="bio"
+														class="form-control"
+														rows="4"
+														maxlength="280"
+													>
+I look after IT and systems at Fieldline: sign-in for every team, the laptops and phones people work on, and the tools the whole company runs on. Here since March 2021.</textarea>
+													<div
+														id="account-bio-count"
+														aria-live="polite"
+														class="account-count"
+													></div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div
+										data-account-section-foot
+										class="account-card-foot account-section-foot"
+										hidden
+									>
+										<p
+											data-account-section-status
+											aria-live="polite"
+											class="account-section-status"
+										>
+											No changes yet
+										</p>
+										<div class="account-section-actions">
+											<button
+												data-account-section-cancel
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Cancel
+											</button>
+											<button type="submit" class="btn btn-sm btn-primary">Save</button>
+										</div>
+									</div>
+								</form>
+							</section>
+
+							<!-- Email address and phone number. -->
+							<section
+								data-account-section="contact"
+								aria-labelledby="account-contact-title"
+								class="account-card"
+							>
+								<header class="account-card-head account-card-head-edit">
+									<div>
+										<h2 id="account-contact-title" class="account-card-title">Contact</h2>
+										<p class="account-card-desc">
+											Where BillStack reaches you, and how you get back in if you lose your password.
+										</p>
+									</div>
+									<button
+										data-account-section-edit
+										aria-expanded="false"
+										aria-controls="account-contact-form"
+										type="button"
+										class="btn btn-sm btn-outline-secondary account-card-edit"
+									>
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit<span
+											class="visually-hidden"
+										>
+											contact</span
+										>
+									</button>
+								</header>
+								<form data-account-section-form id="account-contact-form" novalidate>
+									<div data-account-row="email" class="account-row">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Email<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div class="account-row-value">
+												<span data-account-value>admin@billstack.app</span
+												><span data-account-email-status class="account-pill account-pill-ok"
+													><i class="bi bi-patch-check-fill"></i>Verified</span
+												>
+											</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields account-fields-2">
+												<div>
+													<label for="account-email" class="form-label visually-hidden"
+														>Email address</label
+													>
+													<input
+														id="account-email"
+														type="email"
+														name="email"
+														value="admin@billstack.app"
+														autocomplete="email"
+														class="form-control"
+														required
+													/>
+													<div id="account-email-error" class="invalid-feedback">
+														That does not look like an email address.
+													</div>
+												</div>
+											</div>
+											<p class="account-row-note">
+												<i class="bi bi-envelope-check me-1"></i>We send a link to the new
+												address. Your current one keeps working until you click it.
+											</p>
+										</div>
+									</div>
+
+									<div data-account-row="phone" class="account-row account-row-group">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Phone<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div class="account-row-value">
+												<span data-account-value>+1 (312) 555-0125</span
+												><span class="account-pill account-pill-ok"
+													><i class="bi bi-patch-check-fill"></i>Verified</span
+												>
+											</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields account-fields-phone">
+												<div>
+													<label for="account-phone-country" class="form-label"
+														>Country</label
+													>
+													<select
+														id="account-phone-country"
+														name="country"
+														class="form-select"
+													>
+														<option value="+1" selected>United States +1</option>
+														<option value="+44">United Kingdom +44</option>
+														<option value="+49">Germany +49</option>
+														<option value="+351">Portugal +351</option>
+														<option value="+91">India +91</option>
+														<option value="+81">Japan +81</option>
+													</select>
+												</div>
+												<div>
+													<label for="account-phone" class="form-label">Number</label>
+													<input
+														id="account-phone"
+														type="tel"
+														name="phone"
+														value="(312) 555-0125"
+														autocomplete="tel"
+														pattern="[\d\s\(\)\+\-]{7,}"
+														class="form-control"
+														required
+													/>
+													<div id="account-phone-error" class="invalid-feedback">
+														Enter at least seven digits.
+													</div>
+												</div>
+											</div>
+											<p class="account-row-note">
+												<i class="bi bi-chat-dots me-1"></i>Used for security texts and to get
+												you back in. We text a code to check it.
+											</p>
+										</div>
+									</div>
+
+									<div
+										data-account-section-foot
+										class="account-card-foot account-section-foot"
+										hidden
+									>
+										<p
+											data-account-section-status
+											aria-live="polite"
+											class="account-section-status"
+										>
+											No changes yet
+										</p>
+										<div class="account-section-actions">
+											<button
+												data-account-section-cancel
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Cancel
+											</button>
+											<button type="submit" class="btn btn-sm btn-primary">Save</button>
+										</div>
+									</div>
+								</form>
+							</section>
+
+							<!-- Location, time zone and date format. -->
+							<section
+								data-account-section="region"
+								aria-labelledby="account-region-title"
+								class="account-card"
+							>
+								<header class="account-card-head account-card-head-edit">
+									<div>
+										<h2 id="account-region-title" class="account-card-title">Region and format</h2>
+										<p class="account-card-desc">
+											Sets the times on your calendar, when digests arrive, and how dates read
+											across BillStack.
+										</p>
+									</div>
+									<button
+										data-account-section-edit
+										aria-expanded="false"
+										aria-controls="account-region-form"
+										type="button"
+										class="btn btn-sm btn-outline-secondary account-card-edit"
+									>
+										<i aria-hidden="true" class="bi bi-pencil me-1"></i>Edit<span
+											class="visually-hidden"
+										>
+											region and format</span
+										>
+									</button>
+								</header>
+								<form data-account-section-form id="account-region-form" novalidate>
+									<div data-account-row="location" class="account-row">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Location<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div data-account-value class="account-row-value">Evanston, IL</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields account-fields-2">
+												<div>
+													<label for="account-location" class="form-label visually-hidden"
+														>City and region</label
+													>
+													<input
+														id="account-location"
+														type="text"
+														name="location"
+														value="Evanston, IL"
+														autocomplete="address-level2"
+														class="form-control"
+													/>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div data-account-row="timezone" class="account-row">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Time zone<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div class="account-row-value">
+												<span data-account-value>Central Time (UTC−06:00)</span
+												><span data-account-clock class="account-row-muted"></span>
+											</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<div class="account-fields account-fields-2">
+												<div>
+													<label for="account-timezone" class="form-label visually-hidden"
+														>Time zone</label
+													>
+													<select id="account-timezone" name="timezone" class="form-select">
+														<option value="America/Los_Angeles">
+															Pacific Time (UTC−08:00)
+														</option>
+														<option value="America/Denver">
+															Mountain Time (UTC−07:00)
+														</option>
+														<option value="America/Chicago" selected>
+															Central Time (UTC−06:00)
+														</option>
+														<option value="America/New_York">
+															Eastern Time (UTC−05:00)
+														</option>
+														<option value="America/Sao_Paulo">São Paulo (UTC−03:00)</option>
+														<option value="Europe/London">London (UTC+00:00)</option>
+														<option value="Europe/Berlin">Berlin (UTC+01:00)</option>
+														<option value="Africa/Nairobi">Nairobi (UTC+03:00)</option>
+														<option value="Asia/Kolkata">Bengaluru (UTC+05:30)</option>
+														<option value="Asia/Tokyo">Tokyo (UTC+09:00)</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<div data-account-row="format" class="account-row account-row-group">
+										<div class="account-row-head">
+											<div class="account-row-label">
+												Dates and weeks<span data-account-flag class="account-row-flag"></span>
+											</div>
+											<div data-account-value class="account-row-value">
+												Sep 26, 2026 · weeks start on Sunday
+											</div>
+										</div>
+										<div data-account-fields class="account-row-form" hidden>
+											<fieldset class="account-fieldset">
+												<legend class="form-label">Date format</legend>
+												<div
+													role="radiogroup"
+													class="basalt-choices basalt-choices-compact account-seg"
+												>
+													<label class="basalt-choice"
+														><input
+															type="radio"
+															name="date"
+															value="Sep 26, 2026"
+															checked
+														/><span>Sep 26, 2026</span></label
+													>
+													<label class="basalt-choice"
+														><input type="radio" name="date" value="26 Sep 2026" /><span
+															>26 Sep 2026</span
+														></label
+													>
+													<label class="basalt-choice"
+														><input type="radio" name="date" value="2026-09-26" /><span
+															>2026-09-26</span
+														></label
+													>
+												</div>
+											</fieldset>
+											<fieldset class="account-fieldset mb-0">
+												<legend class="form-label">Weeks start on</legend>
+												<div
+													role="radiogroup"
+													class="basalt-choices basalt-choices-compact account-seg"
+												>
+													<label class="basalt-choice"
+														><input type="radio" name="week" value="Sunday" checked /><span
+															>Sunday</span
+														></label
+													>
+													<label class="basalt-choice"
+														><input type="radio" name="week" value="Monday" /><span
+															>Monday</span
+														></label
+													>
+												</div>
+											</fieldset>
+										</div>
+									</div>
+
+									<div
+										data-account-section-foot
+										class="account-card-foot account-section-foot"
+										hidden
+									>
+										<p
+											data-account-section-status
+											aria-live="polite"
+											class="account-section-status"
+										>
+											No changes yet
+										</p>
+										<div class="account-section-actions">
+											<button
+												data-account-section-cancel
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Cancel
+											</button>
+											<button type="submit" class="btn btn-sm btn-primary">Save</button>
+										</div>
+									</div>
+								</form>
+							</section>
+						</div>
+
+						<!-- Sign-in and security: password, two-factor, backup codes, devices. -->
+						<div
+							id="account-security"
+							role="tabpanel"
+							aria-labelledby="account-tab-security"
+							tabindex="0"
+							class="tab-pane fade"
+						>
+							<!-- Password, two-factor sign-in and backup codes. -->
+							<section aria-labelledby="account-signin-title" class="account-card">
+								<header class="account-card-head">
+									<h2 id="account-signin-title" class="account-card-title">Signing in</h2>
+									<p class="account-card-desc">
+										Your password, the second step after it, and the codes that get you in without
+										your phone.
+									</p>
+								</header>
+
+								<div data-account-row="password" id="account-row-password" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">Password</div>
+										<div class="account-row-value">
+											<span aria-hidden="true" class="account-dots">••••••••••••</span>
+											<span
+												data-account-password-age
+												class="account-row-muted account-row-muted-warn"
+												><i class="bi bi-clock-history"></i>Changed Feb 24, 7 months ago</span
+											>
+										</div>
+										<button
+											data-bs-toggle="modal"
+											data-bs-target="#account-password-dialog"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+										>
+											Change password
+										</button>
+									</div>
+								</div>
+
+								<div data-account-row="twofa" id="account-row-twofa" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">Two-factor sign-in</div>
+										<div class="account-row-value">
+											<span data-account-twofa-pill class="account-pill account-pill-ok">On</span>
+											<span data-account-twofa-text class="account-row-muted"
+												>A code from your authenticator app on every new device or
+												browser.</span
+											>
+										</div>
+										<div class="form-check form-switch account-switch">
+											<input
+												data-account-twofa
+												id="account-twofa-switch"
+												role="switch"
+												type="checkbox"
+												class="form-check-input"
+												checked
+											/>
+											<label for="account-twofa-switch" class="visually-hidden"
+												>Two-factor sign-in</label
+											>
+										</div>
+									</div>
+								</div>
+
+								<div data-account-row="codes" id="account-row-codes" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">Backup codes</div>
+										<div class="account-row-value">
+											<span data-account-codes-left>5 of 8 unused</span>
+											<span class="account-row-muted"
+												>For when your phone is not with you. Each works once.</span
+											>
+										</div>
+										<button
+											data-bs-toggle="modal"
+											data-bs-target="#account-codes-dialog"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+										>
+											View codes
+										</button>
+									</div>
+								</div>
+							</section>
+
+							<!-- Every device signed in right now; an unconfirmed one is flagged. -->
+							<section id="account-devices" aria-labelledby="account-devices-title" class="account-card">
+								<header class="account-card-head account-card-head-split">
+									<div>
+										<h2 id="account-devices-title" class="account-card-title">
+											Where you are signed in
+										</h2>
+										<p class="account-card-desc">Sign out anything you don&#39;t recognize.</p>
+									</div>
+									<button
+										data-account-signout-all
+										data-bs-toggle="modal"
+										data-bs-target="#account-signout-dialog"
+										type="button"
+										class="btn btn-sm btn-outline-danger"
+									>
+										<i class="bi bi-box-arrow-right me-1"></i>Sign out everywhere else
+									</button>
+								</header>
+
+								<div data-account-sessions class="account-sessions">
+									<div data-account-session="mac" class="account-session is-current">
+										<span class="account-session-icon"><i class="bi bi-laptop"></i></span>
+										<div class="account-session-body">
+											<p class="account-session-title">MacBook Pro 16 · Chrome 152</p>
+											<p class="account-session-meta">Evanston, IL · active now</p>
+										</div>
+										<span class="account-pill account-pill-primary">This device</span>
+									</div>
+									<div data-account-session="pixel" class="account-session">
+										<span class="account-session-icon"><i class="bi bi-phone"></i></span>
+										<div class="account-session-body">
+											<p class="account-session-title">Pixel 9 Pro · BillStack app</p>
+											<p class="account-session-meta">Evanston, IL · 2 hours ago</p>
+										</div>
+										<button
+											data-account-session-out
+											type="button"
+											class="btn btn-sm btn-outline-secondary"
+										>
+											Sign out
+										</button>
+									</div>
+									<div data-account-session="cli" data-account-cli class="account-session">
+										<span class="account-session-icon"><i class="bi bi-terminal"></i></span>
+										<div class="account-session-body">
+											<p class="account-session-title">basalt-cli 3.4 token</p>
+											<p class="account-session-meta">
+												Issued for deploys · last used 5 days ago
+											</p>
+										</div>
+										<button
+											data-account-session-out
+											type="button"
+											class="btn btn-sm btn-outline-secondary"
+										>
+											Revoke
+										</button>
+									</div>
+									<div
+										data-account-session="nashua"
+										data-account-flagged
+										class="account-session is-flagged"
+									>
+										<span class="account-session-icon"><i class="bi bi-pc-display"></i></span>
+										<div class="account-session-body">
+											<p class="account-session-title">Windows PC · Edge 150</p>
+											<p class="account-session-meta">
+												Akron, OH · 12 days ago ·
+												<span class="account-session-why">first time from this city</span>
+											</p>
+										</div>
+										<div class="account-session-tools">
+											<button
+												data-account-session-mine
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												It was me
+											</button>
+											<button
+												data-account-session-out
+												type="button"
+												class="btn btn-sm btn-danger"
+											>
+												Sign out
+											</button>
+										</div>
+									</div>
+								</div>
+
+								<footer class="account-card-foot">
+									<span>Every sign-in from the past 90 days, with its IP address and browser.</span>
+									<a href="#" class="btn btn-sm btn-outline-secondary"
+										><i class="bi bi-clock-history me-1"></i>Sign-in history</a
+									>
+								</footer>
+							</section>
+						</div>
+
+						<!-- Notifications: one box per topic and channel, saved as it is ticked. -->
+						<div
+							id="account-notifications"
+							role="tabpanel"
+							aria-labelledby="account-tab-notifications"
+							tabindex="0"
+							class="tab-pane fade"
+						>
+							<!-- Topics down the side, channels across the top. -->
+							<section aria-labelledby="account-notify-title" class="account-card">
+								<header class="account-card-head account-matrix-head">
+									<div class="account-matrix-intro">
+										<div class="account-matrix-headline">
+											<h2 id="account-notify-title" class="account-card-title">
+												What reaches you, and how
+											</h2>
+											<span
+												data-account-notify-saved
+												aria-live="polite"
+												class="account-saved"
+											></span>
+										</div>
+										<p class="account-card-desc">
+											Pick any mix of channels for each kind of message. Every change saves as you
+											make it.
+										</p>
+									</div>
+									<span aria-hidden="true" class="account-matrix-col"
+										><i class="bi bi-envelope"></i>Email</span
+									>
+									<span aria-hidden="true" class="account-matrix-col"
+										><i class="bi bi-phone-vibrate"></i>Push</span
+									>
+									<span aria-hidden="true" class="account-matrix-col"
+										><i class="bi bi-chat-left-text"></i>Text</span
+									>
+								</header>
+
+								<div data-account-matrix class="account-matrix">
+									<p class="account-matrix-group">Your work</p>
+									<div data-account-notify="Mentions" class="account-matrix-row">
+										<div class="account-matrix-what">
+											<p>Mentions</p>
+											<span
+												>A teammate @mentions you on a pull request, an RFC or an incident
+												thread.</span
+											>
+										</div>
+										<label class="account-chan"
+											><input aria-label="Mentions by email" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Mentions by push" type="checkbox" checked /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Mentions by text" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+									<div data-account-notify="Failed deploys" class="account-matrix-row">
+										<div class="account-matrix-what">
+											<p>Failed deploys</p>
+											<span
+												>A production deploy rolls back. The failing step comes attached.</span
+											>
+										</div>
+										<label class="account-chan"
+											><input aria-label="Failed deploys by email" type="checkbox" checked /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Failed deploys by push" type="checkbox" checked /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Failed deploys by text" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+									<div data-account-notify="Severity 1 pages" class="account-matrix-row">
+										<div class="account-matrix-what">
+											<p>Severity 1 pages</p>
+											<span>Every sev-1 page, whether or not you are on call that week.</span>
+										</div>
+										<label class="account-chan"
+											><input aria-label="Severity 1 pages by email" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input
+												aria-label="Severity 1 pages by push"
+												type="checkbox"
+												checked /><span><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input
+												aria-label="Severity 1 pages by text"
+												type="checkbox"
+												checked /><span><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+
+									<p class="account-matrix-group">Releases and incidents</p>
+									<div data-account-notify="Release notes" class="account-matrix-row">
+										<div class="account-matrix-what">
+											<p>Release notes</p>
+											<span
+												>What shipped, what broke and what is going away. First Tuesday of each
+												month.</span
+											>
+										</div>
+										<label class="account-chan"
+											><input aria-label="Release notes by email" type="checkbox" checked /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Release notes by push" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Release notes by text" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+									<div data-account-notify="Incident follow-ups" class="account-matrix-row">
+										<div class="account-matrix-what">
+											<p>Incident follow-ups</p>
+											<span
+												>The written follow-up, within two working days of an incident
+												closing.</span
+											>
+										</div>
+										<label class="account-chan"
+											><input
+												aria-label="Incident follow-ups by email"
+												type="checkbox"
+												checked /><span><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Incident follow-ups by push" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Incident follow-ups by text" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+									<div data-account-notify="Outages" class="account-matrix-row">
+										<div class="account-matrix-what">
+											<p>Outages</p>
+											<span
+												>BillStack posts a partial or full outage to the public status page.</span
+											>
+										</div>
+										<label class="account-chan"
+											><input aria-label="Outages by email" type="checkbox" checked /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Outages by push" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Outages by text" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+
+									<p class="account-matrix-group">Your account</p>
+									<div
+										data-account-notify="Security alerts"
+										data-account-notify-min="1"
+										class="account-matrix-row"
+									>
+										<div class="account-matrix-what">
+											<p>
+												Security alerts
+												<i class="bi bi-lock-fill" title="At least one channel stays on"></i>
+											</p>
+											<span
+												>Your password, email or second step changes. At least one channel stays
+												on.</span
+											>
+										</div>
+										<label class="account-chan"
+											><input
+												aria-label="Security alerts by email"
+												type="checkbox"
+												checked /><span><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Security alerts by push" type="checkbox" /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+										<label class="account-chan"
+											><input aria-label="Security alerts by text" type="checkbox" checked /><span
+												><i class="bi bi-check-lg"></i></span
+										></label>
+									</div>
+								</div>
+
+								<footer class="account-card-foot account-card-foot-plain">
+									<span
+										>Email goes to <b data-account-mirror="email">admin@billstack.app</b>,
+										texts to <b data-account-mirror="phone">+1 (312) 555-0125</b>, and push to the
+										BillStack app on your Pixel 9 Pro.</span
+									>
+								</footer>
+							</section>
+
+							<!-- Quiet hours, edited in place. -->
+							<section aria-labelledby="account-quiet-title" class="account-card">
+								<header class="account-card-head">
+									<h2 id="account-quiet-title" class="account-card-title">Quiet hours</h2>
+									<p class="account-card-desc">
+										Holds push and texts overnight and sends them in the morning. Sev-1 pages and
+										security alerts still come through.
+									</p>
+								</header>
+								<div data-account-row="quiet" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">
+											Hold messages<span data-account-flag class="account-row-flag"></span>
+										</div>
+										<div data-account-value class="account-row-value">
+											10:00 PM to 7:00 AM, every night
+										</div>
+										<button
+											data-account-edit
+											aria-expanded="false"
+											aria-controls="account-form-quiet"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+										>
+											Edit
+										</button>
+									</div>
+									<form
+										data-account-form
+										id="account-form-quiet"
+										class="account-row-form"
+										novalidate
+										hidden
+									>
+										<div class="form-check form-switch mb-3">
+											<input
+												id="account-quiet-on"
+												role="switch"
+												type="checkbox"
+												name="on"
+												class="form-check-input"
+												checked
+											/>
+											<label for="account-quiet-on" class="form-check-label"
+												>Hold push and texts overnight</label
+											>
+										</div>
+										<div data-account-quiet-times class="account-fields account-fields-3">
+											<div>
+												<label for="account-quiet-from" class="form-label">From</label>
+												<select id="account-quiet-from" name="from" class="form-select">
+													<option>8:00 PM</option>
+													<option>9:00 PM</option>
+													<option selected>10:00 PM</option>
+													<option>11:00 PM</option>
+													<option>12:00 AM</option>
+												</select>
+											</div>
+											<div>
+												<label for="account-quiet-to" class="form-label">Until</label>
+												<select id="account-quiet-to" name="to" class="form-select">
+													<option>5:00 AM</option>
+													<option>6:00 AM</option>
+													<option selected>7:00 AM</option>
+													<option>8:00 AM</option>
+													<option>9:00 AM</option>
+												</select>
+											</div>
+											<div>
+												<label for="account-quiet-days" class="form-label">On</label>
+												<select id="account-quiet-days" name="days" class="form-select">
+													<option value="every night" selected>Every night</option>
+													<option value="weeknights only">Weeknights only</option>
+													<option value="weekends only">Weekends only</option>
+												</select>
+											</div>
+										</div>
+										<div class="account-row-actions">
+											<button
+												data-account-cancel
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Cancel
+											</button>
+											<button type="submit" class="btn btn-sm btn-primary">
+												Save quiet hours
+											</button>
+										</div>
+									</form>
+								</div>
+							</section>
+						</div>
+
+						<!-- Plan and billing: the overdue notice, plan and usage, card, invoices. -->
+						<div
+							id="account-billing"
+							role="tabpanel"
+							aria-labelledby="account-tab-billing"
+							tabindex="0"
+							class="tab-pane fade"
+						>
+							<!-- Shown while an invoice is overdue; Pay clears it. -->
+							<div data-account-overdue role="status" class="account-alert">
+								<span aria-hidden="true" class="account-alert-icon"
+									><i class="bi bi-exclamation-circle-fill"></i
+								></span>
+								<p class="account-alert-text">
+									<strong class="account-alert-title">August's invoice for $3,190 is overdue</strong>
+									<span class="account-alert-note">(due Aug 18).</span>
+								</p>
+								<button data-account-pay="#818" type="button" class="btn btn-sm btn-danger">
+									Pay $3,190.00
+								</button>
+							</div>
+
+							<!-- The current plan and how much of it is used. -->
+							<section aria-labelledby="account-plan-title" class="account-card">
+								<div class="account-plan">
+									<div class="account-plan-main">
+										<h2 id="account-plan-title" class="account-plan-name">
+											Max <span class="account-plan-tag">Current plan</span>
+										</h2>
+										<p class="account-plan-what">
+											Audit logs, single sign-on and priority support, with seats added as the
+											company grows.
+										</p>
+										<p class="account-plan-price">
+											$58 per seat a month · next invoice Oct 18, about $3,306
+										</p>
+									</div>
+									<div class="account-plan-actions">
+										<a href="price-tiers.html" class="btn btn-primary"
+											><i class="bi bi-layout-three-columns me-1"></i>Compare plans</a
+										>
+									</div>
+								</div>
+
+								<div class="account-usage">
+									<div class="account-meter">
+										<div class="account-meter-top"><span>Seats</span><b>57 of 60</b></div>
+										<div
+											role="progressbar"
+											aria-label="Seat usage"
+											aria-valuenow="95"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="account-meter-bar"
+										>
+											<span data-account-meter="95"></span>
+										</div>
+										<small>3 free</small>
+									</div>
+									<div class="account-meter">
+										<div class="account-meter-top"><span>Storage</span><b>1.14 of 2 TB</b></div>
+										<div
+											role="progressbar"
+											aria-label="Storage usage"
+											aria-valuenow="57"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="account-meter-bar"
+										>
+											<span data-account-meter="57"></span>
+										</div>
+										<small>860 GB free</small>
+									</div>
+									<div class="account-meter is-high">
+										<div class="account-meter-top"><span>API calls</span><b>3.4M of 5M</b></div>
+										<div
+											role="progressbar"
+											aria-label="API call usage"
+											aria-valuenow="68"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="account-meter-bar"
+										>
+											<span data-account-meter="68"></span>
+										</div>
+										<small>Resets Oct 18</small>
+									</div>
+									<div class="account-meter">
+										<div class="account-meter-top"><span>Exports</span><b>118 of 200</b></div>
+										<div
+											role="progressbar"
+											aria-label="Export usage"
+											aria-valuenow="59"
+											aria-valuemin="0"
+											aria-valuemax="100"
+											class="account-meter-bar"
+										>
+											<span data-account-meter="59"></span>
+										</div>
+										<small>Resets Oct 18</small>
+									</div>
+								</div>
+							</section>
+
+							<!-- Card on file and the billing email. -->
+							<section aria-labelledby="account-pay-title" class="account-card">
+								<header class="account-card-head">
+									<h2 id="account-pay-title" class="account-card-title">How you pay</h2>
+									<p class="account-card-desc">
+										Billed monthly on the 18th: that month's seat count times the seat price.
+									</p>
+								</header>
+
+								<div data-account-row="card" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">Card</div>
+										<div class="account-row-value">
+											<span data-account-card-brand class="account-minicard">VISA</span>
+											<span
+												><span data-account-card-text>Visa ending 7318</span
+												><span data-account-card-meta class="account-row-muted"
+													>Expires 04/30 · Atik Masud</span
+												></span
+											>
+										</div>
+										<button
+											data-bs-toggle="modal"
+											data-bs-target="#account-card-dialog"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+										>
+											Replace card
+										</button>
+									</div>
+								</div>
+
+								<div data-account-row="billemail" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">
+											Invoices go to<span data-account-flag class="account-row-flag"></span>
+										</div>
+										<div data-account-value class="account-row-value">billing@fieldline.app</div>
+										<button
+											data-account-edit
+											aria-expanded="false"
+											aria-controls="account-form-bill-email"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+										>
+											Edit
+										</button>
+									</div>
+									<form
+										data-account-form
+										id="account-form-bill-email"
+										class="account-row-form"
+										novalidate
+										hidden
+									>
+										<div class="account-fields account-fields-2">
+											<div>
+												<label for="account-bill-email" class="form-label">Billing email</label>
+												<input
+													id="account-bill-email"
+													type="email"
+													name="billemail"
+													value="billing@fieldline.app"
+													class="form-control"
+													required
+												/>
+												<div class="invalid-feedback">
+													That does not look like an email address.
+												</div>
+											</div>
+										</div>
+										<div class="account-row-actions">
+											<button
+												data-account-cancel
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Cancel
+											</button>
+											<button type="submit" class="btn btn-sm btn-primary">
+												Save billing email
+											</button>
+										</div>
+									</form>
+								</div>
+							</section>
+
+							<!-- Past invoices, each with a PDF. -->
+							<section aria-labelledby="account-invoices-title" class="account-card">
+								<header class="account-card-head account-card-head-split">
+									<div>
+										<h2 id="account-invoices-title" class="account-card-title">Invoices</h2>
+										<p class="account-card-desc">
+											The last five months. Each is a PDF with the seat count on it.
+										</p>
+									</div>
+									<button
+										data-account-invoice="all"
+										type="button"
+										class="btn btn-sm btn-outline-secondary"
+									>
+										<i class="bi bi-file-earmark-zip me-1"></i>Download all
+									</button>
+								</header>
+								<div class="account-invoices">
+									<div class="account-invoice">
+										<div class="account-invoice-id">
+											<a href="invoice-details.html" class="account-invoice-link">#918</a
+											><span>Sep 18, 2026</span>
+										</div>
+										<span class="account-invoice-seats">57 seats</span>
+										<span class="account-invoice-amount">$3,306.00</span>
+										<span class="account-pill account-pill-warn">Part paid</span>
+										<button
+											data-account-invoice="#918"
+											aria-label="Download #918"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-invoice-get"
+										>
+											<i class="bi bi-download"></i>
+										</button>
+									</div>
+									<div data-account-invoice-row="#818" class="account-invoice">
+										<div class="account-invoice-id">
+											<a href="invoice-details.html" class="account-invoice-link">#818</a
+											><span>Aug 18, 2026</span>
+										</div>
+										<span class="account-invoice-seats">55 seats</span>
+										<span class="account-invoice-amount">$3,190.00</span>
+										<span data-account-invoice-status class="account-pill account-pill-danger"
+											>Overdue</span
+										>
+										<button
+											data-account-invoice="#818"
+											aria-label="Download #818"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-invoice-get"
+										>
+											<i class="bi bi-download"></i>
+										</button>
+									</div>
+									<div class="account-invoice">
+										<div class="account-invoice-id">
+											<a href="invoice-details.html" class="account-invoice-link">#718</a
+											><span>Jul 18, 2026</span>
+										</div>
+										<span class="account-invoice-seats">54 seats</span>
+										<span class="account-invoice-amount">$3,132.00</span>
+										<span class="account-pill account-pill-ok">Paid</span>
+										<button
+											data-account-invoice="#718"
+											aria-label="Download #718"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-invoice-get"
+										>
+											<i class="bi bi-download"></i>
+										</button>
+									</div>
+									<div class="account-invoice">
+										<div class="account-invoice-id">
+											<a href="invoice-details.html" class="account-invoice-link">#618</a
+											><span>Jun 18, 2026</span>
+										</div>
+										<span class="account-invoice-seats">52 seats</span>
+										<span class="account-invoice-amount">$3,016.00</span>
+										<span class="account-pill account-pill-ok">Paid</span>
+										<button
+											data-account-invoice="#618"
+											aria-label="Download #618"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-invoice-get"
+										>
+											<i class="bi bi-download"></i>
+										</button>
+									</div>
+									<div class="account-invoice">
+										<div class="account-invoice-id">
+											<a href="invoice-details.html" class="account-invoice-link">#518</a
+											><span>May 18, 2026</span>
+										</div>
+										<span class="account-invoice-seats">51 seats</span>
+										<span class="account-invoice-amount">$2,958.00</span>
+										<span class="account-pill account-pill-ok">Paid</span>
+										<button
+											data-account-invoice="#518"
+											aria-label="Download #518"
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-invoice-get"
+										>
+											<i class="bi bi-download"></i>
+										</button>
+									</div>
+								</div>
+							</section>
+						</div>
+
+						<!-- Team: who has access, their roles and the seats they take. -->
+						<div
+							id="account-team"
+							role="tabpanel"
+							aria-labelledby="account-tab-team"
+							tabindex="0"
+							class="tab-pane fade"
+						>
+							<!-- Members and pending invites. -->
+							<section aria-labelledby="account-team-title" class="account-card">
+								<header class="account-card-head account-card-head-split">
+									<div>
+										<h2 id="account-team-title" class="account-card-title">People on your plan</h2>
+										<p class="account-card-desc">
+											<span data-account-seats>57 of 60 seats in use</span>. Six of the people on
+											it are here.
+										</p>
+									</div>
+									<button
+										data-bs-toggle="modal"
+										data-bs-target="#account-invite-dialog"
+										type="button"
+										class="btn btn-sm btn-primary"
+									>
+										<i class="bi bi-person-plus me-1"></i>Invite people
+									</button>
+								</header>
+
+								<div data-account-members class="account-members">
+									<div class="account-member">
+										<span data-tone="1" class="basalt-avatar basalt-avatar-sm account-member-avatar"
+											>AM</span
+										>
+										<div class="account-member-who">
+											<p>
+												Atik Masud
+												<span class="account-pill account-pill-primary">You</span>
+											</p>
+											<span>admin@billstack.app</span>
+										</div>
+										<span class="account-member-role account-member-role-fixed"
+											><i class="bi bi-lock"></i>Super Admin</span
+										>
+										<span class="account-pill account-pill-ok">Active</span>
+										<span class="account-member-tools account-member-note"
+											>Can't remove yourself</span
+										>
+									</div>
+									<div class="account-member">
+										<span data-tone="6" class="basalt-avatar basalt-avatar-sm account-member-avatar"
+											>RC</span
+										>
+										<div class="account-member-who">
+											<p>Ruth Christensen</p>
+											<span>ruth.christensen@fieldline.app</span>
+										</div>
+										<span class="account-member-role account-member-role-fixed"
+											><i class="bi bi-lock"></i>Super Admin</span
+										>
+										<span class="account-pill account-pill-ok">Active</span>
+										<span class="account-member-tools account-member-note">Super Admins stay</span>
+									</div>
+									<div data-account-member class="account-member">
+										<span data-tone="3" class="basalt-avatar basalt-avatar-sm account-member-avatar"
+											>KM</span
+										>
+										<div class="account-member-who">
+											<p>Kirk Mathis</p>
+											<span>kirk.mathis@fieldline.app</span>
+										</div>
+										<select
+											data-account-role
+											aria-label="Role for Kirk Mathis"
+											class="form-select form-select-sm account-member-role"
+										>
+											<option>Super Admin</option>
+											<option selected>Admin</option>
+											<option>Editor</option>
+											<option>Viewer</option>
+											<option>Guest</option>
+											<option>Finance Manager</option>
+										</select>
+										<span class="account-pill account-pill-ok">Active</span>
+										<div class="account-member-tools">
+											<button
+												data-account-remove
+												type="button"
+												class="btn btn-sm btn-outline-danger"
+											>
+												Remove
+											</button>
+										</div>
+									</div>
+									<div data-account-member class="account-member">
+										<span data-tone="2" class="basalt-avatar basalt-avatar-sm account-member-avatar"
+											>RR</span
+										>
+										<div class="account-member-who">
+											<p>Randall Rhodes</p>
+											<span>randall.rhodes@fieldline.app</span>
+										</div>
+										<select
+											data-account-role
+											aria-label="Role for Randall Rhodes"
+											class="form-select form-select-sm account-member-role"
+										>
+											<option>Super Admin</option>
+											<option>Admin</option>
+											<option selected>Editor</option>
+											<option>Viewer</option>
+											<option>Guest</option>
+											<option>Finance Manager</option>
+										</select>
+										<span class="account-pill account-pill-warn">Paused</span>
+										<div class="account-member-tools">
+											<button
+												data-account-remove
+												type="button"
+												class="btn btn-sm btn-outline-danger"
+											>
+												Remove
+											</button>
+										</div>
+									</div>
+									<div data-account-member class="account-member">
+										<span data-tone="5" class="basalt-avatar basalt-avatar-sm account-member-avatar"
+											>RD</span
+										>
+										<div class="account-member-who">
+											<p>Robyn Daniels</p>
+											<span>robyn.daniels@fieldline.app</span>
+										</div>
+										<select
+											data-account-role
+											aria-label="Role for Robyn Daniels"
+											class="form-select form-select-sm account-member-role"
+										>
+											<option>Super Admin</option>
+											<option>Admin</option>
+											<option>Editor</option>
+											<option>Viewer</option>
+											<option>Guest</option>
+											<option selected>Finance Manager</option>
+										</select>
+										<span class="account-pill account-pill-ok">Active</span>
+										<div class="account-member-tools">
+											<button
+												data-account-remove
+												type="button"
+												class="btn btn-sm btn-outline-danger"
+											>
+												Remove
+											</button>
+										</div>
+									</div>
+									<div data-account-member class="account-member">
+										<span data-tone="4" class="basalt-avatar basalt-avatar-sm account-member-avatar"
+											>WA</span
+										>
+										<div class="account-member-who">
+											<p>Wren Abbott</p>
+											<span>wren.abbott@fieldline.app</span>
+										</div>
+										<select
+											data-account-role
+											aria-label="Role for Wren Abbott"
+											class="form-select form-select-sm account-member-role"
+										>
+											<option>Super Admin</option>
+											<option>Admin</option>
+											<option>Editor</option>
+											<option selected>Viewer</option>
+											<option>Guest</option>
+											<option>Finance Manager</option>
+										</select>
+										<span class="account-pill account-pill-info">Invited</span>
+										<div class="account-member-tools">
+											<button
+												data-account-resend
+												type="button"
+												class="btn btn-sm btn-outline-secondary"
+											>
+												Resend</button
+											><button
+												data-account-remove
+												type="button"
+												class="btn btn-sm btn-outline-danger"
+											>
+												Remove
+											</button>
+										</div>
+									</div>
+								</div>
+
+								<footer class="account-card-foot">
+									<span>Everyone else, with their last sign-in and what they can open.</span>
+									<a href="#" class="btn btn-sm btn-outline-secondary"
+										><i class="bi bi-people me-1"></i>All 57 people</a
+									>
+								</footer>
+							</section>
+						</div>
+
+						<!-- Your data: take a copy, pause the account or delete it. -->
+						<div
+							id="account-data"
+							role="tabpanel"
+							aria-labelledby="account-tab-data"
+							tabindex="0"
+							class="tab-pane fade"
+						>
+							<!-- A full export, sent as a ZIP. -->
+							<section aria-labelledby="account-export-title" class="account-card">
+								<header class="account-card-head">
+									<h2 id="account-export-title" class="account-card-title">Take a copy</h2>
+									<p class="account-card-desc">
+										Safe to do any time. Nothing in your account changes.
+									</p>
+								</header>
+								<div data-account-row="export" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">Export</div>
+										<div class="account-row-value account-row-value-stack">
+											<span data-account-export-text
+												>Your notes, saved views, uploads and audit log, as a ZIP of JSON
+												files.</span
+											>
+											<span data-account-export-meta class="account-row-muted"
+												>Usually ready within the hour. We email the link to
+												admin@billstack.app.</span
+											>
+										</div>
+										<button
+											data-account-export
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+										>
+											<i class="bi bi-download me-1"></i>Request export
+										</button>
+									</div>
+								</div>
+							</section>
+
+							<!-- Deactivate or delete, set apart in red. -->
+							<section aria-labelledby="account-leave-title" class="account-card account-card-danger">
+								<header class="account-card-head">
+									<h2 id="account-leave-title" class="account-card-title">
+										<i class="bi bi-exclamation-triangle"></i>Leave BillStack
+									</h2>
+									<p class="account-card-desc">
+										Both of these sign you out straight away. Each asks you to confirm before
+										anything happens.
+									</p>
+								</header>
+								<div data-account-row="deactivate" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">
+											Deactivate<span class="account-pill account-pill-ok account-row-tag"
+												>Can be undone</span
+											>
+										</div>
+										<div class="account-row-value account-row-value-stack">
+											<span>Frees your seat and stops every notification.</span>
+											<span class="account-row-muted"
+												>Everything you made stays. Sign in again to pick up where you left
+												off.</span
+											>
+										</div>
+										<button
+											data-bs-toggle="modal"
+											data-bs-target="#account-deactivate-dialog"
+											type="button"
+											class="btn btn-sm btn-outline-danger account-row-edit"
+										>
+											Deactivate
+										</button>
+									</div>
+								</div>
+								<div data-account-row="delete" class="account-row">
+									<div class="account-row-head">
+										<div class="account-row-label">
+											Delete<span class="account-pill account-pill-danger account-row-tag"
+												>Permanent</span
+											>
+										</div>
+										<div class="account-row-value account-row-value-stack">
+											<span data-account-delete-text
+												>Removes your account and everything in it after 30 days.</span
+											>
+											<span data-account-delete-meta class="account-row-muted"
+												>Until then you can cancel. After that, nothing can be brought
+												back.</span
+											>
+										</div>
+										<button
+											data-account-delete-open
+											data-bs-toggle="modal"
+											data-bs-target="#account-delete-dialog"
+											type="button"
+											class="btn btn-sm btn-danger account-row-edit"
+										>
+											Delete account
+										</button>
+										<button
+											data-account-delete-cancel
+											type="button"
+											class="btn btn-sm btn-outline-secondary account-row-edit"
+											hidden
+										>
+											Cancel deletion
+										</button>
+									</div>
+								</div>
+							</section>
+						</div>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Dialogs opened from the rows above; my-account.js fills and resets them. -->
+
+		<!-- A new password, with a strength meter and an option to sign out elsewhere. -->
+		<div
+			id="account-password-dialog"
+			role="dialog"
+			aria-labelledby="account-password-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-account-password-form class="modal-content" novalidate>
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-key"></i></span>
+						<div>
+							<h2 id="account-password-title" class="account-dialog-title">Change your password</h2>
+							<p class="account-dialog-sub">
+								Twelve characters or more, and not one you use anywhere else.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<label for="account-pw-current" class="form-label">Current password</label>
+						<div class="account-reveal">
+							<input
+								id="account-pw-current"
+								type="password"
+								autocomplete="current-password"
+								class="form-control"
+								required
+							/>
+							<button
+								data-account-reveal
+								aria-label="Show password"
+								type="button"
+								class="account-reveal-btn"
+							>
+								<i class="bi bi-eye"></i>
+							</button>
+							<div class="invalid-feedback">Enter the password you use now.</div>
+						</div>
+
+						<label for="account-pw-new" class="form-label">New password</label>
+						<div class="account-reveal">
+							<input
+								data-account-pw-new
+								id="account-pw-new"
+								aria-describedby="account-pw-rules"
+								type="password"
+								autocomplete="new-password"
+								class="form-control"
+								required
+								minlength="12"
+							/>
+							<button
+								data-account-reveal
+								aria-label="Show password"
+								type="button"
+								class="account-reveal-btn"
+							>
+								<i class="bi bi-eye"></i>
+							</button>
+						</div>
+						<div data-account-strength data-score="0" class="account-strength">
+							<div aria-hidden="true" class="account-strength-bar">
+								<span></span><span></span><span></span>
+							</div>
+							<span data-account-strength-label class="account-strength-label">Nothing typed yet</span>
+						</div>
+						<ul data-account-rules id="account-pw-rules" class="account-rules">
+							<li data-rule="length"><i class="bi"></i>At least 12 characters</li>
+							<li data-rule="mixed"><i class="bi"></i>Not a run like 1234, abcd or aaa</li>
+							<li data-rule="name"><i class="bi"></i>Not your name or email</li>
+						</ul>
+
+						<label for="account-pw-confirm" class="form-label">Type it again</label>
+						<input
+							data-account-pw-confirm
+							id="account-pw-confirm"
+							type="password"
+							autocomplete="new-password"
+							class="form-control"
+							required
+						/>
+						<p data-account-match aria-live="polite" class="account-match"></p>
+
+						<label class="account-check-line">
+							<input data-account-pw-signout type="checkbox" class="form-check-input" checked />
+							<span
+								>Sign out my other devices too <em data-account-pw-signout-count>(3 of them)</em></span
+							>
+						</label>
+					</div>
+					<div class="account-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button data-account-pw-submit type="submit" class="btn btn-primary" disabled>
+							Change password
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Two-factor both ways: data-mode="on" sets it up, "off" confirms turning
+       it off. Any six digits pass as a code in the demo. -->
+		<div
+			data-mode="off"
+			id="account-twofa-dialog"
+			role="dialog"
+			aria-labelledby="account-twofa-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-account-twofa-form class="modal-content" novalidate>
+					<div class="account-dialog-head">
+						<span data-account-twofa-icon class="account-dialog-icon"
+							><i class="bi bi-shield-exclamation"></i
+						></span>
+						<div>
+							<h2 data-account-twofa-title id="account-twofa-title" class="account-dialog-title">
+								Turn off two-factor sign-in?
+							</h2>
+							<p data-account-twofa-sub class="account-dialog-sub">
+								After this, anyone who learns your password can sign in as you.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<div data-account-twofa-setup class="account-setup">
+							<div
+								data-account-qr
+								aria-label="Setup code for your authenticator app"
+								role="img"
+								class="account-qr"
+							></div>
+							<ol class="account-setup-steps">
+								<li>Open your authenticator app and add an account.</li>
+								<li>
+									Scan this code, or type the key instead:
+									<span class="account-key"
+										><code data-account-key>JBSW Y3DP EHPK 3PXP</code
+										><button
+											data-account-copy-key
+											type="button"
+											class="btn btn-sm btn-outline-secondary"
+										>
+											<i class="bi bi-copy me-1"></i>Copy
+										</button></span
+									>
+								</li>
+								<li>Type the six digits it shows below.</li>
+							</ol>
+						</div>
+						<ul data-account-twofa-risks class="account-consequences">
+							<li>
+								<i class="bi bi-unlock"></i
+								><span>A password alone opens your account, from any browser.</span>
+							</li>
+							<li>
+								<i class="bi bi-trash3"></i
+								><span data-account-twofa-codes>Your 5 unused backup codes stop working.</span>
+							</li>
+							<li><i class="bi bi-shield-x"></i><span>Your security checkup drops a step.</span></li>
+						</ul>
+						<label data-account-twofa-label for="account-twofa-code" class="form-label"
+							>To confirm, enter the code from your authenticator app</label
+						>
+						<input
+							data-account-twofa-code
+							id="account-twofa-code"
+							type="text"
+							autocomplete="one-time-code"
+							placeholder="000000"
+							class="form-control account-code"
+							inputmode="numeric"
+							maxlength="6"
+						/>
+					</div>
+					<div class="account-dialog-foot">
+						<button
+							data-account-twofa-cancel
+							data-bs-dismiss="modal"
+							type="button"
+							class="btn btn-outline-secondary"
+						>
+							Keep it on
+						</button>
+						<button data-account-twofa-submit type="submit" class="btn btn-danger" disabled>
+							Turn off
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- The eight backup codes, to copy, download or replace with a new set. -->
+		<div
+			id="account-codes-dialog"
+			role="dialog"
+			aria-labelledby="account-codes-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-life-preserver"></i></span>
+						<div>
+							<h2 id="account-codes-title" class="account-dialog-title">Your backup codes</h2>
+							<p class="account-dialog-sub">
+								Each gets you in once without your phone. Keep them somewhere other than this laptop.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<ol data-account-codes class="account-codes">
+							<li class="is-used"><code>4827-1930</code><span>Used Jul 2</span></li>
+							<li><code>7715-0264</code></li>
+							<li class="is-used"><code>3091-5582</code><span>Used Aug 9</span></li>
+							<li><code>6620-4417</code></li>
+							<li><code>1958-3306</code></li>
+							<li class="is-used"><code>8043-7729</code><span>Used Sep 1</span></li>
+							<li><code>2264-9185</code></li>
+							<li><code>5391-0873</code></li>
+						</ol>
+						<p data-account-codes-meta class="account-dialog-meta">Issued Jun 4, 2026 · 5 of 8 unused</p>
+						<div data-account-codes-confirm class="account-confirmstrip" hidden>
+							<p>
+								<i class="bi bi-exclamation-triangle"></i
+								><span
+									>The <b data-account-codes-unused>5</b> unused codes above stop working the moment
+									you make new ones.</span
+								>
+							</p>
+							<div>
+								<button data-account-codes-keep type="button" class="btn btn-sm btn-outline-secondary">
+									Keep these
+								</button>
+								<button data-account-codes-make type="button" class="btn btn-sm btn-primary">
+									Make new codes
+								</button>
+							</div>
+						</div>
+					</div>
+					<div class="account-dialog-foot account-dialog-foot-spread">
+						<button data-account-codes-regen type="button" class="btn btn-outline-secondary">
+							<i class="bi bi-arrow-repeat me-1"></i>Make new codes
+						</button>
+						<div class="account-dialog-foot-group">
+							<button data-account-codes-copy type="button" class="btn btn-outline-secondary">
+								<i class="bi bi-copy me-1"></i>Copy
+							</button>
+							<button data-account-codes-download type="button" class="btn btn-primary">
+								<i class="bi bi-download me-1"></i>Download
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Signs out every other device after a press and hold. -->
+		<div
+			id="account-signout-dialog"
+			role="dialog"
+			aria-labelledby="account-signout-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog account-dialog-danger"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<div class="modal-content">
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-box-arrow-right"></i></span>
+						<div>
+							<h2 id="account-signout-title" class="account-dialog-title">Sign out everywhere else?</h2>
+							<p class="account-dialog-sub">
+								Every device below has to sign in again with your password and a code. This MacBook
+								stays signed in.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<ul data-account-signout-list class="account-goinglist"></ul>
+						<p data-account-signout-cli class="account-warnline">
+							<i class="bi bi-terminal"></i
+							><span
+								>The basalt-cli token stops working too, so deploy scripts that use it fail until
+								someone issues a new one.</span
+							>
+						</p>
+					</div>
+					<div class="account-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button
+							data-account-hold
+							aria-describedby="account-hold-hint"
+							type="button"
+							class="btn btn-danger account-hold"
+						>
+							<span aria-hidden="true" class="account-hold-fill"></span>
+							<span data-account-hold-text class="account-hold-text">Hold to sign out 3 devices</span>
+						</button>
+					</div>
+					<p id="account-hold-hint" class="account-dialog-hint">
+						Press and hold the button, or hold Enter, for a second and a half.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Invites by email address, with the role picked from tiles. -->
+		<div
+			id="account-invite-dialog"
+			role="dialog"
+			aria-labelledby="account-invite-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered modal-lg">
+				<form data-account-invite-form class="modal-content" novalidate>
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-person-plus"></i></span>
+						<div>
+							<h2 id="account-invite-title" class="account-dialog-title">Invite people</h2>
+							<p class="account-dialog-sub">
+								They get an email with a link that works for seven days. A seat is only used once they
+								accept.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<label for="account-invite-emails" class="form-label">Email addresses</label>
+						<input
+							data-account-invite-emails
+							id="account-invite-emails"
+							type="text"
+							placeholder="name@company.com, another@company.com"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<div data-account-invitees aria-live="polite" class="account-invitees"></div>
+
+						<fieldset class="account-roles">
+							<legend class="form-label">They join as</legend>
+							<div class="basalt-choices account-roles-grid">
+								<label class="basalt-choice"
+									><input
+										data-desc="Everything, including billing and removing people. Keep this to two or three."
+										type="radio"
+										name="inviteRole"
+										value="Super Admin"
+									/><span class="account-role-icon"><i class="bi bi-shield-lock"></i></span
+									><span>Super Admin</span></label
+								>
+								<label class="basalt-choice"
+									><input
+										data-desc="Manages people, boards and data sources. Cannot see billing."
+										type="radio"
+										name="inviteRole"
+										value="Admin"
+									/><span class="account-role-icon"><i class="bi bi-person-gear"></i></span
+									><span>Admin</span></label
+								>
+								<label class="basalt-choice"
+									><input
+										data-desc="Builds and edits boards and reports. Cannot invite anyone."
+										type="radio"
+										name="inviteRole"
+										value="Editor"
+										checked
+									/><span class="account-role-icon"><i class="bi bi-pencil-square"></i></span
+									><span>Editor</span></label
+								>
+								<label class="basalt-choice"
+									><input
+										data-desc="Opens every board and report, and comments. Changes nothing."
+										type="radio"
+										name="inviteRole"
+										value="Viewer"
+									/><span class="account-role-icon"><i class="bi bi-eye"></i></span
+									><span>Viewer</span></label
+								>
+								<label class="basalt-choice"
+									><input
+										data-desc="Invoices, payments and usage. Nothing else in the workspace."
+										type="radio"
+										name="inviteRole"
+										value="Finance Manager"
+									/><span class="account-role-icon"><i class="bi bi-receipt"></i></span
+									><span>Finance Manager</span></label
+								>
+								<label class="basalt-choice"
+									><input
+										data-desc="Only the boards someone shares with them. Good for outside partners."
+										type="radio"
+										name="inviteRole"
+										value="Guest"
+									/><span class="account-role-icon"><i class="bi bi-person-badge"></i></span
+									><span>Guest</span></label
+								>
+							</div>
+							<p data-account-role-desc class="account-roles-desc">
+								Builds and edits boards and reports. Cannot invite anyone.
+							</p>
+						</fieldset>
+					</div>
+					<div class="account-dialog-foot account-dialog-foot-spread">
+						<span data-account-invite-seats class="account-dialog-meta mb-0">3 seats free</span>
+						<div class="account-dialog-foot-group">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button data-account-invite-submit type="submit" class="btn btn-primary" disabled>
+								<i class="bi bi-send me-1"></i><span data-account-invite-label>Send invite</span>
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Swaps the card on file while a card face previews it. -->
+		<div
+			id="account-card-dialog"
+			role="dialog"
+			aria-labelledby="account-card-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-account-card-form class="modal-content" novalidate>
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-credit-card"></i></span>
+						<div>
+							<h2 id="account-card-title" class="account-dialog-title">Replace your card</h2>
+							<p class="account-dialog-sub">New and overdue invoices go on this card.</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<div data-account-cardface aria-hidden="true" class="account-cardface">
+							<div class="account-cardface-top">
+								<span class="account-cardface-chip"></span><b data-account-cardface-brand>Card</b>
+							</div>
+							<div data-account-cardface-number class="account-cardface-number">•••• •••• •••• ••••</div>
+							<div class="account-cardface-foot">
+								<span data-account-cardface-name>Atik Masud</span
+								><span data-account-cardface-exp>MM/YY</span>
+							</div>
+						</div>
+						<div class="account-fields account-fields-card">
+							<div class="account-fields-wide">
+								<label for="account-card-number" class="form-label">Card number</label>
+								<input
+									data-account-card-number
+									id="account-card-number"
+									type="text"
+									autocomplete="cc-number"
+									placeholder="1234 1234 1234 1234"
+									class="form-control"
+									inputmode="numeric"
+									maxlength="23"
+									required
+								/>
+								<div class="invalid-feedback">That card number does not add up. Check the digits.</div>
+							</div>
+							<div class="account-fields-wide">
+								<label for="account-card-name" class="form-label">Name on card</label>
+								<input
+									data-account-card-name
+									id="account-card-name"
+									type="text"
+									autocomplete="cc-name"
+									value="Atik Masud"
+									class="form-control"
+									required
+								/>
+								<div class="invalid-feedback">Add the name printed on the card.</div>
+							</div>
+							<div>
+								<label for="account-card-exp" class="form-label">Expires</label>
+								<input
+									data-account-card-exp
+									id="account-card-exp"
+									type="text"
+									autocomplete="cc-exp"
+									placeholder="MM/YY"
+									class="form-control"
+									inputmode="numeric"
+									maxlength="5"
+									required
+								/>
+								<div class="invalid-feedback">Use a future month, like 08/29.</div>
+							</div>
+							<div>
+								<label for="account-card-cvc" class="form-label">Security code</label>
+								<input
+									id="account-card-cvc"
+									type="text"
+									autocomplete="cc-csc"
+									placeholder="3 or 4 digits"
+									pattern="[0-9]{3,4}"
+									class="form-control"
+									inputmode="numeric"
+									maxlength="4"
+									required
+								/>
+								<div class="invalid-feedback">3 digits, or 4 on Amex.</div>
+							</div>
+							<div>
+								<label for="account-card-zip" class="form-label">ZIP code</label>
+								<input
+									id="account-card-zip"
+									type="text"
+									autocomplete="postal-code"
+									value="97209"
+									class="form-control"
+									required
+								/>
+								<div class="invalid-feedback">Add the billing ZIP code.</div>
+							</div>
+						</div>
+					</div>
+					<div class="account-dialog-foot account-dialog-foot-spread">
+						<span class="account-dialog-meta mb-0"
+							><i class="bi bi-lock me-1"></i>Sent straight to the payment processor</span
+						>
+						<div class="account-dialog-foot-group">
+							<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+								Cancel
+							</button>
+							<button type="submit" class="btn btn-primary">Save card</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Pauses the account once the password is entered. -->
+		<div
+			id="account-deactivate-dialog"
+			role="dialog"
+			aria-labelledby="account-deactivate-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog account-dialog-warning"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-account-deactivate-form class="modal-content" novalidate>
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-pause-circle"></i></span>
+						<div>
+							<h2 id="account-deactivate-title" class="account-dialog-title">Deactivate your account?</h2>
+							<p class="account-dialog-sub">
+								A pause, not a goodbye. Sign in again and everything is where you left it.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<div class="account-split">
+							<div class="account-split-col">
+								<p class="account-split-head"><i class="bi bi-arrow-right-circle"></i>Right away</p>
+								<ul>
+									<li>You are signed out on every device</li>
+									<li>Your seat is freed, so the next invoice drops by $58</li>
+									<li>Notifications stop, security texts included</li>
+								</ul>
+							</div>
+							<div class="account-split-col account-split-col-keep">
+								<p class="account-split-head"><i class="bi bi-archive"></i>Kept for you</p>
+								<ul>
+									<li>Your boards, notes and saved views</li>
+									<li>Your name on everything you signed off</li>
+									<li>Your settings on this page</li>
+								</ul>
+							</div>
+						</div>
+						<label for="account-deactivate-pw" class="form-label">Enter your password to confirm</label>
+						<input
+							data-account-deactivate-pw
+							id="account-deactivate-pw"
+							type="password"
+							autocomplete="current-password"
+							class="form-control"
+							required
+						/>
+						<div class="invalid-feedback">Enter your password.</div>
+					</div>
+					<div class="account-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+							Stay active
+						</button>
+						<button data-account-deactivate-submit type="submit" class="btn btn-danger" disabled>
+							Deactivate account
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Deletes the account once its name is typed out. -->
+		<div
+			data-account-expected="john-armstrong"
+			id="account-delete-dialog"
+			role="dialog"
+			aria-labelledby="account-delete-title"
+			aria-hidden="true"
+			tabindex="-1"
+			class="modal fade account-dialog account-dialog-danger"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form data-account-delete-form class="modal-content" novalidate>
+					<div class="account-dialog-head">
+						<span class="account-dialog-icon"><i class="bi bi-trash3"></i></span>
+						<div>
+							<h2 id="account-delete-title" class="account-dialog-title">Delete your account?</h2>
+							<p class="account-dialog-sub">
+								You have 30 days to change your mind. After that it is gone for good.
+							</p>
+						</div>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</div>
+					<div class="account-dialog-body">
+						<p class="account-dialog-label">What goes</p>
+						<ul class="account-losing">
+							<li><b>1,318</b><span>notes and comments</span></li>
+							<li><b>64</b><span>boards and saved views</span></li>
+							<li><b>3.2 GB</b><span>of uploaded files</span></li>
+						</ul>
+						<div class="account-when">
+							<div><span>Today</span><b>Signed out and locked</b></div>
+							<div><span>Oct 26, 2026</span><b>Deleted for good</b></div>
+						</div>
+						<p class="account-warnline account-warnline-soft">
+							<i class="bi bi-people"></i
+							><span
+								>You are a Super Admin. Derek Haas stays on as Super Admin, so the workspace keeps an
+								owner.</span
+							>
+						</p>
+						<div data-account-export-first class="account-export-first">
+							<span><i class="bi bi-download me-1"></i>No export on file yet.</span>
+							<button data-account-export type="button" class="btn btn-sm btn-outline-secondary">
+								Request export first
+							</button>
+						</div>
+						<label for="account-delete-input" class="form-label"
+							>Type <code class="account-typeme">john-armstrong</code> to confirm</label
+						>
+						<input
+							data-account-delete-input
+							id="account-delete-input"
+							type="text"
+							autocomplete="off"
+							class="form-control"
+							spellcheck="false"
+						/>
+					</div>
+					<div class="account-dialog-foot">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">
+							Keep my account
+						</button>
+						<button data-account-delete-confirm type="submit" class="btn btn-danger" disabled>
+							<i class="bi bi-trash3 me-1"></i>Delete my account
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/my-account.js" defer></script>
+	</body>
+
+</html>

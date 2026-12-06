@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Invoice Details · BillStack</title>
+		<meta
+			name="description"
+			content="One invoice as the customer sees it, with its payments, activity and attachments."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/add-ons/datepicker.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/invoice-details.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc">
+		<a
+			href="#basalt-stage"
+			class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white"
+			>Skip to the page content</a
+		>
+
+		<!-- The main menu. Each page carries its own copy, so the lit link and the
+       open sections are set in the markup of that page. -->
+		<aside id="basalt-mainmenu" aria-label="Sidebar" class="basalt-mainmenu">
+			<div class="basalt-mainmenu-top">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="basalt-logo">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" class="basalt-logo-art"><defs><linearGradient id="basalt-logo-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" class="basalt-logo-fade-a"/><stop offset="100%" class="basalt-logo-fade-b"/></linearGradient></defs><path fill="none" stroke="url(#basalt-logo-fill)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="basalt-logo-glyph" d="M6 7h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z M3 13h26"/></svg>
+					<span class="basalt-logo-word">BillStack</span> <span class="basalt-logo-plan">Admin</span
+					>
+				</a>
+				<!-- Wide screens: folds the menu to a rail of section tiles. Both icons
+           ship here and the stylesheet shows the one for the current width. -->
+				<button
+					data-basalt-menu-narrow
+					aria-label="Narrow the menu"
+					aria-controls="basalt-mainmenu"
+					aria-expanded="true"
+					type="button"
+					class="basalt-mainmenu-shrink"
+				>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-wide bi bi-layout-sidebar-inset"></i>
+					<i aria-hidden="true" class="basalt-mainmenu-shrink-narrow bi bi-layout-sidebar-inset-reverse"></i>
+				</button>
+				<button
+					data-basalt-chrome="menu-close"
+					aria-label="Close the menu"
+					type="button"
+					class="btn btn-sm btn-icon basalt-mainmenu-shut d-lg-none"
+				>
+					<i class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- Typing here narrows the links below to the pages that match. -->
+			<div role="search" aria-label="Menu search" class="basalt-mainmenu-find">
+				<label for="basalt-menu-search" class="visually-hidden">Jump to a page</label>
+				<i aria-hidden="true" class="bi bi-search"></i>
+				<input
+					data-basalt-menu-search
+					id="basalt-menu-search"
+					type="search"
+					placeholder="Jump to a page"
+					autocomplete="off"
+					class="basalt-mainmenu-find-field"
+					spellcheck="false"
+				/>
+				<button
+					data-basalt-menu-clear
+					aria-label="Clear search"
+					type="button"
+					class="basalt-mainmenu-find-reset"
+					hidden
+				>
+					<i aria-hidden="true" class="bi bi-x-lg"></i>
+				</button>
+			</div>
+
+			<!-- A block per section, tinted by its place in the list. data-basalt-icon
+         is the tile that stands for the section on the narrow rail. -->
+			<nav aria-label="Pages" class="basalt-mainmenu-scroll">
+				<p data-basalt-menu-empty class="basalt-mainmenu-nomatch" hidden></p>
+				<div data-basalt-icon="bi-ui-radios-grid" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-dashboard" type="button" class="basalt-menu-group-heading">
+						Dashboard<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-dashboard" class="basalt-menu-links">
+						<li><a href="index.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-arrow-repeat"></i><span class="basalt-menu-label">Subscriptions</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-box-seam" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-catalog" type="button" class="basalt-menu-group-heading">
+						Catalog<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-catalog" class="basalt-menu-links">
+						<li><a href="subscription-plans.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-stack"></i><span class="basalt-menu-label">Subscription Plans</span></a></li>
+						<li><a href="plan-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-list"></i><span class="basalt-menu-label">Plan Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-receipt" class="basalt-menu-group">
+					<button data-basalt-section-toggle aria-expanded="true" aria-controls="nav-orders-billing" type="button" class="basalt-menu-group-heading">
+						Orders &amp; Billing<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-orders-billing" class="basalt-menu-links">
+						<li><a href="subscription-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-card-checklist"></i><span class="basalt-menu-label">Subscription Details</span></a></li>
+						<li><a href="invoices.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoices</span></a></li>
+						<li><a aria-current="page" href="invoice-details.html" class="basalt-menu-entry active"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt"></i><span class="basalt-menu-label">Invoice Details</span></a></li>
+						<li><a href="new-invoice.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-file-earmark-plus"></i><span class="basalt-menu-label">New Invoice</span></a></li>
+						<li><a href="receipts.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipts</span></a></li>
+						<li><a href="receipt-details.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-receipt-cutoff"></i><span class="basalt-menu-label">Receipt Details</span></a></li>
+					</ul>
+				</div>
+				<div data-basalt-icon="bi-files" class="basalt-menu-group basalt-menu-group-shut">
+					<button data-basalt-section-toggle aria-expanded="false" aria-controls="nav-additional-screens" type="button" class="basalt-menu-group-heading">
+						Additional Screens<i aria-hidden="true" class="basalt-menu-group-caret bi bi-chevron-down"></i>
+					</button>
+					<ul id="nav-additional-screens" class="basalt-menu-links">
+						<li><a href="price-tiers.html" class="basalt-menu-entry"><i aria-hidden="true" class="basalt-menu-glyph bi bi-currency-dollar"></i><span class="basalt-menu-label">Price Tiers</span></a></li>
+					</ul>
+				</div>
+			</nav>
+
+			<div class="basalt-mainmenu-account">
+				<span aria-hidden="true" class="basalt-mainmenu-face"><span>AM</span></span>
+				<span class="basalt-mainmenu-account-text"
+					><span class="basalt-mainmenu-person">Atik Masud</span>
+					<span class="basalt-mainmenu-jobline">Administrator</span></span
+				>
+				<a aria-label="Settings" href="settings.html" class="basalt-mainmenu-account-gear"
+					><i aria-hidden="true" class="bi bi-gear"></i
+				></a>
+			</div>
+		</aside>
+
+		<div data-basalt-chrome="menu-close" aria-hidden="true" class="basalt-dim"></div>
+
+		<!-- Everything to the right of the menu: the top bar, the page and its
+       footer. Its left margin follows the menu's width. -->
+		<div class="basalt-frame">
+			<!-- The top bar is plain markup on every page; basalt.js only keeps the
+         unread marks in step with the rows in the trays. -->
+			<header class="basalt-topbar">
+				<div class="basalt-topbar-start">
+					<button
+						data-basalt-chrome="menu-open"
+						aria-label="Open the menu"
+						aria-controls="basalt-mainmenu"
+						aria-expanded="false"
+						type="button"
+						class="btn btn-icon basalt-topbar-menubtn d-lg-none"
+					>
+						<i class="bi bi-list"></i>
+					</button>
+					<form data-basalt-chrome="search-form" role="search" class="basalt-find basalt-topbar-find">
+						<label for="basalt-find" class="visually-hidden">Search</label>
+						<i aria-hidden="true" class="bi bi-search basalt-find-lens"></i>
+						<input
+							id="basalt-find"
+							type="search"
+							placeholder="Type to search…"
+							autocomplete="off"
+							class="form-control"
+						/>
+						<kbd class="basalt-find-hint">⌘K</kbd>
+					</form>
+				</div>
+
+				<div class="basalt-topbar-end">
+					<!-- Search on phones, full screen and light or dark. theme-picker.js
+             adds the Appearance button straight after the light/dark one. -->
+					<div class="basalt-topbar-tools">
+						<button
+							data-basalt-chrome="search"
+							aria-label="Show the search box"
+							type="button"
+							class="btn btn-icon d-md-none"
+						>
+							<i class="bi bi-search"></i>
+						</button>
+						<button
+							data-basalt-fullscreen
+							data-bs-toggle="tooltip"
+							data-bs-trigger="hover"
+							data-bs-title="Full screen"
+							aria-pressed="false"
+							aria-label="Full screen"
+							type="button"
+							class="btn btn-icon basalt-fullscreen"
+						>
+							<i aria-hidden="true" class="bi bi-arrows-fullscreen basalt-fullscreen-enter"></i>
+							<i aria-hidden="true" class="bi bi-fullscreen-exit basalt-fullscreen-exit"></i>
+						</button>
+						<button
+							data-basalt-chrome="mode"
+							aria-label="Switch between light and dark"
+							type="button"
+							class="btn btn-icon basalt-modeswitch"
+						>
+							<i class="bi bi-brightness-high basalt-modeswitch-day"></i>
+							<i class="bi bi-moon basalt-modeswitch-night"></i>
+						</button>
+					</div>
+
+					<!-- What is waiting: messages, notifications and the calendar. The red and
+             colored marks are counted from the rows. -->
+					<div class="basalt-topbar-inbox">
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show messages"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-chat-text"></i
+								><span data-basalt-count="messages" class="basalt-tally bg-success">2</span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Messages</p>
+									<button
+										data-basalt-mark-read="messages"
+										type="button"
+										class="basalt-tray-action small"
+									>
+										Mark everything read
+									</button>
+								</div>
+								<ul data-basalt-feed="messages" class="basalt-tray-rows">
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Paige Drake"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Paige Drake</strong></span>
+												<small class="text-body-secondary"
+													>Can we move Friday’s training to the morning?</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a
+											href="inbox.html"
+											target="_blank"
+											class="basalt-tray-row basalt-tray-row-new"
+											rel="noopener"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span
+												data-basalt-avatar
+												data-name="Sharon Oakley"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Sharon Oakley</strong></span>
+												<small class="text-body-secondary"
+													>Customer Portal mock-ups are back for review…</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Jacob Vance"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Jacob Vance</strong></span>
+												<small class="text-body-secondary"
+													>Schedule log export is ready to check.</small
+												></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="inbox.html" target="_blank" class="basalt-tray-row" rel="noopener"
+											><span
+												data-basalt-avatar
+												data-name="Abe Boone"
+												aria-hidden="true"
+												class="basalt-avatar basalt-avatar-sm"
+											></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"><strong>Abe Boone</strong></span>
+												<small class="text-body-secondary"
+													>Moved the site visit to Thursday.</small
+												></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="inbox.html" target="_blank" rel="noopener">Go to messages</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="dropdown">
+							<button
+								data-bs-toggle="dropdown"
+								aria-expanded="false"
+								aria-label="Show notifications"
+								type="button"
+								class="btn btn-icon"
+							>
+								<i class="bi bi-bell"></i
+								><span data-basalt-dot="notifications" class="basalt-pip bg-danger"></span>
+							</button>
+							<div class="dropdown-menu dropdown-menu-end basalt-tray">
+								<div class="basalt-tray-top">
+									<p class="h6 mb-0">Notifications</p>
+									<span
+										data-basalt-count-label="notifications"
+										class="badge bg-primary-subtle text-primary"
+										>3 new</span
+									>
+								</div>
+								<ul data-basalt-feed="notifications" class="basalt-tray-rows">
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary"
+												><i class="bi bi-calendar-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Onboarding call booked with Bluepeak Studios</span
+												>
+												<small class="text-body-secondary">Just now</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-success-subtle text-success"
+												><i class="bi bi-shield-check"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what">SSO turned on for Lumora AI</span>
+												<small class="text-body-secondary">12 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row basalt-tray-row-new"
+											><span data-basalt-unread-flag class="visually-hidden">Unread</span
+											><span class="basalt-avatar basalt-avatar-sm bg-danger-subtle text-danger"
+												><i class="bi bi-credit-card"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Card declined for Harborline AI, retry tomorrow</span
+												>
+												<small class="text-body-secondary">48 minutes ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-warning-subtle text-warning"
+												><i class="bi bi-star"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Five-star review from Avocet Robotics</span
+												>
+												<small class="text-body-secondary">2 hours ago</small></span
+											></a
+										>
+									</li>
+									<li>
+										<a href="notifications.html" class="basalt-tray-row"
+											><span class="basalt-avatar basalt-avatar-sm bg-info-subtle text-info"
+												><i class="bi bi-people"></i></span
+											><span class="basalt-tray-copy"
+												><span class="basalt-tray-what"
+													>Bluewater Photography went from 40 to 55 seats</span
+												>
+												<small class="text-body-secondary">Yesterday, 4:10 pm</small></span
+											></a
+										>
+									</li>
+								</ul>
+								<div class="basalt-tray-end">
+									<a href="notifications.html">Open notification center</a>
+								</div>
+							</div>
+						</div>
+
+						<a
+							aria-label="Open the calendar"
+							href="schedule.html"
+							class="btn btn-icon basalt-topbar-calendar"
+							><i class="bi bi-calendar4"></i
+						></a>
+					</div>
+
+					<!-- The signed-in person. Name and role keep to one line each, so a
+             long name is cut short instead of widening the bar. -->
+					<div class="dropdown basalt-topbar-account">
+						<button
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+							aria-label="Your account menu"
+							type="button"
+							class="btn basalt-me"
+						>
+							<span class="basalt-avatar basalt-avatar-sm bg-primary-subtle text-primary fw-semibold"
+								>AM</span
+							>
+							<span class="basalt-me-info d-none d-lg-flex"
+								><span class="basalt-me-name">Atik Masud</span>
+								<span class="basalt-me-job">Administrator</span></span
+							>
+							<i class="bi bi-chevron-down d-none d-lg-inline"></i>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end basalt-tray basalt-tray-account">
+							<li class="basalt-tray-top basalt-tray-me">
+								<span class="basalt-avatar bg-primary-subtle text-primary fw-semibold">AM</span>
+								<div>
+									<p class="mb-0 fw-semibold">Atik Masud</p>
+									<small class="text-body-secondary">admin@billstack.app</small>
+								</div>
+							</li>
+							<li>
+								<a href="my-profile.html" class="dropdown-item"
+									><i class="bi bi-person-badge"></i>My profile</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html" class="dropdown-item"
+									><i class="bi bi-sliders2"></i>Preferences</a
+								>
+							</li>
+							<li>
+								<a href="my-account.html#billing" class="dropdown-item"
+									><i class="bi bi-credit-card"></i>Subscription</a
+								>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<button data-basalt-shortcuts type="button" class="dropdown-item">
+									<i class="bi bi-keyboard"></i>Shortcuts
+								</button>
+							</li>
+							<li>
+								<a href="announcements.html" class="dropdown-item"
+									><i class="bi bi-stars"></i>What&#39;s new</a
+								>
+							</li>
+							<li>
+								<a href="faq.html" class="dropdown-item"><i class="bi bi-life-preserver"></i>Help</a>
+							</li>
+							<li><hr class="dropdown-divider" /></li>
+							<li>
+								<a href="sign-in.html" class="dropdown-item text-danger"
+									><i class="bi bi-door-closed"></i>Log out</a
+								>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</header>
+
+			<!-- The skip link lands here; from this point on the page is its own. -->
+			<main id="basalt-stage" tabindex="-1" class="basalt-stage">
+				<div
+					data-ivc-root
+					data-ivc-total="14640"
+					data-ivc-paid="0"
+					data-ivc-status="sent"
+					data-ivc-due="2026-10-11"
+					class="container-fluid px-3 px-lg-4 py-4"
+				>
+					<!-- Top band: the balance, payment progress and every action on this invoice. -->
+					<section aria-label="Invoice summary" class="ivc-summary">
+						<div class="ivc-summary-who">
+							<a data-basalt-back href="invoices.html" class="ivc-summary-back"
+								><i aria-hidden="true" class="bi bi-arrow-left"></i> Back</a
+							>
+							<h1 class="ivc-summary-title">
+								#4015
+								<span data-ivc-pill class="ivc-pill ivc-pill-partial"
+									><i class="bi bi-send"></i> Sent</span
+								>
+							</h1>
+							<p class="ivc-summary-sub">
+								<a href="#">Redline Motion</a> · Pro plan, year 5, 42
+								seats
+							</p>
+						</div>
+
+						<div class="ivc-summary-money">
+							<div class="ivc-summary-due">
+								<span data-ivc-balance-big class="ivc-summary-amount">$14,640.00</span>
+								<span data-ivc-balance-label class="ivc-summary-label">due</span>
+							</div>
+							<div
+								data-ivc-progress
+								role="progressbar"
+								aria-label="Paid so far"
+								aria-valuemin="0"
+								aria-valuemax="100"
+								aria-valuenow="0"
+								class="ivc-progress"
+							>
+								<span data-ivc-progress-bar class="ivc-progress-bar"></span>
+							</div>
+							<div class="ivc-summary-meta">
+								<span><strong data-ivc-paid-text>$0.00</strong> paid of $14,640.00</span>
+								<span data-ivc-countdown class="ivc-summary-countdown"
+									><i class="bi bi-clock"></i> Due Oct 11 · in 2 days</span
+								>
+							</div>
+						</div>
+
+						<div class="ivc-summary-actions">
+							<button data-ivc-action="record" type="button" class="btn btn-primary">
+								<i class="bi bi-cash-coin me-1"></i> Log a payment
+							</button>
+							<div role="group" aria-label="Share and file" class="ivc-toolbar">
+								<button
+									data-ivc-action="email"
+									aria-label="Send by email"
+									type="button"
+									class="btn btn-outline-secondary"
+									title="Send by email"
+								>
+									<i class="bi bi-envelope"></i>
+								</button>
+								<button
+									data-ivc-action="download"
+									aria-label="Download PDF"
+									type="button"
+									class="btn btn-outline-secondary"
+									title="Download PDF"
+								>
+									<i class="bi bi-download"></i>
+								</button>
+								<button
+									data-ivc-action="print"
+									aria-label="Print"
+									type="button"
+									class="btn btn-outline-secondary"
+									title="Print"
+								>
+									<i class="bi bi-printer"></i>
+								</button>
+								<div class="dropdown">
+									<button
+										data-bs-toggle="dropdown"
+										aria-expanded="false"
+										aria-label="More options"
+										type="button"
+										class="btn btn-outline-secondary"
+									>
+										<i class="bi bi-three-dots"></i>
+									</button>
+									<ul class="dropdown-menu dropdown-menu-end">
+										<li>
+											<button data-ivc-action="duplicate" type="button" class="dropdown-item">
+												<i class="bi bi-files me-2"></i>Copy to a new draft
+											</button>
+										</li>
+										<li>
+											<button data-ivc-action="recurring" type="button" class="dropdown-item">
+												<i class="bi bi-arrow-repeat me-2"></i>Set up as recurring
+											</button>
+										</li>
+										<li>
+											<button data-ivc-action="paid" type="button" class="dropdown-item">
+												<i class="bi bi-check2-circle me-2"></i>Mark as paid in full
+											</button>
+										</li>
+										<li><hr class="dropdown-divider" /></li>
+										<li>
+											<button
+												data-ivc-action="void"
+												type="button"
+												class="dropdown-item text-danger"
+											>
+												<i class="bi bi-slash-circle me-2"></i>Void invoice
+											</button>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<div class="ivc-grid">
+						<!-- The sheet exactly as the customer gets it; invoice-details.js fills it from the billing data. -->
+						<div class="ivc-desk">
+							<article aria-label="Invoice sheet" class="ivc-paper">
+								<header class="ivc-doc-header">
+									<div class="ivc-brand">
+										<span aria-hidden="true" class="ivc-brand-mark">
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+												<path
+													d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+													fill="#ffffff"
+												/>
+											</svg>
+										</span>
+										<div>
+											<span class="ivc-brand-name">Fieldline Inc.</span>
+											<address class="ivc-sender">
+												500 Sansome Street, Suite 900, Oakland, CA 94111<br />
+												billing@fieldline.app · +1 415 555 0148 ·
+												<span class="text-nowrap">Tax ID 47-3196407</span>
+											</address>
+										</div>
+									</div>
+									<div class="ivc-doc-title">
+										<p class="ivc-doc-title-word">Invoice</p>
+										<p class="ivc-doc-title-num">#4015</p>
+									</div>
+								</header>
+
+								<!-- Who pays, and the dates and references that go with it. -->
+								<div class="ivc-facts">
+									<div class="ivc-billto">
+										<p class="ivc-label">Billed to</p>
+										<p class="ivc-billto-name">Redline Motion</p>
+										<p>
+											Attn: Nina Roe, Office manager<br />
+											1717 Fenner St<br />
+											Plano, TX 75201<br />
+											United States<br />
+											nina@redlineproperty.com
+										</p>
+									</div>
+									<dl class="ivc-meta">
+										<div>
+											<dt>Issued</dt>
+											<dd>Sep 11, 2026</dd>
+										</div>
+										<div>
+											<dt>Due</dt>
+											<dd>Oct 11, 2026</dd>
+										</div>
+										<div>
+											<dt>Terms</dt>
+											<dd>Net 30</dd>
+										</div>
+										<div>
+											<dt>Account no.</dt>
+											<dd>#10783</dd>
+										</div>
+										<div>
+											<dt>Currency</dt>
+											<dd>USD</dd>
+										</div>
+									</dl>
+								</div>
+
+								<!-- Line items, refolded into blocks when the sheet gets narrow. -->
+								<div tabindex="0" role="region" aria-label="Invoice items" class="table-responsive">
+									<table class="ivc-items">
+										<thead>
+											<tr>
+												<th scope="col">Item</th>
+												<th scope="col">Period</th>
+												<th class="ivc-items-num" scope="col">Qty</th>
+												<th class="ivc-items-num" scope="col">Unit price</th>
+												<th class="ivc-items-num" scope="col">Amount</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td>
+													<strong>Pro plan</strong
+													><span>42 seats, billed yearly at ten months’ price</span>
+												</td>
+												<td>Oct 11–Oct 10, 2027</td>
+												<td class="ivc-items-num">12</td>
+												<td class="ivc-items-num">$1,120.00</td>
+												<td class="ivc-items-num">$13,440.00</td>
+											</tr>
+											<tr>
+												<td><strong>SMS credits</strong><span>4,000 messages a month</span></td>
+												<td>Oct 11–Oct 10, 2027</td>
+												<td class="ivc-items-num">12</td>
+												<td class="ivc-items-num">$100.00</td>
+												<td class="ivc-items-num">$1,200.00</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<!-- Totals ladder, payment note and the status stamp. -->
+								<div class="ivc-totals">
+									<div class="ivc-totals-side">
+										<p class="ivc-totals-note">
+											Please quote <strong>#4015</strong> on every payment so it is matched
+											without a query.
+										</p>
+										<div data-ivc-stamp class="ivc-stamp ivc-stamp-partial" hidden>
+											<span data-ivc-stamp-text>Sent</span>
+										</div>
+									</div>
+									<dl class="ivc-totals-list">
+										<div>
+											<dt>Subtotal</dt>
+											<dd>$14,640.00</dd>
+										</div>
+										<div>
+											<dt>Tax</dt>
+											<dd>$0.00</dd>
+										</div>
+										<div class="is-total">
+											<dt>Total</dt>
+											<dd>$14,640.00</dd>
+										</div>
+										<div>
+											<dt>Paid</dt>
+											<dd data-ivc-paid-row>−$0.00</dd>
+										</div>
+										<div class="is-balance">
+											<dt>Balance due</dt>
+											<dd data-ivc-balance>$14,640.00</dd>
+										</div>
+									</dl>
+								</div>
+
+								<!-- Bank details, terms and the signature. -->
+								<div class="ivc-payinfo">
+									<div>
+										<p class="ivc-label">How to pay</p>
+										<dl class="ivc-bank">
+											<div>
+												<dt>Bank</dt>
+												<dd>Fenwick Commercial Bank</dd>
+											</div>
+											<div>
+												<dt>Account name</dt>
+												<dd>Fieldline Inc.</dd>
+											</div>
+											<div>
+												<dt>Account number</dt>
+												<dd>7318 4409 2265</dd>
+											</div>
+											<div>
+												<dt>Routing (ACH)</dt>
+												<dd>325081403</dd>
+											</div>
+											<div>
+												<dt>SWIFT</dt>
+												<dd>FNWKUS4P</dd>
+											</div>
+										</dl>
+									</div>
+									<div>
+										<p class="ivc-label">Terms</p>
+										<p>
+											Payment is due by the date above. Unpaid balances accrue 2.9% per month.
+											Seats added during the year are billed for what is left of it on a separate
+											invoice.
+										</p>
+										<p>Questions about any line go to <strong>billing@fieldline.app</strong>.</p>
+										<div class="ivc-signature">
+											<span class="ivc-signature-name">Neal Carson</span>
+											<span class="ivc-signature-meta"
+												>Neal Carson, Finance Director · Sep 11, 2026</span
+											>
+										</div>
+									</div>
+								</div>
+
+								<footer class="ivc-paper-foot">We appreciate your business.</footer>
+							</article>
+						</div>
+
+						<!-- Beside the sheet: history, attached files and this customer's other invoices. -->
+						<aside aria-label="Invoice activity and files" class="ivc-side">
+							<section class="ivc-panel">
+								<h2 class="ivc-panel-title">Activity</h2>
+								<ul data-ivc-log class="ivc-log">
+									<li class="is-view">
+										<span>Opened by Redline Motion</span
+										><time datetime="2026-09-12">Sep 12, 2026</time>
+									</li>
+									<li>
+										<span>Sent to nina@redlineproperty.com</span
+										><time datetime="2026-09-11">Sep 11, 2026</time>
+									</li>
+								</ul>
+							</section>
+
+							<section class="ivc-panel">
+								<h2 class="ivc-panel-title">Attachments</h2>
+								<ul data-ivc-files class="ivc-files">
+									<li>
+										<i class="bi bi-file-earmark-pdf"></i
+										><span class="ivc-files-name">renewal-terms-redline.pdf</span
+										><span class="ivc-files-size">188 KB</span
+										><button
+											aria-label="Remove renewal-terms-redline.pdf"
+											type="button"
+											class="ivc-files-remove"
+										>
+											<i class="bi bi-x-lg"></i>
+										</button>
+									</li>
+									<li>
+										<i class="bi bi-file-earmark-spreadsheet"></i
+										><span class="ivc-files-name">seat-schedule-42.csv</span
+										><span class="ivc-files-size">18 KB</span
+										><button
+											aria-label="Remove seat-schedule-42.csv"
+											type="button"
+											class="ivc-files-remove"
+										>
+											<i class="bi bi-x-lg"></i>
+										</button>
+									</li>
+								</ul>
+								<div
+									data-ivc-drop
+									role="button"
+									aria-label="Attach files by dragging them here or choosing them"
+									tabindex="0"
+									class="ivc-drop"
+								>
+									<i class="bi bi-paperclip"></i> Drop files or <strong>browse</strong>
+								</div>
+								<input
+									data-ivc-file-input
+									aria-label="Attach files"
+									type="file"
+									tabindex="-1"
+									class="visually-hidden"
+									multiple
+								/>
+							</section>
+
+							<section class="ivc-panel">
+								<h2 class="ivc-panel-title ivc-related-title">Other invoices for Redline Motion</h2>
+								<ul class="ivc-related">
+									<li class="ivc-related-none">No other invoices since Aug 17, 2026.</li>
+								</ul>
+							</section>
+						</aside>
+					</div>
+				</div>
+			</main>
+			<!-- The year after the copyright sign is filled in by basalt.js. -->
+			<footer class="basalt-pagefoot">
+				<p class="basalt-pagefoot-note">© 2026 Atik Masud</p>
+				<ul class="basalt-pagefoot-links">
+					<li><a href="privacy-policy.html">Privacy Policy</a></li>
+					<li><a href="terms-of-service.html">Terms of Service</a></li>
+					<li><a href="faq.html">Get help</a></li>
+					<li><a href="system-status.html">Status</a></li>
+				</ul>
+			</footer>
+		</div>
+
+		<!-- Dialogs opened from the top band. invoice-details.js fills in the invoice
+       number, balance and contact each time the page loads. -->
+
+		<!-- Log a payment: the amount starts at the full balance and can be lowered. -->
+		<div
+			id="invoice-record-modal"
+			role="dialog"
+			aria-labelledby="invoice-record-label"
+			aria-hidden="true"
+			tabindex="-1"
+			class="ivc-modal modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form id="invoice-record-form" class="modal-content" novalidate>
+					<header class="modal-header">
+						<h2 id="invoice-record-label" class="modal-title">
+							<i class="bi bi-cash-coin me-2"></i>Record a payment
+						</h2>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</header>
+					<div class="modal-body">
+						<p class="small text-body-secondary mb-3">
+							Balance due on <span data-ivc-record-no>#4015</span>:
+							<strong data-ivc-record-balance>$14,640.00</strong>
+						</p>
+						<div class="whs-field">
+							<label for="ivc-pay-amount" class="form-label">Amount received</label>
+							<div class="input-group">
+								<span class="input-group-text">$</span>
+								<input
+									id="ivc-pay-amount"
+									type="number"
+									min="0.01"
+									step="0.01"
+									class="form-control"
+									required
+								/>
+								<button data-ivc-record-full type="button" class="btn btn-outline-secondary">
+									Full balance
+								</button>
+							</div>
+							<div data-ivc-record-error class="invalid-feedback d-block" hidden></div>
+						</div>
+						<div class="row g-3">
+							<div class="col-sm-6">
+								<label for="ivc-pay-date" class="form-label">Date received</label>
+								<input id="ivc-pay-date" type="date" class="form-control" required />
+							</div>
+							<div class="col-sm-6">
+								<label for="ivc-pay-method" class="form-label">Method</label>
+								<select id="ivc-pay-method" class="form-select">
+									<option>ACH</option>
+									<option>Wire transfer</option>
+									<option>Card</option>
+									<option>Check</option>
+								</select>
+							</div>
+						</div>
+					</div>
+					<footer class="modal-footer">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Cancel</button>
+						<button type="submit" class="btn btn-primary">
+							<i class="bi bi-check2 me-1"></i>Save payment
+						</button>
+					</footer>
+				</form>
+			</div>
+		</div>
+
+		<!-- Email: recipient, subject and message arrive prefilled for this customer. -->
+		<div
+			id="invoice-email-modal"
+			role="dialog"
+			aria-labelledby="invoice-email-label"
+			aria-hidden="true"
+			tabindex="-1"
+			class="ivc-modal modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form id="invoice-email-form" class="modal-content" novalidate>
+					<header class="modal-header">
+						<h2 id="invoice-email-label" class="modal-title">
+							<i class="bi bi-envelope-paper me-2"></i>Email this invoice
+						</h2>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</header>
+					<div class="modal-body">
+						<div class="whs-field">
+							<label for="ivc-email-to" class="form-label">To</label>
+							<input
+								id="ivc-email-to"
+								type="email"
+								value="nina@redlineproperty.com"
+								class="form-control"
+								required
+							/>
+							<div class="invalid-feedback">That address needs fixing before it can go out.</div>
+						</div>
+						<div class="whs-field">
+							<label for="ivc-email-cc" class="form-label">CC</label>
+							<input id="ivc-email-cc" type="text" value="neal@fieldline.app" class="form-control" />
+						</div>
+						<div class="whs-field">
+							<label for="ivc-email-subject" class="form-label">Subject</label>
+							<input
+								id="ivc-email-subject"
+								type="text"
+								value="Fieldline invoice #4015 · Pro plan, year 5, 42 seats"
+								class="form-control"
+								required
+							/>
+						</div>
+						<div class="mb-1">
+							<label for="ivc-email-msg" class="form-label">Message</label>
+							<textarea id="ivc-email-msg" class="form-control" rows="5" required>
+Nina,
+
+Attached is #4015 for Pro plan, year 5, 42 seats. $14,640.00 is due on Oct 11, 2026.
+
+Neal Carson
+Finance, Fieldline Inc.</textarea>
+						</div>
+					</div>
+					<footer class="modal-footer">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Discard</button>
+						<button type="submit" class="btn btn-primary">
+							<i class="bi bi-send me-1"></i>Email invoice
+						</button>
+					</footer>
+				</form>
+			</div>
+		</div>
+
+		<!-- Recurring: turns this bill into a schedule that repeats on its own. -->
+		<div
+			id="invoice-recurring-modal"
+			role="dialog"
+			aria-labelledby="invoice-recurring-label"
+			aria-hidden="true"
+			tabindex="-1"
+			class="ivc-modal modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<form id="invoice-recurring-form" class="modal-content" novalidate>
+					<header class="modal-header">
+						<h2 id="invoice-recurring-label" class="modal-title">
+							<i class="bi bi-arrow-repeat me-2"></i>Set up as recurring
+						</h2>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</header>
+					<div class="modal-body">
+						<p class="small text-body-secondary mb-3">
+							Each run regenerates these lines at the prevailing seat count and emails the invoice to
+							<strong data-ivc-recurring-to>nina@redlineproperty.com</strong>.
+						</p>
+						<div class="whs-field">
+							<label for="ivc-rec-freq" class="form-label">Frequency</label>
+							<select id="ivc-rec-freq" class="form-select" required>
+								<option value="" hidden>Choose a frequency</option>
+								<option value="monthly" selected>Monthly</option>
+								<option value="quarterly">Quarterly</option>
+								<option value="yearly">Yearly</option>
+							</select>
+						</div>
+						<div class="whs-field">
+							<label for="ivc-rec-start" class="form-label">Start on</label>
+							<input id="ivc-rec-start" type="date" value="2027-01-08" class="form-control" required />
+						</div>
+						<div class="mb-1">
+							<label for="ivc-rec-end" class="form-label">End date</label>
+							<input id="ivc-rec-end" type="date" value="2027-01-31" class="form-control" />
+						</div>
+					</div>
+					<footer class="modal-footer">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Discard</button>
+						<button type="submit" class="btn btn-primary">
+							<i class="bi bi-check2 me-1"></i>Save recurring schedule
+						</button>
+					</footer>
+				</form>
+			</div>
+		</div>
+
+		<!-- Paid in full: one confirmation, after which the invoice is closed. -->
+		<div
+			id="invoice-paid-modal"
+			role="dialog"
+			aria-labelledby="invoice-paid-label"
+			aria-hidden="true"
+			tabindex="-1"
+			class="ivc-modal modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<section class="modal-content">
+					<header class="modal-header">
+						<h2 id="invoice-paid-label" class="modal-title">
+							<i class="bi bi-check-circle text-success me-2"></i>Mark as paid
+						</h2>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</header>
+					<div class="modal-body">
+						<p class="mb-2">
+							Confirm that the outstanding <strong data-ivc-paid-balance>$14,640.00</strong> has arrived
+							<span data-ivc-paid-ref>from Redline Motion</span>.
+						</p>
+						<p class="mb-0 small text-body-secondary">
+							<i class="bi bi-person-badge me-1"></i>Closing the invoice locks it. It can no longer be
+							edited or voided.
+						</p>
+					</div>
+					<footer class="modal-footer">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Go back</button>
+						<button data-ivc-confirm="paid" type="button" class="btn btn-success">
+							<i class="bi bi-check2 me-1"></i>Confirm payment received
+						</button>
+					</footer>
+				</section>
+			</div>
+		</div>
+
+		<!-- Void: the confirm button stays off until the invoice number is typed. -->
+		<div
+			id="invoice-void-modal"
+			role="dialog"
+			aria-labelledby="invoice-void-label"
+			aria-hidden="true"
+			tabindex="-1"
+			class="ivc-modal modal fade"
+		>
+			<div class="modal-dialog modal-dialog-centered">
+				<section class="modal-content">
+					<header class="modal-header">
+						<h2 id="invoice-void-label" class="modal-title">
+							<i class="bi bi-slash-circle text-danger me-2"></i>Void invoice
+						</h2>
+						<button data-bs-dismiss="modal" aria-label="Close" type="button" class="btn-close"></button>
+					</header>
+					<div class="modal-body">
+						<p class="mb-2">
+							A voided invoice is written off as uncollectable, stamped VOID on the document, and dropped
+							from this quarter’s revenue figures. There is no way back.
+						</p>
+						<label for="ivc-void-input" class="small form-label"
+							>Type the invoice number, <strong data-ivc-void-ask>4015</strong>, to confirm</label
+						>
+						<input
+							id="ivc-void-input"
+							type="text"
+							autocomplete="off"
+							inputmode="numeric"
+							class="form-control"
+						/>
+					</div>
+					<footer class="modal-footer">
+						<button data-bs-dismiss="modal" type="button" class="btn btn-outline-secondary">Discard</button>
+						<button data-ivc-confirm="void" type="button" class="btn btn-danger" disabled>
+							<i class="bi bi-slash-circle me-1"></i>Void <span data-ivc-void-no>#4015</span>
+						</button>
+					</footer>
+				</section>
+			</div>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/menu.js" defer></script>
+		<script src="assets/basalt/js/basalt.js" defer></script>
+		<script src="assets/basalt/js/add-ons/datepicker.js" defer></script>
+		<script src="assets/basalt/js/theme-picker.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/accounts.js" defer></script>
+		<script src="assets/basalt/js/data/multipurpose/billing.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/invoice-details.js" defer></script>
+	</body>
+
+</html>

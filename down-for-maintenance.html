@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en" data-basalt-palette="mono" data-bs-theme="light">
+	
+<head>
+		<meta charset="utf-8" />
+		<!-- Developed by Atik Masud -->
+		<meta name="author" content="Atik Masud" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Maintenance · BillStack</title>
+		<meta
+			name="description"
+			content="The app is offline for an upgrade. Nothing is lost, and you can sign in again when the countdown ends."
+		/>
+		<meta name="theme-color" content="#111110" />
+
+		<link rel="stylesheet" href="assets/basalt/css/bootstrap.css" />
+		<link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+		<link rel="stylesheet" href="assets/basalt/css/basalt.css" />
+		<link rel="stylesheet" href="assets/basalt/css/pages/multipurpose/status-screens.css" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/basalt/brand/mark.svg" />
+</head>
+	<body class="basalt-doc stp-body">
+		<div aria-hidden="true" class="stp-ambient">
+			<span class="stp-ambient-blob stp-ambient-blob-b"></span>
+			<span class="stp-ambient-blob stp-ambient-blob-c"></span>
+		</div>
+
+		<div class="stp-shell">
+			<header class="stp-topbar">
+				<a aria-label="Go to the BillStack dashboard" href="index.html" class="stp-brand">
+					<span aria-hidden="true" class="stp-brand-logo">
+						<svg role="img" aria-label="BillStack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+							<defs>
+								<linearGradient id="status-brand-maint" x1="0" y1="0" x2="1" y2="1">
+									<stop class="basalt-logo-fade-a" offset="0%" />
+									<stop class="basalt-logo-fade-b" offset="100%" />
+								</linearGradient>
+							</defs>
+							<path
+								d="M2.75 27.5V17L5.5 15.5L8.25 17V27.5Z M9.75 27.5V10L12.5 8.5L15.25 10V27.5Z M16.75 27.5V13.5L19.5 12L22.25 13.5V27.5Z M23.75 27.5V6L26.5 4.5L29.25 6V27.5Z"
+								fill="url(#status-brand-maint)"
+								class="basalt-logo-glyph"
+							/>
+						</svg>
+					</span>
+					<span class="stp-brand-text">BillStack</span>
+					</a
+				>
+				<div class="stp-topbar-actions">
+					<button data-basalt-chrome="mode" aria-label="Toggle theme" type="button" class="stp-theme-toggle">
+						<i class="bi bi-moon"></i>
+						<i class="bi bi-brightness-high"></i>
+					</button>
+				</div>
+			</header>
+
+			<main data-stp-maint class="stp-maint">
+				<div class="stp-maint-hero">
+					<div class="stp-maint-intro">
+						<span class="stp-eyebrow stp-eyebrow-amber"
+							><i class="bi bi-tools"></i> Scheduled maintenance</span
+						>
+						<h1 class="stp-title">We're down for scheduled maintenance</h1>
+						<p class="stp-lead">
+							BillStack is offline while we upgrade how orders are stored. Nothing is lost: everything you
+							have saved is safe, and you can sign in again as soon as the countdown below runs out.
+						</p>
+
+						<!-- Countdown to the return, then the notify form and the auto-reload switch. -->
+						<div class="stp-maint-back">
+							<span class="stp-maint-back-label">Back online in</span>
+							<span data-stp-eta data-stp-eta-hours="4" class="stp-maint-countdown">04:00:00</span>
+							<span class="stp-maint-back-at"
+								>around <time data-stp-maint-at="240" datetime="18:30">6:30 pm</time> your time</span
+							>
+						</div>
+
+						<form data-stp-maint-notify class="stp-maint-notify" novalidate>
+							<label for="maint-email" class="stp-visually-hidden">Email address</label>
+							<input
+								id="maint-email"
+								type="email"
+								placeholder="you@yourteam.com"
+								autocomplete="email"
+								class="stp-maint-notify-input"
+								required
+							/>
+							<button type="submit" class="btn stp-btn-primary">
+								<i class="bi bi-bell me-1"></i> Email me when it's back
+							</button>
+						</form>
+						<div data-stp-maint-feedback aria-live="polite" class="stp-maint-feedback"></div>
+
+						<div class="form-check form-switch stp-maint-reload">
+							<input
+								data-stp-maint-reload
+								data-stp-maint-health=""
+								id="maint-reload"
+								role="switch"
+								type="checkbox"
+								class="form-check-input"
+							/>
+							<label for="maint-reload" class="form-check-label"
+								>Reload this tab by itself when we're back</label
+							>
+						</div>
+					</div>
+
+					<section aria-labelledby="maint-index-title" class="stp-maint-panel">
+						<div class="stp-maint-panel-head">
+							<div>
+								<h2 id="maint-index-title" class="stp-maint-panel-title">Upgrade progress</h2>
+								<span class="stp-maint-panel-sub">Step 3 of 5</span>
+							</div>
+							<span data-stp-progress-value class="stp-maint-pct">61%</span>
+						</div>
+						<!-- status-screens.js fills this grid with 160 cells, one per slice of the work. -->
+						<div
+							data-stp-maint-grid
+							data-stp-progress-target="61"
+							role="progressbar"
+							aria-label="Upgrade progress"
+							aria-valuemin="0"
+							aria-valuemax="100"
+							aria-valuenow="61"
+							class="stp-maint-grid"
+						></div>
+						<div aria-hidden="true" class="stp-maint-legend">
+							<span><i class="stp-maint-key stp-maint-key-done"></i> Done</span>
+							<span><i class="stp-maint-key stp-maint-key-doing"></i> In progress</span>
+							<span><i class="stp-maint-key"></i> To do</span>
+						</div>
+						<div class="stp-maint-now">
+							<span aria-hidden="true" class="stp-maint-now-dot"></span>
+							Moving order history to the new system
+						</div>
+					</section>
+				</div>
+
+				<!-- The five steps of this window; times are set from page load by status-screens.js. -->
+				<section aria-labelledby="maint-steps-title" class="stp-maint-steps">
+					<h2 id="maint-steps-title" class="stp-maint-section-title">Steps in this window</h2>
+					<ol class="stp-maint-stepper">
+						<li class="is-done">
+							<span aria-hidden="true" class="stp-maint-step-icon"><i class="bi bi-check-lg"></i></span>
+							<time data-stp-maint-at="-148" datetime="14:02">2:02 pm</time>
+							<strong>Back up</strong>
+							<span>Everything copied and checked</span>
+						</li>
+						<li class="is-done">
+							<span aria-hidden="true" class="stp-maint-step-icon"><i class="bi bi-check-lg"></i></span>
+							<time data-stp-maint-at="-141" datetime="14:09">2:09 pm</time>
+							<strong>Hold new orders</strong>
+							<span>Held safely, not lost</span>
+						</li>
+						<li aria-current="step" class="is-doing">
+							<span aria-hidden="true" class="stp-maint-step-icon"
+								><i class="bi bi-arrow-repeat"></i
+							></span>
+							<time datetime="16:30">Now</time>
+							<strong>Upgrade</strong>
+							<span>Moving order history across</span>
+						</li>
+						<li>
+							<span aria-hidden="true" class="stp-maint-step-icon">4</span>
+							<time data-stp-maint-at="200" datetime="17:50">~5:50 pm</time>
+							<strong>Catch up</strong>
+							<span>Held orders processed in turn</span>
+						</li>
+						<li>
+							<span aria-hidden="true" class="stp-maint-step-icon">5</span>
+							<time data-stp-maint-at="240" datetime="18:30">~6:30 pm</time>
+							<strong>Back online</strong>
+							<span>Sign in and carry on</span>
+						</li>
+					</ol>
+				</section>
+
+				<!-- What is kept, what is paused, and where updates are posted. -->
+				<section aria-labelledby="maint-wait-title" class="stp-maint-wait">
+					<h2 id="maint-wait-title" class="stp-maint-section-title">Your data is safe</h2>
+					<div class="stp-maint-wait-grid">
+						<div>
+							<div class="stp-maint-wait-head stp-maint-wait-head-ok">
+								<i class="bi bi-shield-check"></i> Kept safe
+							</div>
+							<ul class="stp-maint-list">
+								<li>Every order, invoice and customer</li>
+								<li>Orders that were in progress, finished once we're back</li>
+								<li>Your account, team and settings</li>
+							</ul>
+						</div>
+						<div>
+							<div class="stp-maint-wait-head stp-maint-wait-head-paused">
+								<i class="bi bi-pause-circle-fill"></i> Paused until we're back
+							</div>
+							<ul class="stp-maint-list stp-maint-list-paused">
+								<li>Signing in</li>
+								<li>Placing and editing orders</li>
+								<li>Exports and reports</li>
+							</ul>
+						</div>
+						<div class="stp-maint-updates">
+							<div class="stp-maint-wait-head">
+								<i class="bi bi-broadcast"></i> Updates every 20 minutes
+							</div>
+							<a href="https://x.com/" target="_blank" rel="noopener" class="stp-followup-link"
+								><i aria-hidden="true" class="bi bi-twitter-x"></i> @basalt<span
+									class="visually-hidden"
+								>
+									(opens in a new tab)</span
+								></a
+							>
+							<a href="system-status.html" class="stp-followup-link"
+								><i aria-hidden="true" class="bi bi-activity"></i> status.fieldline.app</a
+							>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="stp-footer">
+				&copy; 2026 Atik Masud. Maintenance is announced two weeks ahead.
+			</footer>
+		</div>
+
+		<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+		<script src="assets/basalt/js/appearance.js" defer></script>
+		<script src="assets/basalt/js/pages/multipurpose/status-screens.js" defer></script>
+	</body>
+
+</html>
